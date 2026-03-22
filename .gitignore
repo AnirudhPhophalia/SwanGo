@@ -1,0 +1,78 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+venv*/
+.venv311/
+
+
+CyberLLMInstruct/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/
+*.log
+
+# Model checkpoints and outputs
+/models/
+finetuned_models/
+checkpoints/
+checkpoint*/
+*.ckpt
+*.pth
+*.pt
+
+# Large datasets / generated data (tweak as needed)
+/raw_data/
+/filtered_data/
+/domain_classified/
+/reviewed_data/
+/final_dataset/
+/structured_data/
+/data/raw/
+/data/processed/
+
+# HuggingFace / caches
+.cache/
+.cache/huggingface/
+huggingface/
+transformers_cache/
+hf_cache/
+
+# Secrets
+.env
+*.pem
+*.key
+secrets.toml
+
+# Misc
+*.sqlite3
+*.db
+
+# Windows thumbnail cache
+Thumbs.db
+
+# End of file
