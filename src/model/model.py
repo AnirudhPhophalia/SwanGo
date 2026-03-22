@@ -24,8 +24,8 @@ def load_model():
 
     # LoRA
     lora_config = LoraConfig(
-        r=8,
-        lora_alpha=16,
+        r=16,
+        lora_alpha=32,
         target_modules=["qkv_proj", "o_proj"],
         lora_dropout=0.05,
         task_type="CAUSAL_LM"

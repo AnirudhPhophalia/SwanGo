@@ -68,8 +68,8 @@ def train():
     training_args = TrainingArguments(
         output_dir=str(output_dir),
         per_device_train_batch_size=2,
-        num_train_epochs=5,
-        learning_rate=5e-5,
+        num_train_epochs=8,
+        learning_rate=3e-5,
         fp16=True,
         logging_steps=10,
         save_steps=500
@@ -83,6 +83,7 @@ def train():
 
     trainer.train()
     model.save_pretrained(str(output_dir))
+    tokenizer.save_pretrained(output_dir)
 
 
 if __name__ == "__main__":
