@@ -1,15 +1,30 @@
 import pandas as pd
+from pathlib import Path
+import sys
+
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
 from src.inference.inference import predict
 
+
 def evaluate():
-    df = pd.read_csv("E:/slmCyber/data/raw/cti-mcq.tsv", sep="\t")
+    repo_root = Path(__file__).resolve().parents[2]
+
+    data_path = repo_root / "data" / "raw" / "cti-mcq.tsv"
+    output_path = repo_root / "outputs" / "predictions.csv"
+
+    df = pd.read_csv(data_path, sep="\t")
 
     correct = 0
+    total = len(df)
 
     results = []
 
     for _, row in df.iterrows():
-        prompt = f"""
+        prompt = f"""You are given a cybersecurity MCQ.
+
 Question: {row['Question']}
 
 Options:
@@ -21,24 +36,32 @@ D) {row['Option D']}
 Answer:
 """
 
-        output = predict(prompt)
-        pred = output[-1]  # last char
+        pred = predict(prompt)
+        gt = row["GT"].strip()
 
-        is_correct = pred == row["GT"]
+        if pred not in ["A", "B", "C", "D"]:
+            pred = "X"
 
-        if is_correct:
+        if pred == gt:
             correct += 1
 
         results.append({
             "question": row["Question"],
-            "gt": row["GT"],
-            "pred": pred
+            "gt": gt,
+            "pred": pred,
+            "correct": pred == gt
         })
 
-    accuracy = correct / len(df)
-    print("Accuracy:", accuracy)
+    accuracy = correct / total
 
-    pd.DataFrame(results).to_csv("outputs/predictions.csv", index=False)
+    print(f"\nTotal Questions: {total}")
+    print(f"Correct: {correct}")
+    print(f"Accuracy: {accuracy:.4f}")
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(results).to_csv(output_path, index=False)
+
+    print(f"\nSaved predictions to: {output_path}")
 
 
 if __name__ == "__main__":

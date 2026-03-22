@@ -30,15 +30,31 @@ def train():
     model, tokenizer = load_model()
 
     def tokenize(example):
-        text = example["prompt"] + example["answer"]
+        prompt = example["prompt"]
+        answer = example["answer"]
+
+        full_text = prompt + answer
+
         tokenized = tokenizer(
-            text,
+            full_text,
             truncation=True,
             padding="max_length",
-            max_length=512
+            max_length=256
         )
 
-        tokenized["labels"] = tokenized["input_ids"].copy()
+        labels = tokenized["input_ids"].copy()
+
+        prompt_tokens = tokenizer(
+            prompt,
+            truncation=True,
+            max_length=256
+        )["input_ids"]
+
+        prompt_len = len(prompt_tokens)
+
+        labels[:prompt_len] = [-100] * prompt_len
+
+        tokenized["labels"] = labels
 
         return tokenized
 
@@ -52,11 +68,11 @@ def train():
     training_args = TrainingArguments(
         output_dir=str(output_dir),
         per_device_train_batch_size=2,
-        num_train_epochs=3,
-        learning_rate=2e-4,
+        num_train_epochs=5,
+        learning_rate=5e-5,
         fp16=True,
         logging_steps=10,
-        save_steps=200
+        save_steps=500
     )
 
     trainer = Trainer(
