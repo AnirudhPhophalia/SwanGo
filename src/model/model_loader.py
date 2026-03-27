@@ -107,7 +107,7 @@ def load_tokenizer(model_name: str, trust_remote_code: bool = True) -> Any:
 
 def load_base_model(
     model_name: str,
-    dtype: str = "float16",
+    dtype: str = "bfloat16",
     quantization: str = "4bit",
     trust_remote_code: bool = True,
     use_gradient_checkpointing: bool = True,

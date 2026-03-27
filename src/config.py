@@ -22,7 +22,7 @@ import yaml
 class ModelConfig:
     name: str = "microsoft/phi-3-mini-4k-instruct"
     max_seq_length: int = 512
-    dtype: str = "float16"
+    dtype: str = "auto"
     quantization: str = "4bit"
     trust_remote_code: bool = True
     use_gradient_checkpointing: bool = True
@@ -48,8 +48,8 @@ class TrainingConfig:
     weight_decay: float = 0.01
     warmup_ratio: float = 0.1
     lr_scheduler_type: str = "cosine"
-    fp16: bool = True
-    bf16: bool = False
+    fp16: bool = False
+    bf16: bool = True
     max_grad_norm: float = 1.0
     optim: str = "adamw_torch"
     logging_steps: int = 10
@@ -67,10 +67,10 @@ class TrainingConfig:
 
 @dataclass
 class DataConfig:
-    cti_mcq_path: str = "data/raw/cti-mcq.tsv"
-    cybermetric_train_path: str = "CyberMetricData/raw/train-00000-of-00001-bc9349bb8e74169f.parquet"
-    cybermetric_val_path: str = "CyberMetricData/raw/validation-00000-of-00001-3fc6fb4f8b0b716b.parquet"
-    seceval_path: str = "SecEvalData/raw/questions.json"
+    cti_mcq_path: str = "E:/slmCyber/data/raw/cti-mcq.tsv"
+    cybermetric_train_path: str = "E:/slmCyber/CyberMetricData/raw/train-00000-of-00001-bc9349bb8e74169f.parquet"
+    cybermetric_val_path: str = "E:/slmCyber/CyberMetricData/raw/validation-00000-of-00001-3fc6fb4f8b0b716b.parquet"
+    seceval_path: str = "E:/slmCyber/SecEvalData/raw/questions.json"
     val_split_ratio: float = 0.15
     max_train_samples: Optional[int] = None
     max_eval_samples: Optional[int] = None
