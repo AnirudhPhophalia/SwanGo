@@ -1,0 +1,91 @@
+# =============================================================================
+# SwanGo – Cybersecurity MCQ Fine-Tuning Pipeline Configuration
+# =============================================================================
+# All hyperparameters, paths, and experiment settings in one place.
+# Override any value via CLI:  python scripts/run_baseline.py --training.lr 1e-4
+# =============================================================================
+
+# ── Model ────────────────────────────────────────────────────────────────────
+model:
+  # Supported: microsoft/phi-3-mini-4k-instruct, Qwen/Qwen2.5-1.5B-Instruct, google/gemma-2b-it
+  name: "microsoft/phi-3-mini-4k-instruct"
+  max_seq_length: 512
+  dtype: "float16"                 # float16 | bfloat16 | float32
+  # Quantization: "none" | "4bit" | "8bit"
+  # 4bit requires bitsandbytes; falls back to none if unavailable
+  quantization: "4bit"
+  trust_remote_code: true
+  use_gradient_checkpointing: true
+
+# ── LoRA / QLoRA ─────────────────────────────────────────────────────────────
+lora:
+  enabled: true
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  task_type: "CAUSAL_LM"
+  bias: "none"
+  # Per-model target modules (auto-selected based on model.name)
+  # Override here to force specific modules:
+  # target_modules: ["q_proj", "v_proj"]
+  target_modules: "auto"
+
+# ── Training ─────────────────────────────────────────────────────────────────
+training:
+  num_epochs: 5
+  per_device_batch_size: 2
+  gradient_accumulation_steps: 8   # effective batch = 2 * 8 = 16
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  lr_scheduler_type: "cosine"      # cosine | linear | constant
+  fp16: true
+  bf16: false
+  max_grad_norm: 1.0
+  optim: "adamw_torch"            # adamw_torch | paged_adamw_8bit
+  logging_steps: 10
+  eval_strategy: "epoch"           # epoch | steps
+  eval_steps: null                 # only used when eval_strategy=steps
+  save_strategy: "epoch"
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_accuracy"
+  greater_is_better: true
+  report_to: "tensorboard"
+  dataloader_num_workers: 0        # 0 = main process (safest on Windows)
+  remove_unused_columns: false
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+data:
+  # CTI-MCQ (primary training dataset)
+  cti_mcq_path: "data/raw/cti-mcq.tsv"
+  # CyberMetric (evaluation only)
+  cybermetric_train_path: "CyberMetricData/raw/train-00000-of-00001-bc9349bb8e74169f.parquet"
+  cybermetric_val_path: "CyberMetricData/raw/validation-00000-of-00001-3fc6fb4f8b0b716b.parquet"
+  # SecEval (evaluation only)
+  seceval_path: "SecEvalData/raw/questions.json"
+  # Splits
+  val_split_ratio: 0.15
+  # Debug: limit samples (null = use all)
+  max_train_samples: null
+  max_eval_samples: null
+
+# ── Evaluation ───────────────────────────────────────────────────────────────
+evaluation:
+  batch_size: 8
+  max_new_tokens: 5
+  do_sample: false
+  datasets:
+    - "cti_mcq"
+    - "cybermetric"
+    - "seceval"
+
+# ── Experiment ───────────────────────────────────────────────────────────────
+experiment:
+  seed: 42
+  name: "phi3_cyber_mcq"
+  output_dir: "outputs"
+  models_dir: "models"
+  logging_dir: "logs"
+  baseline_subdir: "baseline"
+  lora_subdir: "lora_finetuned"
