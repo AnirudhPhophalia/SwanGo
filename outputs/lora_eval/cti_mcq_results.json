@@ -1,0 +1,75 @@
+{
+  "dataset": "cti_mcq",
+  "num_samples": 2500,
+  "accuracy": 0.6332,
+  "confusion_matrix": [
+    [
+      188,
+      49,
+      71,
+      66
+    ],
+    [
+      104,
+      480,
+      128,
+      101
+    ],
+    [
+      85,
+      66,
+      704,
+      73
+    ],
+    [
+      47,
+      39,
+      88,
+      211
+    ]
+  ],
+  "classification_report": {
+    "A": {
+      "precision": 0.4434,
+      "recall": 0.5027,
+      "f1": 0.4712,
+      "support": 374
+    },
+    "B": {
+      "precision": 0.7571,
+      "recall": 0.5904,
+      "f1": 0.6634,
+      "support": 813
+    },
+    "C": {
+      "precision": 0.7104,
+      "recall": 0.7586,
+      "f1": 0.7337,
+      "support": 928
+    },
+    "D": {
+      "precision": 0.4678,
+      "recall": 0.5481,
+      "f1": 0.5048,
+      "support": 385
+    },
+    "macro_avg": {
+      "precision": 0.5947,
+      "recall": 0.5999,
+      "f1": 0.5933,
+      "support": "2500"
+    },
+    "weighted_avg": {
+      "precision": 0.6483,
+      "recall": 0.6332,
+      "f1": 0.6363,
+      "support": "2500"
+    }
+  },
+  "prediction_distribution": {
+    "B": 634,
+    "A": 424,
+    "C": 991,
+    "D": 451
+  }
+}

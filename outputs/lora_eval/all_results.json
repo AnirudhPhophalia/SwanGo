@@ -1,0 +1,227 @@
+{
+  "cti_mcq": {
+    "dataset": "cti_mcq",
+    "num_samples": 2500,
+    "accuracy": 0.6332,
+    "confusion_matrix": [
+      [
+        188,
+        49,
+        71,
+        66
+      ],
+      [
+        104,
+        480,
+        128,
+        101
+      ],
+      [
+        85,
+        66,
+        704,
+        73
+      ],
+      [
+        47,
+        39,
+        88,
+        211
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.4434,
+        "recall": 0.5027,
+        "f1": 0.4712,
+        "support": 374
+      },
+      "B": {
+        "precision": 0.7571,
+        "recall": 0.5904,
+        "f1": 0.6634,
+        "support": 813
+      },
+      "C": {
+        "precision": 0.7104,
+        "recall": 0.7586,
+        "f1": 0.7337,
+        "support": 928
+      },
+      "D": {
+        "precision": 0.4678,
+        "recall": 0.5481,
+        "f1": 0.5048,
+        "support": 385
+      },
+      "macro_avg": {
+        "precision": 0.5947,
+        "recall": 0.5999,
+        "f1": 0.5933,
+        "support": "2500"
+      },
+      "weighted_avg": {
+        "precision": 0.6483,
+        "recall": 0.6332,
+        "f1": 0.6363,
+        "support": "2500"
+      }
+    },
+    "prediction_distribution": {
+      "B": 634,
+      "A": 424,
+      "C": 991,
+      "D": 451
+    }
+  },
+  "cybermetric": {
+    "dataset": "cybermetric",
+    "num_samples": 1022,
+    "accuracy": 0.5362035225048923,
+    "confusion_matrix": [
+      [
+        144,
+        19,
+        22,
+        53
+      ],
+      [
+        66,
+        113,
+        26,
+        77
+      ],
+      [
+        38,
+        26,
+        120,
+        62
+      ],
+      [
+        45,
+        12,
+        28,
+        171
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.4915,
+        "recall": 0.605,
+        "f1": 0.5424,
+        "support": 238
+      },
+      "B": {
+        "precision": 0.6647,
+        "recall": 0.4007,
+        "f1": 0.5,
+        "support": 282
+      },
+      "C": {
+        "precision": 0.6122,
+        "recall": 0.4878,
+        "f1": 0.543,
+        "support": 246
+      },
+      "D": {
+        "precision": 0.4711,
+        "recall": 0.668,
+        "f1": 0.5525,
+        "support": 256
+      },
+      "macro_avg": {
+        "precision": 0.5599,
+        "recall": 0.5404,
+        "f1": 0.5345,
+        "support": "1022"
+      },
+      "weighted_avg": {
+        "precision": 0.5632,
+        "recall": 0.5362,
+        "f1": 0.5334,
+        "support": "1022"
+      }
+    },
+    "prediction_distribution": {
+      "A": 293,
+      "C": 196,
+      "D": 363,
+      "B": 170
+    }
+  },
+  "seceval": {
+    "dataset": "seceval",
+    "num_samples": 1255,
+    "accuracy": 0.6199203187250996,
+    "confusion_matrix": [
+      [
+        229,
+        59,
+        56,
+        42
+      ],
+      [
+        45,
+        333,
+        84,
+        65
+      ],
+      [
+        20,
+        32,
+        144,
+        46
+      ],
+      [
+        2,
+        13,
+        13,
+        72
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.7736,
+        "recall": 0.5933,
+        "f1": 0.6716,
+        "support": 386
+      },
+      "B": {
+        "precision": 0.762,
+        "recall": 0.6319,
+        "f1": 0.6909,
+        "support": 527
+      },
+      "C": {
+        "precision": 0.4848,
+        "recall": 0.595,
+        "f1": 0.5343,
+        "support": 242
+      },
+      "D": {
+        "precision": 0.32,
+        "recall": 0.72,
+        "f1": 0.4431,
+        "support": 100
+      },
+      "macro_avg": {
+        "precision": 0.5851,
+        "recall": 0.635,
+        "f1": 0.585,
+        "support": "1255"
+      },
+      "weighted_avg": {
+        "precision": 0.6769,
+        "recall": 0.6199,
+        "f1": 0.635,
+        "support": "1255"
+      }
+    },
+    "prediction_distribution": {
+      "A": 296,
+      "B": 437,
+      "D": 225,
+      "C": 297
+    }
+  }
+}
