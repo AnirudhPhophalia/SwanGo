@@ -84,7 +84,11 @@ def _compute_metrics_factory(tokenizer: Any):
             if pos >= logits.shape[1]:
                 continue
 
-            predicted_id = int(np.argmax(logits[i, pos]))
+            # logits may be pre-processed (argmax'd → 2D) or raw (3D)
+            if logits.ndim == 3:
+                predicted_id = int(np.argmax(logits[i, pos]))
+            else:
+                predicted_id = int(logits[i, pos])
             true_id = int(labels[i, pos])
 
             # Check if predicted matches true
@@ -183,6 +187,12 @@ def run_training(
         callbacks.append(EarlyStoppingCallback(early_stopping_patience=3))
 
     # Build Trainer
+    # preprocess_logits_for_metrics: keep only argmax token IDs instead of
+    # full logit tensors (vocab_size × seq_len). Without this, evaluation
+    # accumulates ~30+ GB of logits and OOMs on 16GB GPUs.
+    def _preprocess_logits(logits, labels):
+        return logits.argmax(dim=-1)
+
     trainer = Trainer(
         model=model,
         args=training_args,
@@ -190,6 +200,7 @@ def run_training(
         eval_dataset=train_val_dataset["validation"],
         data_collator=data_collator,
         compute_metrics=compute_metrics_fn,
+        preprocess_logits_for_metrics=_preprocess_logits,
         callbacks=callbacks,
     )
 
