@@ -23,6 +23,8 @@ logger = logging.getLogger(__name__)
 # accelerate 1.13.x dispatch_model calls .to(device) on single-device models,
 # which crashes with bitsandbytes 4-bit/8-bit quantization.  The model is
 # already on the correct GPU, so we catch the error and continue.
+# We must patch BOTH accelerate AND transformers.modeling_utils since 
+# transformers does from accelerate import dispatch_model at import time.
 try:
     import accelerate.big_modeling as _abm
     _original_dispatch_model = _abm.dispatch_model
@@ -37,6 +39,11 @@ try:
             raise
 
     _abm.dispatch_model = _patched_dispatch_model
+
+    # Also patch the reference inside transformers.modeling_utils
+    import transformers.modeling_utils as _tmu
+    if hasattr(_tmu, "dispatch_model"):
+        _tmu.dispatch_model = _patched_dispatch_model
 except Exception:
     pass  # accelerate not installed or API changed — ignore
 
