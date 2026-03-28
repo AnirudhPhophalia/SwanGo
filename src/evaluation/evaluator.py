@@ -242,6 +242,7 @@ def evaluate_all_datasets(
 
     # Save combined results
     combined_path = Path(output_dir) / "all_results.json"
+    combined_path.parent.mkdir(parents=True, exist_ok=True)
     with open(combined_path, "w") as f:
         json.dump(all_results, f, indent=2, default=str)
 

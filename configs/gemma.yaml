@@ -1,14 +1,19 @@
 # =============================================================================
-# SwanGo – Gemma-2-2B-IT Configuration
+# SwanGo – Gemma Configuration
 # =============================================================================
-# Google Gemma 2 (2B params) — instruction-tuned model.
 # NOTE: Gemma is a GATED model. You must:
-#   1. Accept the license at https://huggingface.co/google/gemma-2-2b-it
+#   1. Accept the license at the model's HuggingFace page
 #   2. Set HF_TOKEN in your .env file or run: huggingface-cli login
+#
+# Model options:
+#   - "google/gemma-2b-it"     (Gemma 1, 2B) — works with transformers 4.38+
+#   - "google/gemma-2-2b-it"   (Gemma 2, 2B) — needs transformers 4.42+
+#   - "google/gemma-3-1b-it"   (Gemma 3, 1B) — needs transformers 4.50+
 # =============================================================================
 
 # ── Model ────────────────────────────────────────────────────────────────────
 model:
+  # Change this based on your transformers version (see above)
   name: "google/gemma-3-1b-it"
   max_seq_length: 512
   dtype: "float16"
