@@ -1,0 +1,227 @@
+{
+  "cti_mcq": {
+    "dataset": "cti_mcq",
+    "num_samples": 2500,
+    "accuracy": 0.8076,
+    "confusion_matrix": [
+      [
+        326,
+        19,
+        20,
+        9
+      ],
+      [
+        122,
+        615,
+        58,
+        18
+      ],
+      [
+        62,
+        37,
+        816,
+        13
+      ],
+      [
+        60,
+        28,
+        35,
+        262
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.5719,
+        "recall": 0.8717,
+        "f1": 0.6907,
+        "support": 374
+      },
+      "B": {
+        "precision": 0.8798,
+        "recall": 0.7565,
+        "f1": 0.8135,
+        "support": 813
+      },
+      "C": {
+        "precision": 0.8784,
+        "recall": 0.8793,
+        "f1": 0.8788,
+        "support": 928
+      },
+      "D": {
+        "precision": 0.8675,
+        "recall": 0.6805,
+        "f1": 0.7627,
+        "support": 385
+      },
+      "macro_avg": {
+        "precision": 0.7994,
+        "recall": 0.797,
+        "f1": 0.7864,
+        "support": "2500"
+      },
+      "weighted_avg": {
+        "precision": 0.8313,
+        "recall": 0.8076,
+        "f1": 0.8116,
+        "support": "2500"
+      }
+    },
+    "prediction_distribution": {
+      "B": 699,
+      "A": 570,
+      "C": 929,
+      "D": 302
+    }
+  },
+  "cybermetric": {
+    "dataset": "cybermetric",
+    "num_samples": 1022,
+    "accuracy": 0.7778864970645792,
+    "confusion_matrix": [
+      [
+        185,
+        15,
+        25,
+        13
+      ],
+      [
+        16,
+        231,
+        26,
+        9
+      ],
+      [
+        20,
+        19,
+        200,
+        7
+      ],
+      [
+        29,
+        20,
+        28,
+        179
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.74,
+        "recall": 0.7773,
+        "f1": 0.7582,
+        "support": 238
+      },
+      "B": {
+        "precision": 0.8105,
+        "recall": 0.8191,
+        "f1": 0.8148,
+        "support": 282
+      },
+      "C": {
+        "precision": 0.7168,
+        "recall": 0.813,
+        "f1": 0.7619,
+        "support": 246
+      },
+      "D": {
+        "precision": 0.8606,
+        "recall": 0.6992,
+        "f1": 0.7716,
+        "support": 256
+      },
+      "macro_avg": {
+        "precision": 0.782,
+        "recall": 0.7772,
+        "f1": 0.7766,
+        "support": "1022"
+      },
+      "weighted_avg": {
+        "precision": 0.7841,
+        "recall": 0.7779,
+        "f1": 0.7781,
+        "support": "1022"
+      }
+    },
+    "prediction_distribution": {
+      "A": 250,
+      "C": 279,
+      "B": 285,
+      "D": 208
+    }
+  },
+  "seceval": {
+    "dataset": "seceval",
+    "num_samples": 1255,
+    "accuracy": 0.8828685258964143,
+    "confusion_matrix": [
+      [
+        368,
+        7,
+        7,
+        4
+      ],
+      [
+        46,
+        449,
+        24,
+        8
+      ],
+      [
+        12,
+        8,
+        219,
+        3
+      ],
+      [
+        9,
+        8,
+        11,
+        72
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.846,
+        "recall": 0.9534,
+        "f1": 0.8965,
+        "support": 386
+      },
+      "B": {
+        "precision": 0.9513,
+        "recall": 0.852,
+        "f1": 0.8989,
+        "support": 527
+      },
+      "C": {
+        "precision": 0.8391,
+        "recall": 0.905,
+        "f1": 0.8708,
+        "support": 242
+      },
+      "D": {
+        "precision": 0.8276,
+        "recall": 0.72,
+        "f1": 0.7701,
+        "support": 100
+      },
+      "macro_avg": {
+        "precision": 0.866,
+        "recall": 0.8576,
+        "f1": 0.859,
+        "support": "1255"
+      },
+      "weighted_avg": {
+        "precision": 0.8874,
+        "recall": 0.8829,
+        "f1": 0.8825,
+        "support": "1255"
+      }
+    },
+    "prediction_distribution": {
+      "A": 435,
+      "B": 472,
+      "D": 87,
+      "C": 261
+    }
+  }
+}
