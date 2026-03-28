@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-End-to-end baseline training pipeline.
+End-to-end baseline (full fine-tuning) training pipeline.
 
 Usage:
     python scripts/run_baseline.py
-    python scripts/run_baseline.py --config configs/default.yaml
-    python scripts/run_baseline.py --config configs/default.yaml --training__num_epochs 3
+    python scripts/run_baseline.py --config configs/baseline.yaml
+    python scripts/run_baseline.py --config configs/baseline.yaml --training__num_epochs 3
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from src.utils.reproducibility import set_seed
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Baseline training pipeline")
     parser.add_argument("--config", type=str, default=None,
-                        help="Path to YAML config file")
+                        help="Path to YAML config file (default: configs/baseline.yaml)")
     # Allow arbitrary overrides
     parser.add_argument("--overrides", nargs="*", default=[],
                         help="Key=value overrides, e.g. training__num_epochs=3")
@@ -61,9 +61,15 @@ def main():
                     pass
             overrides[k] = v
 
-    # Load config
+    # Load config — default to baseline.yaml (has lower LR for full fine-tuning)
+    config_path = args.config
+    if config_path is None:
+        baseline_cfg = _PROJECT_ROOT / "configs" / "baseline.yaml"
+        if baseline_cfg.exists():
+            config_path = str(baseline_cfg)
+
     cfg = load_config(
-        config_path=args.config,
+        config_path=config_path,
         project_root=str(_PROJECT_ROOT),
         **overrides,
     )
@@ -131,9 +137,22 @@ def main():
     )
 
     # ── Step 5: Evaluate on all datasets ─────────────────────────────────
-    logger.info("Step 5: Cross-dataset evaluation...")
+    # Free training model from GPU to avoid OOM during evaluation
+    logger.info("Step 5: Freeing training model and preparing for evaluation...")
+    import gc
+    del model
+    del results
+    gc.collect()
+    try:
+        import torch
+        torch.cuda.empty_cache()
+    except Exception:
+        pass
+
+    logger.info("Step 5: Cross-dataset evaluation (generative)...")
     eval_output = str(Path(cfg.experiment.output_dir) / "baseline_eval")
 
+    # Use the generative predictor (memory-efficient, no logit accumulation)
     predictor = CyberMCQPredictor(
         model_path=output_dir,
         base_model_name=cfg.model.name,

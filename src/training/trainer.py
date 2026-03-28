@@ -225,16 +225,14 @@ def run_training(
     trainer.save_metrics("train", metrics)
     trainer.save_state()
 
-    # Run final evaluation
-    logger.info("Running final evaluation on validation set...")
-    eval_metrics = trainer.evaluate()
-    trainer.log_metrics("eval", eval_metrics)
-    trainer.save_metrics("eval", eval_metrics)
+    # NOTE: Final evaluation is NOT done here because Trainer.evaluate()
+    # accumulates all logits in GPU memory, causing OOM on 16GB GPUs.
+    # Use the generative predictor (CyberMCQPredictor) for evaluation instead.
+    # See run_baseline.py Step 5 or run_eval_only.py.
 
     # Save results summary
     results = {
         "train_metrics": metrics,
-        "eval_metrics": eval_metrics,
         "model_name": cfg.model.name,
         "is_lora": is_lora,
         "output_dir": output_dir,

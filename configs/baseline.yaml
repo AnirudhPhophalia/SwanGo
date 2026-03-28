@@ -1,0 +1,76 @@
+# =============================================================================
+# SwanGo – Baseline (Full Fine-Tuning) Configuration
+# =============================================================================
+# Key differences from default.yaml (which is tuned for LoRA):
+#   - learning_rate: 2e-5 (10x lower — critical for full fine-tuning)
+#   - quantization: none (full fine-tuning doesn't work with quantized models)
+#   - bf16: true, fp16: false (for stability on Ampere+ GPUs)
+# =============================================================================
+
+# ── Model ────────────────────────────────────────────────────────────────────
+model:
+  name: "microsoft/phi-3-mini-4k-instruct"
+  max_seq_length: 512
+  dtype: "float16"
+  quantization: "none"              # Full fine-tuning needs unquantized model
+  trust_remote_code: true
+  use_gradient_checkpointing: true  # Saves VRAM at ~10% speed cost
+
+# ── LoRA (disabled for baseline) ─────────────────────────────────────────────
+lora:
+  enabled: false
+
+# ── Training ─────────────────────────────────────────────────────────────────
+training:
+  num_epochs: 4
+  per_device_batch_size: 2
+  gradient_accumulation_steps: 8    # effective batch = 2 * 8 = 16
+  learning_rate: 2.0e-5             # 10x lower than LoRA — CRITICAL for full FT
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  lr_scheduler_type: "cosine"
+  fp16: false
+  bf16: true
+  max_grad_norm: 1.0
+  optim: "adamw_torch"
+  logging_steps: 10
+  eval_strategy: "epoch"
+  eval_steps: null
+  save_strategy: "epoch"
+  save_total_limit: 3
+  load_best_model_at_end: true
+  metric_for_best_model: "eval_accuracy"
+  greater_is_better: true
+  report_to: "tensorboard"
+  dataloader_num_workers: 0
+  remove_unused_columns: false
+
+# ── Data ─────────────────────────────────────────────────────────────────────
+data:
+  cti_mcq_path: "data/raw/cti-mcq.tsv"
+  cybermetric_train_path: "CyberMetricData/raw/train-00000-of-00001-bc9349bb8e74169f.parquet"
+  cybermetric_val_path: "CyberMetricData/raw/validation-00000-of-00001-3fc6fb4f8b0b716b.parquet"
+  seceval_path: "SecEvalData/raw/questions.json"
+  val_split_ratio: 0.15
+  max_train_samples: null
+  max_eval_samples: null
+
+# ── Evaluation ───────────────────────────────────────────────────────────────
+evaluation:
+  batch_size: 8
+  max_new_tokens: 5
+  do_sample: false
+  datasets:
+    - "cti_mcq"
+    - "cybermetric"
+    - "seceval"
+
+# ── Experiment ───────────────────────────────────────────────────────────────
+experiment:
+  seed: 42
+  name: "phi3_cyber_mcq"
+  output_dir: "outputs"
+  models_dir: "models"
+  logging_dir: "logs"
+  baseline_subdir: "baseline"
+  lora_subdir: "lora_finetuned"
