@@ -145,14 +145,17 @@ def load_base_model(
 
     load_kwargs = {
         "pretrained_model_name_or_path": model_name,
-        "device_map": device_map,
         "trust_remote_code": trust_remote_code,
     }
 
     if quant_config is not None:
         load_kwargs["quantization_config"] = quant_config
+        # bitsandbytes handles device placement; device_map="auto" can
+        # conflict with it in some accelerate versions (causes .to() error)
+        load_kwargs["device_map"] = {"": 0}  # place everything on GPU 0
     else:
         load_kwargs["torch_dtype"] = compute_dtype
+        load_kwargs["device_map"] = device_map
 
     model = AutoModelForCausalLM.from_pretrained(**load_kwargs)
 

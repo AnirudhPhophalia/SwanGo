@@ -25,8 +25,9 @@ A production-grade machine learning pipeline for **domain-adaptive pretraining (
 
 SwanGo fine-tunes small language models on cybersecurity MCQ datasets to achieve high accuracy on cybersecurity knowledge assessments. It supports:
 
-- **Baseline Training** — Full fine-tuning of a pretrained SLM
+- **Zero-Shot Baseline** — Evaluate the raw pre-trained model (no training needed)
 - **LoRA / QLoRA Fine-Tuning** — Parameter-efficient training (recommended)
+- **Baseline Training** — Full fine-tuning of a pretrained SLM (optional, requires more VRAM)
 - **Cross-Dataset Evaluation** — Evaluate on CTI-MCQ, CyberMetric, and SecEval benchmarks
 
 **Default Model**: `microsoft/phi-3-mini-4k-instruct` (3.8B params)  
@@ -56,7 +57,8 @@ SwanGo fine-tunes small language models on cybersecurity MCQ datasets to achieve
 ```
 SwanGo/
 ├── configs/
-│   └── default.yaml                 # ⚙️ All hyperparameters
+│   ├── default.yaml                 # ⚙️ LoRA/QLoRA config (lr=2e-4)
+│   └── baseline.yaml               # ⚙️ Full fine-tuning config (lr=2e-5)
 ├── src/
 │   ├── __init__.py
 │   ├── config.py                    # Config loader (YAML → typed dataclasses)
@@ -67,7 +69,7 @@ SwanGo/
 │   │   ├── model_loader.py          # Multi-model loader + quantization fallback
 │   │   └── lora_config.py           # LoRA factory with auto target modules
 │   ├── training/
-│   │   ├── trainer.py               # Full training pipeline (grad accum, LR schedule, eval)
+│   │   ├── trainer.py               # Training pipeline (grad accum, LR schedule)
 │   │   └── callbacks.py             # Structured logging callback
 │   ├── evaluation/
 │   │   └── evaluator.py             # Unified evaluator with confusion matrix
@@ -78,9 +80,12 @@ SwanGo/
 │       ├── reproducibility.py       # Seed-everything utility
 │       └── logging_utils.py         # Console + file logging
 ├── scripts/
-│   ├── run_baseline.py              # 🏃 Baseline training pipeline
+│   ├── run_zeroshot_baseline.py     # 🏃 Zero-shot evaluation (no training)
 │   ├── run_lora_finetune.py         # 🏃 LoRA fine-tuning pipeline
-│   └── run_evaluation.py            # 🏃 Standalone evaluation
+│   ├── run_baseline.py              # 🏃 Full fine-tuning pipeline
+│   ├── run_eval_only.py             # 🏃 Standalone evaluation (any saved model)
+│   ├── run_evaluation.py            # 🏃 Evaluation with model-type flag
+│   └── debug_predictions.py         # 🔍 Debug: inspect raw model outputs
 ├── CyberMetricData/raw/             # 📁 CyberMetric dataset (parquet)
 ├── SecEvalData/raw/                 # 📁 SecEval dataset (JSON)
 ├── data/raw/                        # 📁 CTI-MCQ dataset (TSV)
@@ -101,7 +106,7 @@ SwanGo/
 | RAM | 16 GB | 32 GB |
 | Disk | 20 GB free | 50 GB free |
 
-> **Note**: Baseline (full fine-tune) requires 16+ GB VRAM. LoRA/QLoRA with 4-bit quantization can run on 8 GB.
+> **Note**: Zero-shot baseline and LoRA/QLoRA fit on 8 GB GPUs. Full fine-tuning requires 16+ GB VRAM.
 
 ---
 
@@ -147,21 +152,6 @@ cp .env.example .env         # Linux/Mac
 # Edit .env if needed (see API Keys section below)
 ```
 
-### Step 5: Delete Old Source Files
-
-If upgrading from the old prototype code, remove the old files:
-
-```bash
-# Windows PowerShell
-Remove-Item src\data\load_dataset.py, src\data\prepare_dataset.py -Force -ErrorAction SilentlyContinue
-Remove-Item src\model\model.py -Force -ErrorAction SilentlyContinue
-Remove-Item src\training\train.py -Force -ErrorAction SilentlyContinue
-Remove-Item src\evaluation\evaluate.py, src\evaluation\evaluate_cybermetric.py, src\evaluation\evaluate_seceval.py -Force -ErrorAction SilentlyContinue
-Remove-Item src\inference\inference.py -Force -ErrorAction SilentlyContinue
-Remove-Item src\visualisation -Recurse -Force -ErrorAction SilentlyContinue
-Remove-Item src\debug -Recurse -Force -ErrorAction SilentlyContinue
-```
-
 ---
 
 ## API Keys & Authentication
@@ -201,7 +191,14 @@ You need a HuggingFace token **only** if you switch to a **gated model** such as
 
 ## Configuration
 
-All settings are in `configs/default.yaml`. Key settings:
+Two config files are provided:
+
+| Config | Purpose | Learning Rate |
+|--------|---------|---------------|
+| `configs/default.yaml` | LoRA / QLoRA fine-tuning | `2e-4` |
+| `configs/baseline.yaml` | Full fine-tuning (baseline) | `2e-5` |
+
+Key settings in `configs/default.yaml`:
 
 ```yaml
 model:
@@ -217,7 +214,7 @@ training:
   num_epochs: 5
   per_device_batch_size: 2
   gradient_accumulation_steps: 8   # Effective batch = 2 × 8 = 16
-  learning_rate: 2.0e-4
+  learning_rate: 2.0e-4            # For LoRA; baseline.yaml uses 2e-5
 
 data:
   cti_mcq_path: "data/raw/cti-mcq.tsv"
@@ -228,17 +225,42 @@ experiment:
   name: "phi3_cyber_mcq"
 ```
 
+> ⚠️ **Important**: `learning_rate: 2e-4` is designed for LoRA. For full fine-tuning (baseline), use `configs/baseline.yaml` which sets `learning_rate: 2e-5`. Using 2e-4 for full fine-tuning will cause model collapse.
+
 ---
 
 ## Step-by-Step Run Guide
 
-### 🔥 Stage 1: LoRA Fine-Tuning (Recommended — Start Here)
+### 🔥 Stage 1: Zero-Shot Baseline (Start Here — No Training!)
 
-This is the **recommended first run**. Uses 4-bit quantization + LoRA so it fits on 8 GB GPUs.
+Evaluate the raw pre-trained model without any fine-tuning. This establishes your **baseline performance**.
 
 ```bash
-# From the SwanGo/ root directory, with venv activated:
+python scripts/run_zeroshot_baseline.py
+```
 
+**What happens:**
+1. Loads the pre-trained Phi-3-Mini model from HuggingFace
+2. Evaluates on all 3 datasets (CTI-MCQ, CyberMetric, SecEval)
+3. Generates confusion matrices, predictions CSV, and accuracy comparison
+4. Saves all results to `outputs/zeroshot_baseline/`
+
+**Expected time**: ~2-5 minutes  
+**Expected results** (Phi-3-Mini):
+
+| Dataset | Accuracy | Macro F1 | Samples |
+|---------|----------|----------|---------|
+| CTI-MCQ | ~65% | ~0.62 | 2,500 |
+| CyberMetric | ~79% | ~0.79 | 1,022 |
+| SecEval | ~89% | ~0.87 | 1,255 |
+
+---
+
+### 🔥 Stage 2: LoRA Fine-Tuning (Recommended)
+
+Parameter-efficient fine-tuning using 4-bit quantization + LoRA. Fits on 8 GB GPUs.
+
+```bash
 python scripts/run_lora_finetune.py
 ```
 
@@ -254,7 +276,7 @@ python scripts/run_lora_finetune.py
 9. Generates confusion matrices + accuracy comparison plot
 10. Saves all results to `outputs/lora_eval/`
 
-**Expected time**: ~30-60 min on a single GPU (RTX 3090/4090)
+**Expected time**: ~30-60 min on a single GPU (RTX 3090/4090), ~3-5 hours on 16GB GPUs
 
 #### Quick Test Run (Small Subset)
 
@@ -266,15 +288,15 @@ python scripts/run_lora_finetune.py --overrides data__max_train_samples=50 data_
 
 ---
 
-### 🔥 Stage 2: Baseline Training (Full Fine-Tune)
+### 🔥 Stage 3: Full Fine-Tuning (Optional)
 
-Full fine-tuning without LoRA — requires more GPU memory but can achieve higher accuracy.
+Full fine-tuning without LoRA — requires more GPU memory. Only needed if your research specifically compares full FT vs LoRA.
 
 ```bash
 python scripts/run_baseline.py
 ```
 
-> ⚠️ Requires 16+ GB VRAM. Uses fp16 without quantization.
+> ⚠️ Requires 16+ GB VRAM. Uses `configs/baseline.yaml` (lr=2e-5) by default.
 
 **Quick test:**
 ```bash
@@ -283,27 +305,27 @@ python scripts/run_baseline.py --overrides data__max_train_samples=50 data__max_
 
 ---
 
-### 🔥 Stage 3: Standalone Evaluation
+### 🔥 Stage 4: Standalone Evaluation
 
-Evaluate a previously trained model without re-training:
+Evaluate any saved model without re-training:
 
 ```bash
-# Evaluate LoRA model on all datasets
-python scripts/run_evaluation.py --model-path models/lora_finetuned --model-type lora
+# Evaluate LoRA model
+python scripts/run_eval_only.py --model_path models/lora_finetuned --is_lora
 
-# Evaluate baseline model
-python scripts/run_evaluation.py --model-path models/baseline --model-type baseline
+# Evaluate baseline (full fine-tuned) model
+python scripts/run_eval_only.py --model_path models/baseline
 
 # Evaluate on specific datasets only
-python scripts/run_evaluation.py --model-path models/lora_finetuned --model-type lora --datasets cti_mcq cybermetric
+python scripts/run_eval_only.py --model_path models/lora_finetuned --is_lora --datasets cti_mcq cybermetric
 
-# Evaluate with custom batch size
-python scripts/run_evaluation.py --model-path models/lora_finetuned --model-type lora --batch-size 16
+# Debug: inspect raw model outputs (useful for diagnosing issues)
+python scripts/debug_predictions.py --model_path models/lora_finetuned
 ```
 
 ---
 
-### 🔥 Stage 4: View Training Logs
+### 🔥 Stage 5: View Training Logs
 
 ```bash
 tensorboard --logdir logs/
@@ -313,7 +335,7 @@ Then open `http://localhost:6006` in your browser.
 
 ---
 
-### 🔥 Stage 5: Experiment with Hyperparameters
+### 🔥 Stage 6: Experiment with Hyperparameters
 
 ```bash
 # Higher LoRA rank
@@ -335,9 +357,9 @@ python scripts/run_lora_finetune.py --merge-and-save
 
 | Dataset | Format | Size | Purpose |
 |---------|--------|------|---------|
-| CTI-MCQ | TSV | ~2K questions | Primary training dataset |
-| CyberMetric | Parquet | ~10K questions | Evaluation benchmark |
-| SecEval | JSON | ~2K questions | Evaluation benchmark |
+| CTI-MCQ | TSV | ~2,500 questions | Primary training dataset |
+| CyberMetric | Parquet | ~1,022 questions | Evaluation benchmark |
+| SecEval | JSON | ~1,255 questions | Evaluation benchmark |
 
 All datasets should be pre-downloaded in their respective directories (see project structure).
 
@@ -354,6 +376,15 @@ After training, find results in `outputs/`:
 | `*_results.json` | Full metrics: accuracy, P/R/F1, distribution |
 | `accuracy_comparison.png` | Cross-dataset accuracy bar chart |
 | `all_results.json` | Combined results from all datasets |
+
+### Results Directory Structure
+
+```
+outputs/
+├── zeroshot_baseline/       # Zero-shot (no training) results
+├── lora_eval/               # LoRA fine-tuned model results
+└── baseline_eval/           # Full fine-tuning results (if run)
+```
 
 ---
 
@@ -377,11 +408,15 @@ model:
 | Issue | Solution |
 |-------|----------|
 | `bitsandbytes` install fails on Windows | Pipeline auto-falls back to fp16. Or try `pip install bitsandbytes-windows` |
-| CUDA out of memory | Reduce `training.per_device_batch_size` to 1, or reduce `model.max_seq_length` to 256 |
+| CUDA out of memory during training | Reduce `training.per_device_batch_size` to 1, or reduce `model.max_seq_length` to 256 |
+| CUDA out of memory during evaluation | Use `run_eval_only.py` instead of Trainer.evaluate() — it uses memory-efficient generative inference |
+| `.to` not supported for 4-bit models | Already fixed — quantized models use `device_map={"": 0}` instead of `"auto"` |
+| Model outputs all `<unk>` tokens | Learning rate too high for full fine-tuning. Use `configs/baseline.yaml` (lr=2e-5) |
 | Model download slow | Set `HF_HOME` in `.env` to a fast disk. Models are cached after first download |
 | `trust_remote_code` warning | This is normal for Phi-3. The config has `trust_remote_code: true` |
 | Loss not decreasing | Try reducing `training.learning_rate` to `5e-5` |
 | Low accuracy on CyberMetric/SecEval | These are out-of-distribution; accuracy will be lower than CTI-MCQ. This is expected |
+| JSON serialization error (`int64`) | Already fixed — evaluator uses `default=str` for numpy types |
 
 ---
 
