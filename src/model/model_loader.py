@@ -19,6 +19,28 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 logger = logging.getLogger(__name__)
 
 
+# == Patch accelerate dispatch_model for quantized models ======================
+# accelerate 1.13.x dispatch_model calls .to(device) on single-device models,
+# which crashes with bitsandbytes 4-bit/8-bit quantization.  The model is
+# already on the correct GPU, so we catch the error and continue.
+try:
+    import accelerate.big_modeling as _abm
+    _original_dispatch_model = _abm.dispatch_model
+
+    def _patched_dispatch_model(model, device_map, **kwargs):
+        try:
+            return _original_dispatch_model(model, device_map, **kwargs)
+        except ValueError as exc:
+            if "4-bit" in str(exc) or "8-bit" in str(exc):
+                logger.debug("Skipped dispatch_model .to() for quantized model.")
+                return model
+            raise
+
+    _abm.dispatch_model = _patched_dispatch_model
+except Exception:
+    pass  # accelerate not installed or API changed — ignore
+
+
 # == Quantization helpers =====================================================
 
 def _get_quantization_config(
@@ -150,9 +172,9 @@ def load_base_model(
 
     if quant_config is not None:
         load_kwargs["quantization_config"] = quant_config
-        # bitsandbytes handles device placement; device_map="auto" can
-        # conflict with it in some accelerate versions (causes .to() error)
-        load_kwargs["device_map"] = {"": 0}  # place everything on GPU 0
+        # Do NOT set device_map for quantized models — bitsandbytes handles
+        # device placement internally. Setting device_map causes accelerate's
+        # dispatch_model to call .to() which crashes with quantized models.
     else:
         load_kwargs["torch_dtype"] = compute_dtype
         load_kwargs["device_map"] = device_map
