@@ -9,7 +9,7 @@
 
 # ── Model ────────────────────────────────────────────────────────────────────
 model:
-  name: "google/gemma-2-2b-it"
+  name: "google/gemma-3-1b-it"
   max_seq_length: 512
   dtype: "float16"
   quantization: "4bit"
