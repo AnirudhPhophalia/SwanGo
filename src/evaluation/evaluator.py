@@ -162,7 +162,7 @@ def evaluate_dataset(
     }
 
     with open(out_path / f"{dataset_name}_results.json", "w") as f:
-        json.dump(results, f, indent=2)
+        json.dump(results, f, indent=2, default=str)
 
     return results
 
