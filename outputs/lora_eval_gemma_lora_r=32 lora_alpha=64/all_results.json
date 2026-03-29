@@ -1,0 +1,229 @@
+{
+  "cti_mcq": {
+    "dataset": "cti_mcq",
+    "num_samples": 2500,
+    "accuracy": 0.6512,
+    "confusion_matrix": [
+      [
+        162,
+        97,
+        88,
+        27
+      ],
+      [
+        62,
+        588,
+        137,
+        26
+      ],
+      [
+        34,
+        148,
+        730,
+        16
+      ],
+      [
+        38,
+        74,
+        125,
+        148
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.5473,
+        "recall": 0.4332,
+        "f1": 0.4836,
+        "support": 374
+      },
+      "B": {
+        "precision": 0.6483,
+        "recall": 0.7232,
+        "f1": 0.6837,
+        "support": 813
+      },
+      "C": {
+        "precision": 0.6759,
+        "recall": 0.7866,
+        "f1": 0.7271,
+        "support": 928
+      },
+      "D": {
+        "precision": 0.682,
+        "recall": 0.3844,
+        "f1": 0.4917,
+        "support": 385
+      },
+      "macro_avg": {
+        "precision": 0.6384,
+        "recall": 0.5819,
+        "f1": 0.5965,
+        "support": "2500"
+      },
+      "weighted_avg": {
+        "precision": 0.6486,
+        "recall": 0.6512,
+        "f1": 0.6403,
+        "support": "2500"
+      }
+    },
+    "prediction_distribution": {
+      "B": 907,
+      "A": 296,
+      "C": 1080,
+      "D": 217
+    }
+  },
+  "cybermetric": {
+    "dataset": "cybermetric",
+    "num_samples": 1022,
+    "accuracy": 0.4520547945205479,
+    "confusion_matrix": [
+      [
+        41,
+        49,
+        121,
+        25
+      ],
+      [
+        12,
+        148,
+        100,
+        22
+      ],
+      [
+        4,
+        27,
+        205,
+        9
+      ],
+      [
+        7,
+        44,
+        137,
+        68
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.6406,
+        "recall": 0.1737,
+        "f1": 0.2733,
+        "support": 236
+      },
+      "B": {
+        "precision": 0.5522,
+        "recall": 0.5248,
+        "f1": 0.5382,
+        "support": 282
+      },
+      "C": {
+        "precision": 0.3641,
+        "recall": 0.8367,
+        "f1": 0.5074,
+        "support": 245
+      },
+      "D": {
+        "precision": 0.5484,
+        "recall": 0.2656,
+        "f1": 0.3579,
+        "support": 256
+      },
+      "macro_avg": {
+        "precision": 0.5263,
+        "recall": 0.4502,
+        "f1": 0.4192,
+        "support": "1019"
+      },
+      "weighted_avg": {
+        "precision": 0.5265,
+        "recall": 0.4534,
+        "f1": 0.4242,
+        "support": "1019"
+      }
+    },
+    "prediction_distribution": {
+      "B": 268,
+      "C": 563,
+      "D": 124,
+      "A": 64,
+      "INVALID": 3
+    }
+  },
+  "seceval": {
+    "dataset": "seceval",
+    "num_samples": 1255,
+    "accuracy": 0.5250996015936255,
+    "confusion_matrix": [
+      [
+        122,
+        81,
+        126,
+        56
+      ],
+      [
+        15,
+        324,
+        125,
+        62
+      ],
+      [
+        6,
+        41,
+        162,
+        33
+      ],
+      [
+        1,
+        16,
+        32,
+        51
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.8472,
+        "recall": 0.3169,
+        "f1": 0.4612,
+        "support": 385
+      },
+      "B": {
+        "precision": 0.7013,
+        "recall": 0.616,
+        "f1": 0.6559,
+        "support": 526
+      },
+      "C": {
+        "precision": 0.364,
+        "recall": 0.6694,
+        "f1": 0.4716,
+        "support": 242
+      },
+      "D": {
+        "precision": 0.2525,
+        "recall": 0.51,
+        "f1": 0.3377,
+        "support": 100
+      },
+      "macro_avg": {
+        "precision": 0.5413,
+        "recall": 0.5281,
+        "f1": 0.4816,
+        "support": "1253"
+      },
+      "weighted_avg": {
+        "precision": 0.6452,
+        "recall": 0.5259,
+        "f1": 0.5351,
+        "support": "1253"
+      }
+    },
+    "prediction_distribution": {
+      "B": 462,
+      "C": 445,
+      "A": 144,
+      "D": 202,
+      "INVALID": 2
+    }
+  }
+}
