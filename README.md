@@ -27,7 +27,6 @@ SwanGo fine-tunes small language models on cybersecurity MCQ datasets to achieve
 
 - **Zero-Shot Baseline** — Evaluate the raw pre-trained model (no training needed)
 - **LoRA / QLoRA Fine-Tuning** — Parameter-efficient training (recommended)
-- **Baseline Training** — Full fine-tuning of a pretrained SLM (optional, requires more VRAM)
 - **Cross-Dataset Evaluation** — Evaluate on CTI-MCQ, CyberMetric, and SecEval benchmarks
 
 **Default Model**: `microsoft/phi-3-mini-4k-instruct` (3.8B params)  
@@ -57,8 +56,9 @@ SwanGo fine-tunes small language models on cybersecurity MCQ datasets to achieve
 ```
 SwanGo/
 ├── configs/
-│   ├── default.yaml                 # ⚙️ LoRA/QLoRA config (lr=2e-4)
-│   └── baseline.yaml               # ⚙️ Full fine-tuning config (lr=2e-5)
+│   ├── default.yaml                 # ⚙️ LoRA/QLoRA config for Phi-3
+│   ├── qwen.yaml                    # ⚙️ LoRA/QLoRA config for Qwen2.5
+│   └── gemma.yaml                   # ⚙️ LoRA/QLoRA config for Gemma
 ├── src/
 │   ├── __init__.py
 │   ├── config.py                    # Config loader (YAML → typed dataclasses)
@@ -82,7 +82,6 @@ SwanGo/
 ├── scripts/
 │   ├── run_zeroshot_baseline.py     # 🏃 Zero-shot evaluation (no training)
 │   ├── run_lora_finetune.py         # 🏃 LoRA fine-tuning pipeline
-│   ├── run_baseline.py              # 🏃 Full fine-tuning pipeline
 │   ├── run_eval_only.py             # 🏃 Standalone evaluation (any saved model)
 │   ├── run_evaluation.py            # 🏃 Evaluation with model-type flag
 │   └── debug_predictions.py         # 🔍 Debug: inspect raw model outputs
@@ -106,7 +105,7 @@ SwanGo/
 | RAM | 16 GB | 32 GB |
 | Disk | 20 GB free | 50 GB free |
 
-> **Note**: Zero-shot baseline and LoRA/QLoRA fit on 8 GB GPUs. Full fine-tuning requires 16+ GB VRAM.
+> **Note**: Zero-shot baseline and LoRA/QLoRA fit on 8 GB GPUs.
 
 ---
 
@@ -191,12 +190,13 @@ You need a HuggingFace token **only** if you switch to a **gated model** such as
 
 ## Configuration
 
-Two config files are provided:
+Three config files are provided for different models:
 
-| Config | Purpose | Learning Rate |
-|--------|---------|---------------|
-| `configs/default.yaml` | LoRA / QLoRA fine-tuning | `2e-4` |
-| `configs/baseline.yaml` | Full fine-tuning (baseline) | `2e-5` |
+| Config | Model | Training Method |
+|--------|-------|-----------------|
+| `configs/default.yaml` | Phi-3-Mini | LoRA / QLoRA |
+| `configs/qwen.yaml` | Qwen2.5-1.5B | LoRA / QLoRA |
+| `configs/gemma.yaml` | Gemma 3-1B | LoRA / QLoRA |
 
 Key settings in `configs/default.yaml`:
 
@@ -214,7 +214,7 @@ training:
   num_epochs: 5
   per_device_batch_size: 2
   gradient_accumulation_steps: 8   # Effective batch = 2 × 8 = 16
-  learning_rate: 2.0e-4            # For LoRA; baseline.yaml uses 2e-5
+  learning_rate: 2.0e-4            # LoRA learning rate
 
 data:
   cti_mcq_path: "data/raw/cti-mcq.tsv"
@@ -224,8 +224,6 @@ experiment:
   seed: 42
   name: "phi3_cyber_mcq"
 ```
-
-> ⚠️ **Important**: `learning_rate: 2e-4` is designed for LoRA. For full fine-tuning (baseline), use `configs/baseline.yaml` which sets `learning_rate: 2e-5`. Using 2e-4 for full fine-tuning will cause model collapse.
 
 ---
 
@@ -288,33 +286,13 @@ python scripts/run_lora_finetune.py --overrides data__max_train_samples=50 data_
 
 ---
 
-### 🔥 Stage 3: Full Fine-Tuning (Optional)
-
-Full fine-tuning without LoRA — requires more GPU memory. Only needed if your research specifically compares full FT vs LoRA.
-
-```bash
-python scripts/run_baseline.py
-```
-
-> ⚠️ Requires 16+ GB VRAM. Uses `configs/baseline.yaml` (lr=2e-5) by default.
-
-**Quick test:**
-```bash
-python scripts/run_baseline.py --overrides data__max_train_samples=50 data__max_eval_samples=20 training__num_epochs=2
-```
-
----
-
-### 🔥 Stage 4: Standalone Evaluation
+### 🔥 Stage 3: Standalone Evaluation
 
 Evaluate any saved model without re-training:
 
 ```bash
 # Evaluate LoRA model
 python scripts/run_eval_only.py --model_path models/lora_finetuned --is_lora
-
-# Evaluate baseline (full fine-tuned) model
-python scripts/run_eval_only.py --model_path models/baseline
 
 # Evaluate on specific datasets only
 python scripts/run_eval_only.py --model_path models/lora_finetuned --is_lora --datasets cti_mcq cybermetric
@@ -325,7 +303,7 @@ python scripts/debug_predictions.py --model_path models/lora_finetuned
 
 ---
 
-### 🔥 Stage 5: View Training Logs
+### 🔥 Stage 4: View Training Logs
 
 ```bash
 tensorboard --logdir logs/
@@ -335,7 +313,7 @@ Then open `http://localhost:6006` in your browser.
 
 ---
 
-### 🔥 Stage 6: Experiment with Hyperparameters
+### 🔥 Stage 5: Experiment with Hyperparameters
 
 ```bash
 # Higher LoRA rank
@@ -382,8 +360,7 @@ After training, find results in `outputs/`:
 ```
 outputs/
 ├── zeroshot_baseline/       # Zero-shot (no training) results
-├── lora_eval/               # LoRA fine-tuned model results
-└── baseline_eval/           # Full fine-tuning results (if run)
+└── lora_eval/               # LoRA fine-tuned model results
 ```
 
 ---
@@ -411,7 +388,6 @@ model:
 | CUDA out of memory during training | Reduce `training.per_device_batch_size` to 1, or reduce `model.max_seq_length` to 256 |
 | CUDA out of memory during evaluation | Use `run_eval_only.py` instead of Trainer.evaluate() — it uses memory-efficient generative inference |
 | `.to` not supported for 4-bit models | Already fixed — quantized models use `device_map={"": 0}` instead of `"auto"` |
-| Model outputs all `<unk>` tokens | Learning rate too high for full fine-tuning. Use `configs/baseline.yaml` (lr=2e-5) |
 | Model download slow | Set `HF_HOME` in `.env` to a fast disk. Models are cached after first download |
 | `trust_remote_code` warning | This is normal for Phi-3. The config has `trust_remote_code: true` |
 | Loss not decreasing | Try reducing `training.learning_rate` to `5e-5` |
