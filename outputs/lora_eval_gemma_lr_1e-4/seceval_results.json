@@ -1,0 +1,76 @@
+{
+  "dataset": "seceval",
+  "num_samples": 1255,
+  "accuracy": 0.6063745019920319,
+  "confusion_matrix": [
+    [
+      205,
+      75,
+      61,
+      43
+    ],
+    [
+      28,
+      359,
+      83,
+      56
+    ],
+    [
+      11,
+      45,
+      142,
+      44
+    ],
+    [
+      5,
+      22,
+      18,
+      55
+    ]
+  ],
+  "classification_report": {
+    "A": {
+      "precision": 0.8233,
+      "recall": 0.5339,
+      "f1": 0.6477,
+      "support": 384
+    },
+    "B": {
+      "precision": 0.7166,
+      "recall": 0.6825,
+      "f1": 0.6991,
+      "support": 526
+    },
+    "C": {
+      "precision": 0.4671,
+      "recall": 0.5868,
+      "f1": 0.5201,
+      "support": 242
+    },
+    "D": {
+      "precision": 0.2778,
+      "recall": 0.55,
+      "f1": 0.3691,
+      "support": 100
+    },
+    "macro_avg": {
+      "precision": 0.5712,
+      "recall": 0.5883,
+      "f1": 0.559,
+      "support": "1252"
+    },
+    "weighted_avg": {
+      "precision": 0.666,
+      "recall": 0.6078,
+      "f1": 0.6224,
+      "support": "1252"
+    }
+  },
+  "prediction_distribution": {
+    "A": 249,
+    "D": 198,
+    "B": 501,
+    "C": 304,
+    "INVALID": 3
+  }
+}

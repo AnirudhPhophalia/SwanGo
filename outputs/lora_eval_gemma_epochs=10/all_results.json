@@ -1,0 +1,229 @@
+{
+  "cti_mcq": {
+    "dataset": "cti_mcq",
+    "num_samples": 2500,
+    "accuracy": 0.6332,
+    "confusion_matrix": [
+      [
+        178,
+        87,
+        63,
+        46
+      ],
+      [
+        93,
+        559,
+        91,
+        70
+      ],
+      [
+        72,
+        151,
+        654,
+        51
+      ],
+      [
+        52,
+        62,
+        79,
+        192
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.4506,
+        "recall": 0.4759,
+        "f1": 0.4629,
+        "support": 374
+      },
+      "B": {
+        "precision": 0.6508,
+        "recall": 0.6876,
+        "f1": 0.6687,
+        "support": 813
+      },
+      "C": {
+        "precision": 0.7373,
+        "recall": 0.7047,
+        "f1": 0.7207,
+        "support": 928
+      },
+      "D": {
+        "precision": 0.5348,
+        "recall": 0.4987,
+        "f1": 0.5161,
+        "support": 385
+      },
+      "macro_avg": {
+        "precision": 0.5934,
+        "recall": 0.5917,
+        "f1": 0.5921,
+        "support": "2500"
+      },
+      "weighted_avg": {
+        "precision": 0.6351,
+        "recall": 0.6332,
+        "f1": 0.6337,
+        "support": "2500"
+      }
+    },
+    "prediction_distribution": {
+      "B": 859,
+      "A": 395,
+      "C": 887,
+      "D": 359
+    }
+  },
+  "cybermetric": {
+    "dataset": "cybermetric",
+    "num_samples": 1022,
+    "accuracy": 0.5459882583170255,
+    "confusion_matrix": [
+      [
+        140,
+        26,
+        30,
+        41
+      ],
+      [
+        66,
+        134,
+        26,
+        55
+      ],
+      [
+        46,
+        24,
+        136,
+        36
+      ],
+      [
+        48,
+        19,
+        38,
+        148
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.4667,
+        "recall": 0.5907,
+        "f1": 0.5214,
+        "support": 237
+      },
+      "B": {
+        "precision": 0.6601,
+        "recall": 0.4769,
+        "f1": 0.5537,
+        "support": 281
+      },
+      "C": {
+        "precision": 0.5913,
+        "recall": 0.562,
+        "f1": 0.5763,
+        "support": 242
+      },
+      "D": {
+        "precision": 0.5286,
+        "recall": 0.585,
+        "f1": 0.5553,
+        "support": 253
+      },
+      "macro_avg": {
+        "precision": 0.5617,
+        "recall": 0.5536,
+        "f1": 0.5517,
+        "support": "1013"
+      },
+      "weighted_avg": {
+        "precision": 0.5656,
+        "recall": 0.5508,
+        "f1": 0.552,
+        "support": "1013"
+      }
+    },
+    "prediction_distribution": {
+      "A": 300,
+      "C": 230,
+      "B": 203,
+      "D": 280,
+      "INVALID": 9
+    }
+  },
+  "seceval": {
+    "dataset": "seceval",
+    "num_samples": 1255,
+    "accuracy": 0.6231075697211156,
+    "confusion_matrix": [
+      [
+        209,
+        70,
+        64,
+        39
+      ],
+      [
+        22,
+        375,
+        75,
+        54
+      ],
+      [
+        11,
+        50,
+        147,
+        33
+      ],
+      [
+        5,
+        27,
+        17,
+        51
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.8462,
+        "recall": 0.5471,
+        "f1": 0.6645,
+        "support": 382
+      },
+      "B": {
+        "precision": 0.7184,
+        "recall": 0.7129,
+        "f1": 0.7156,
+        "support": 526
+      },
+      "C": {
+        "precision": 0.4851,
+        "recall": 0.61,
+        "f1": 0.5404,
+        "support": 241
+      },
+      "D": {
+        "precision": 0.2881,
+        "recall": 0.51,
+        "f1": 0.3682,
+        "support": 100
+      },
+      "macro_avg": {
+        "precision": 0.5845,
+        "recall": 0.595,
+        "f1": 0.5722,
+        "support": "1249"
+      },
+      "weighted_avg": {
+        "precision": 0.678,
+        "recall": 0.6261,
+        "f1": 0.6384,
+        "support": "1249"
+      }
+    },
+    "prediction_distribution": {
+      "B": 522,
+      "D": 177,
+      "A": 247,
+      "C": 303,
+      "INVALID": 6
+    }
+  }
+}

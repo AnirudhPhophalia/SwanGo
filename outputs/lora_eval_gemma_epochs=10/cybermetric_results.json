@@ -1,0 +1,76 @@
+{
+  "dataset": "cybermetric",
+  "num_samples": 1022,
+  "accuracy": 0.5459882583170255,
+  "confusion_matrix": [
+    [
+      140,
+      26,
+      30,
+      41
+    ],
+    [
+      66,
+      134,
+      26,
+      55
+    ],
+    [
+      46,
+      24,
+      136,
+      36
+    ],
+    [
+      48,
+      19,
+      38,
+      148
+    ]
+  ],
+  "classification_report": {
+    "A": {
+      "precision": 0.4667,
+      "recall": 0.5907,
+      "f1": 0.5214,
+      "support": 237
+    },
+    "B": {
+      "precision": 0.6601,
+      "recall": 0.4769,
+      "f1": 0.5537,
+      "support": 281
+    },
+    "C": {
+      "precision": 0.5913,
+      "recall": 0.562,
+      "f1": 0.5763,
+      "support": 242
+    },
+    "D": {
+      "precision": 0.5286,
+      "recall": 0.585,
+      "f1": 0.5553,
+      "support": 253
+    },
+    "macro_avg": {
+      "precision": 0.5617,
+      "recall": 0.5536,
+      "f1": 0.5517,
+      "support": "1013"
+    },
+    "weighted_avg": {
+      "precision": 0.5656,
+      "recall": 0.5508,
+      "f1": 0.552,
+      "support": "1013"
+    }
+  },
+  "prediction_distribution": {
+    "A": 300,
+    "C": 230,
+    "B": 203,
+    "D": 280,
+    "INVALID": 9
+  }
+}
