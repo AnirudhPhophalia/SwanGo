@@ -23,6 +23,7 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(_PROJECT_ROOT))
 
 from src.config import load_config
+from src.data.dataset_loader import get_combined_dataset_splits
 from src.evaluation.evaluator import evaluate_all_datasets
 from src.inference.predictor import CyberMCQPredictor
 from src.utils.logging_utils import setup_logging
@@ -77,11 +78,26 @@ def main():
         max_new_tokens=cfg.evaluation.max_new_tokens,
     )
 
+    logger.info("Loading identical 30/70 dataset splits for fair baseline comparison...")
+    train_ratio = getattr(cfg.data, "train_fraction", 0.3)
+    raw_splits = get_combined_dataset_splits(
+        cfg=cfg,
+        seed=cfg.experiment.seed,
+        train_ratio=train_ratio,
+    )
+
+    eval_datasets_dict = {
+        "cti_mcq_70": raw_splits["test"].filter(lambda x: x["source"] == "cti_mcq"),
+        "cybermetric_70": raw_splits["test"].filter(lambda x: x["source"] == "cybermetric"),
+        "seceval_70": raw_splits["test"].filter(lambda x: x["source"] == "seceval"),
+        "combined_70": raw_splits["test"],
+    }
+
     eval_results = evaluate_all_datasets(
         predictor=predictor,
         cfg=cfg,
         output_dir=output_dir,
-        dataset_names=args.datasets,
+        datasets_dict=eval_datasets_dict,
     )
 
     logger.info("=" * 70)

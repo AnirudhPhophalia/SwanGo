@@ -174,6 +174,7 @@ def evaluate_all_datasets(
     cfg: PipelineConfig,
     output_dir: str,
     dataset_names: Optional[List[str]] = None,
+    datasets_dict: Optional[Dict[str, Dataset]] = None,
 ) -> Dict[str, Dict[str, Any]]:
     """
     Evaluate the model on all configured datasets and produce comparison plots.
@@ -194,40 +195,54 @@ def evaluate_all_datasets(
     dict
         Mapping {dataset_name: results_dict}.
     """
-    if dataset_names is None:
-        dataset_names = cfg.evaluation.datasets
-
-    # Map dataset names to their paths
-    path_map = {
-        "cti_mcq": cfg.data.cti_mcq_path,
-        "cybermetric": cfg.data.cybermetric_val_path,
-        "seceval": cfg.data.seceval_path,
-    }
-
     all_results: Dict[str, Dict[str, Any]] = {}
 
-    for name in dataset_names:
-        path = path_map.get(name)
-        if path is None:
-            logger.warning("No path configured for dataset %r, skipping.", name)
-            continue
+    if datasets_dict is not None:
+        for name, dataset in datasets_dict.items():
+            try:
+                results = evaluate_dataset(
+                    predictor=predictor,
+                    dataset=dataset,
+                    dataset_name=name,
+                    output_dir=output_dir,
+                    max_samples=cfg.data.max_eval_samples,
+                )
+                all_results[name] = results
+            except Exception as e:
+                logger.error("Failed to evaluate %s: %s", name, e, exc_info=True)
+    else:
+        if dataset_names is None:
+            dataset_names = cfg.evaluation.datasets
 
-        if not Path(path).exists():
-            logger.warning("Dataset file not found: %s, skipping %s.", path, name)
-            continue
+        # Map dataset names to their paths
+        path_map = {
+            "cti_mcq": cfg.data.cti_mcq_path,
+            "cybermetric": getattr(cfg.data, "cybermetric_path", getattr(cfg.data, "cybermetric_train_path", None)),
+            "seceval": cfg.data.seceval_path,
+        }
 
-        try:
-            dataset = load_dataset_by_name(name, path)
-            results = evaluate_dataset(
-                predictor=predictor,
-                dataset=dataset,
-                dataset_name=name,
-                output_dir=output_dir,
-                max_samples=cfg.data.max_eval_samples,
-            )
-            all_results[name] = results
-        except Exception as e:
-            logger.error("Failed to evaluate %s: %s", name, e, exc_info=True)
+        for name in dataset_names:
+            path = path_map.get(name)
+            if path is None:
+                logger.warning("No path configured for dataset %r, skipping.", name)
+                continue
+
+            if not Path(path).exists():
+                logger.warning("Dataset file not found: %s, skipping %s.", path, name)
+                continue
+
+            try:
+                dataset = load_dataset_by_name(name, path)
+                results = evaluate_dataset(
+                    predictor=predictor,
+                    dataset=dataset,
+                    dataset_name=name,
+                    output_dir=output_dir,
+                    max_samples=cfg.data.max_eval_samples,
+                )
+                all_results[name] = results
+            except Exception as e:
+                logger.error("Failed to evaluate %s: %s", name, e, exc_info=True)
 
     # Comparison plot
     if len(all_results) > 1:

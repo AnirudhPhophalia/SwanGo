@@ -389,3 +389,48 @@ def prepare_train_val_split(
     logger.info("Split sizes: train=%d, validation=%d",
                 len(result["train"]), len(result["validation"]))
     return result
+
+
+def get_combined_dataset_splits(
+    cfg: Any,
+    seed: int,
+    train_ratio: float = 0.3,
+) -> DatasetDict:
+    """
+    Load all three datasets (CTI-MCQ, CyberMetric, SecEval), split them individually 
+    into train and test subsets based on the train_ratio, and concatenate them.
+    
+    Returns a unifying DatasetDict containing 'train' and 'test' combinations.
+    """
+    from datasets import concatenate_datasets
+    
+    cti_path = getattr(cfg.data, "cti_mcq_path", None)
+    cyber_path = getattr(cfg.data, "cybermetric_path", getattr(cfg.data, "cybermetric_train_path", None))
+    sec_path = getattr(cfg.data, "seceval_path", None)
+    
+    cti = load_cti_mcq(cti_path)
+    cyber = load_cybermetric(cyber_path)
+    sec = load_seceval(sec_path)
+    
+    test_size = 1.0 - train_ratio
+    cti_splits = cti.train_test_split(test_size=test_size, seed=seed)
+    cyber_splits = cyber.train_test_split(test_size=test_size, seed=seed)
+    sec_splits = sec.train_test_split(test_size=test_size, seed=seed)
+    
+    train_merged = concatenate_datasets([cti_splits["train"], cyber_splits["train"], sec_splits["train"]])
+    test_merged = concatenate_datasets([cti_splits["test"], cyber_splits["test"], sec_splits["test"]])
+    
+    # Shuffle the resulting datasets
+    train_merged = train_merged.shuffle(seed=seed)
+    test_merged = test_merged.shuffle(seed=seed)
+    
+    result = DatasetDict({
+        "train": train_merged,
+        "test": test_merged,
+    })
+    
+    logger.info(
+        "Combined split sizes (30/70): train=%d, test=%d",
+        len(result["train"]), len(result["test"])
+    )
+    return result

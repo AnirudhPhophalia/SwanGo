@@ -21,8 +21,7 @@ sys.path.insert(0, str(_PROJECT_ROOT))
 from src.config import load_config
 from src.data.dataset_loader import (
     add_formatted_prompts,
-    load_cti_mcq,
-    prepare_train_val_split,
+    get_combined_dataset_splits,
     tokenize_dataset,
 )
 from src.evaluation.evaluator import evaluate_all_datasets
@@ -89,29 +88,21 @@ def main():
     # ── Step 1: Load and preprocess dataset ──────────────────────────────
     logger.info("Step 1: Loading multiple datasets (CTI-MCQ, CyberMetric, SecEval)...")
 
-    from src.data.dataset_loader import load_cybermetric, load_seceval
-    from datasets import concatenate_datasets
+    from datasets import DatasetDict
 
-    # Load datasets
-    cti = load_cti_mcq(cfg.data.cti_mcq_path)
-    cyber = load_cybermetric(cfg.data.cybermetric_path)
-    sec = load_seceval(cfg.data.seceval_path)
-
-    # Take 30% of each dataset
-    def sample_dataset(ds, fraction, seed):
-        return ds.shuffle(seed=seed).select(range(int(len(ds) * fraction)))
-
-    cti = sample_dataset(cti, 0.3, cfg.experiment.seed)
-    cyber = sample_dataset(cyber, 0.3, cfg.experiment.seed)
-    sec = sample_dataset(sec, 0.3, cfg.experiment.seed)
-
-    # Merge datasets
-    dataset = concatenate_datasets([cti, cyber, sec])
+    # Load uniformly split datasets
+    train_ratio = getattr(cfg.data, "train_fraction", 0.3)
+    raw_splits = get_combined_dataset_splits(
+        cfg=cfg,
+        seed=cfg.experiment.seed,
+        train_ratio=train_ratio,
+    )
 
     # Format prompts
-    dataset = add_formatted_prompts(dataset)
+    raw_splits["train"] = add_formatted_prompts(raw_splits["train"])
+    raw_splits["test"] = add_formatted_prompts(raw_splits["test"])
 
-    logger.info(f"Final merged dataset size: {len(dataset)}")
+    logger.info(f"Final merged dataset size: train={len(raw_splits['train'])}, test={len(raw_splits['test'])}")
 
 
     # ── Step 2: Load model with quantization + LoRA ──────────────────────
@@ -137,20 +128,28 @@ def main():
     model = apply_lora(model, lora_config)
 
     # ── Step 3: Tokenize and split ───────────────────────────────────────
-    logger.info("Step 3: Tokenizing and splitting...")
-    tokenized = tokenize_dataset(
-        dataset, tokenizer,
+    logger.info("Step 3: Tokenizing and readying splits...")
+    
+    train_tokenized = tokenize_dataset(
+        raw_splits["train"], tokenizer,
+        max_length=cfg.model.max_seq_length,
+        use_chat_template=True,
+    )
+    test_tokenized = tokenize_dataset(
+        raw_splits["test"], tokenizer,
         max_length=cfg.model.max_seq_length,
         use_chat_template=True,
     )
 
-    splits = prepare_train_val_split(
-        tokenized,
-        val_ratio=cfg.data.val_split_ratio,
-        seed=cfg.experiment.seed,
-        max_train=cfg.data.max_train_samples,
-        max_val=cfg.data.max_eval_samples,
-    )
+    if cfg.data.max_train_samples:
+        train_tokenized = train_tokenized.select(range(min(cfg.data.max_train_samples, len(train_tokenized))))
+    if cfg.data.max_eval_samples:
+        test_tokenized = test_tokenized.select(range(min(cfg.data.max_eval_samples, len(test_tokenized))))
+
+    splits = DatasetDict({
+        "train": train_tokenized,
+        "validation": test_tokenized,
+    })
 
     # ── Step 4: Train ────────────────────────────────────────────────────
     output_dir = cfg.lora_model_dir
@@ -187,10 +186,18 @@ def main():
         max_new_tokens=cfg.evaluation.max_new_tokens,
     )
 
+    eval_datasets_dict = {
+        "cti_mcq_70": raw_splits["test"].filter(lambda x: x["source"] == "cti_mcq"),
+        "cybermetric_70": raw_splits["test"].filter(lambda x: x["source"] == "cybermetric"),
+        "seceval_70": raw_splits["test"].filter(lambda x: x["source"] == "seceval"),
+        "combined_70": raw_splits["test"],
+    }
+
     eval_results = evaluate_all_datasets(
         predictor=predictor,
         cfg=cfg,
         output_dir=eval_output,
+        datasets_dict=eval_datasets_dict,
     )
 
     logger.info("=" * 70)
