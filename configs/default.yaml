@@ -60,12 +60,14 @@ data:
   # CTI-MCQ (primary training dataset)
   cti_mcq_path: "data/raw/cti-mcq.tsv"
   # CyberMetric (evaluation only)
-  cybermetric_train_path: "CyberMetricData/raw/train-00000-of-00001-bc9349bb8e74169f.parquet"
+  # cybermetric_train_path: "CyberMetricData/raw/train-00000-of-00001-bc9349bb8e74169f.parquet"
+  cybermetric_path: "CyberMetricData/raw/train-00000-of-00001-bc9349bb8e74169f.parquet"
   cybermetric_val_path: "CyberMetricData/raw/validation-00000-of-00001-3fc6fb4f8b0b716b.parquet"
   # SecEval (evaluation only)
   seceval_path: "SecEvalData/raw/questions.json"
   # Splits
   val_split_ratio: 0.15
+  train_fraction: 0.3
   # Debug: limit samples (null = use all)
   max_train_samples: null
   max_eval_samples: null

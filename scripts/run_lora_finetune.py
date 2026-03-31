@@ -87,9 +87,32 @@ def main():
     logger.info("=" * 70)
 
     # ── Step 1: Load and preprocess dataset ──────────────────────────────
-    logger.info("Step 1: Loading CTI-MCQ dataset...")
-    dataset = load_cti_mcq(cfg.data.cti_mcq_path)
+    logger.info("Step 1: Loading multiple datasets (CTI-MCQ, CyberMetric, SecEval)...")
+
+    from src.data.dataset_loader import load_cybermetric, load_seceval
+    from datasets import concatenate_datasets
+
+    # Load datasets
+    cti = load_cti_mcq(cfg.data.cti_mcq_path)
+    cyber = load_cybermetric(cfg.data.cybermetric_path)
+    sec = load_seceval(cfg.data.seceval_path)
+
+    # Take 30% of each dataset
+    def sample_dataset(ds, fraction, seed):
+        return ds.shuffle(seed=seed).select(range(int(len(ds) * fraction)))
+
+    cti = sample_dataset(cti, 0.3, cfg.experiment.seed)
+    cyber = sample_dataset(cyber, 0.3, cfg.experiment.seed)
+    sec = sample_dataset(sec, 0.3, cfg.experiment.seed)
+
+    # Merge datasets
+    dataset = concatenate_datasets([cti, cyber, sec])
+
+    # Format prompts
     dataset = add_formatted_prompts(dataset)
+
+    logger.info(f"Final merged dataset size: {len(dataset)}")
+
 
     # ── Step 2: Load model with quantization + LoRA ──────────────────────
     logger.info("Step 2: Loading model with quantization + LoRA...")
