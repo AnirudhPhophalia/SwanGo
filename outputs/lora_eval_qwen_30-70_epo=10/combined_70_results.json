@@ -1,0 +1,75 @@
+{
+  "dataset": "combined_70",
+  "num_samples": 9062,
+  "accuracy": 0.7423306113440742,
+  "confusion_matrix": [
+    [
+      1819,
+      103,
+      68,
+      73
+    ],
+    [
+      518,
+      1801,
+      127,
+      87
+    ],
+    [
+      490,
+      164,
+      1724,
+      115
+    ],
+    [
+      410,
+      99,
+      81,
+      1383
+    ]
+  ],
+  "classification_report": {
+    "A": {
+      "precision": 0.5619,
+      "recall": 0.8817,
+      "f1": 0.6864,
+      "support": 2063
+    },
+    "B": {
+      "precision": 0.8311,
+      "recall": 0.711,
+      "f1": 0.7664,
+      "support": 2533
+    },
+    "C": {
+      "precision": 0.862,
+      "recall": 0.6915,
+      "f1": 0.7674,
+      "support": 2493
+    },
+    "D": {
+      "precision": 0.8341,
+      "recall": 0.701,
+      "f1": 0.7618,
+      "support": 1973
+    },
+    "macro_avg": {
+      "precision": 0.7723,
+      "recall": 0.7463,
+      "f1": 0.7455,
+      "support": "9062"
+    },
+    "weighted_avg": {
+      "precision": 0.779,
+      "recall": 0.7423,
+      "f1": 0.7475,
+      "support": "9062"
+    }
+  },
+  "prediction_distribution": {
+    "A": 3237,
+    "B": 2167,
+    "D": 1658,
+    "C": 2000
+  }
+}

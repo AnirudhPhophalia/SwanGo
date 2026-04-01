@@ -1,0 +1,302 @@
+{
+  "cti_mcq_70": {
+    "dataset": "cti_mcq_70",
+    "num_samples": 1750,
+    "accuracy": 0.5542857142857143,
+    "confusion_matrix": [
+      [
+        184,
+        22,
+        27,
+        18
+      ],
+      [
+        175,
+        295,
+        59,
+        50
+      ],
+      [
+        172,
+        56,
+        362,
+        56
+      ],
+      [
+        83,
+        29,
+        33,
+        129
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.2997,
+        "recall": 0.7331,
+        "f1": 0.4254,
+        "support": 251
+      },
+      "B": {
+        "precision": 0.7338,
+        "recall": 0.5095,
+        "f1": 0.6014,
+        "support": 579
+      },
+      "C": {
+        "precision": 0.7526,
+        "recall": 0.5604,
+        "f1": 0.6424,
+        "support": 646
+      },
+      "D": {
+        "precision": 0.5099,
+        "recall": 0.4708,
+        "f1": 0.4896,
+        "support": 274
+      },
+      "macro_avg": {
+        "precision": 0.574,
+        "recall": 0.5684,
+        "f1": 0.5397,
+        "support": "1750"
+      },
+      "weighted_avg": {
+        "precision": 0.6434,
+        "recall": 0.5543,
+        "f1": 0.5738,
+        "support": "1750"
+      }
+    },
+    "prediction_distribution": {
+      "A": 614,
+      "D": 253,
+      "C": 481,
+      "B": 402
+    }
+  },
+  "cybermetric_70": {
+    "dataset": "cybermetric_70",
+    "num_samples": 6433,
+    "accuracy": 0.7658946059381315,
+    "confusion_matrix": [
+      [
+        1108,
+        123,
+        106,
+        194
+      ],
+      [
+        94,
+        1213,
+        111,
+        173
+      ],
+      [
+        86,
+        147,
+        1242,
+        201
+      ],
+      [
+        94,
+        95,
+        82,
+        1364
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.8017,
+        "recall": 0.7237,
+        "f1": 0.7607,
+        "support": 1531
+      },
+      "B": {
+        "precision": 0.7687,
+        "recall": 0.7624,
+        "f1": 0.7655,
+        "support": 1591
+      },
+      "C": {
+        "precision": 0.806,
+        "recall": 0.7411,
+        "f1": 0.7721,
+        "support": 1676
+      },
+      "D": {
+        "precision": 0.706,
+        "recall": 0.8343,
+        "f1": 0.7648,
+        "support": 1635
+      },
+      "macro_avg": {
+        "precision": 0.7706,
+        "recall": 0.7654,
+        "f1": 0.7658,
+        "support": "6433"
+      },
+      "weighted_avg": {
+        "precision": 0.7703,
+        "recall": 0.7659,
+        "f1": 0.7659,
+        "support": "6433"
+      }
+    },
+    "prediction_distribution": {
+      "D": 1932,
+      "B": 1578,
+      "A": 1382,
+      "C": 1541
+    }
+  },
+  "seceval_70": {
+    "dataset": "seceval_70",
+    "num_samples": 879,
+    "accuracy": 0.8077360637087599,
+    "confusion_matrix": [
+      [
+        251,
+        15,
+        4,
+        11
+      ],
+      [
+        41,
+        287,
+        14,
+        21
+      ],
+      [
+        18,
+        20,
+        130,
+        3
+      ],
+      [
+        6,
+        7,
+        9,
+        42
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.7943,
+        "recall": 0.8932,
+        "f1": 0.8409,
+        "support": 281
+      },
+      "B": {
+        "precision": 0.8723,
+        "recall": 0.7906,
+        "f1": 0.8295,
+        "support": 363
+      },
+      "C": {
+        "precision": 0.828,
+        "recall": 0.7602,
+        "f1": 0.7927,
+        "support": 171
+      },
+      "D": {
+        "precision": 0.5455,
+        "recall": 0.6562,
+        "f1": 0.5957,
+        "support": 64
+      },
+      "macro_avg": {
+        "precision": 0.76,
+        "recall": 0.7751,
+        "f1": 0.7647,
+        "support": "879"
+      },
+      "weighted_avg": {
+        "precision": 0.815,
+        "recall": 0.8077,
+        "f1": 0.8089,
+        "support": "879"
+      }
+    },
+    "prediction_distribution": {
+      "B": 329,
+      "A": 316,
+      "C": 157,
+      "D": 77
+    }
+  },
+  "combined_70": {
+    "dataset": "combined_70",
+    "num_samples": 9062,
+    "accuracy": 0.735709556389318,
+    "confusion_matrix": [
+      [
+        1514,
+        178,
+        141,
+        230
+      ],
+      [
+        228,
+        1858,
+        192,
+        255
+      ],
+      [
+        211,
+        254,
+        1752,
+        276
+      ],
+      [
+        152,
+        148,
+        130,
+        1543
+      ]
+    ],
+    "classification_report": {
+      "A": {
+        "precision": 0.7192,
+        "recall": 0.7339,
+        "f1": 0.7265,
+        "support": 2063
+      },
+      "B": {
+        "precision": 0.7621,
+        "recall": 0.7335,
+        "f1": 0.7475,
+        "support": 2533
+      },
+      "C": {
+        "precision": 0.791,
+        "recall": 0.7028,
+        "f1": 0.7443,
+        "support": 2493
+      },
+      "D": {
+        "precision": 0.6697,
+        "recall": 0.7821,
+        "f1": 0.7215,
+        "support": 1973
+      },
+      "macro_avg": {
+        "precision": 0.7355,
+        "recall": 0.7381,
+        "f1": 0.735,
+        "support": "9062"
+      },
+      "weighted_avg": {
+        "precision": 0.7402,
+        "recall": 0.7357,
+        "f1": 0.7362,
+        "support": "9062"
+      }
+    },
+    "prediction_distribution": {
+      "D": 2304,
+      "A": 2105,
+      "B": 2438,
+      "C": 2215
+    }
+  }
+}
