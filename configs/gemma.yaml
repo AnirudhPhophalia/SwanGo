@@ -33,12 +33,12 @@ lora:
 
 # ── Training ─────────────────────────────────────────────────────────────────
 training:
-  num_epochs: 5
-  per_device_batch_size: 2
-  gradient_accumulation_steps: 8
-  learning_rate: 2.0e-4
-  weight_decay: 0.01
-  warmup_ratio: 0.1
+  num_epochs: 12
+  per_device_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 1.0e-4
+  weight_decay: 0.05
+  warmup_ratio: 0.125
   lr_scheduler_type: "cosine"
   fp16: false
   bf16: true
