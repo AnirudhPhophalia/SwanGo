@@ -48,6 +48,14 @@ Thumbs.db
 # Large datasets / generated data (tweak as needed)
 /raw_data/
 /filtered_data/
+
+# Exclude large model files > 100MB
+models/**/optimizer.pt
+models/**/*.safetensors
+models/**/model-*.safetensors
+models/**/model.safetensors.index.json
+models/**/rng_state.pth
+.venv311/
 /domain_classified/
 /reviewed_data/
 /final_dataset/
