@@ -1,0 +1,145 @@
+[2026-03-28 09:56:16] INFO     __main__ — ======================================================================
+[2026-03-28 09:56:16] INFO     __main__ — EVALUATION ONLY PIPELINE
+[2026-03-28 09:56:16] INFO     __main__ —   Model path   : E:\slmCyber\models\baseline
+[2026-03-28 09:56:16] INFO     __main__ —   Is LoRA      : False
+[2026-03-28 09:56:16] INFO     __main__ —   Quantization : none
+[2026-03-28 09:56:16] INFO     __main__ —   Max new tok  : 5
+[2026-03-28 09:56:16] INFO     __main__ —   Output dir   : E:\slmCyber\outputs\baseline_eval
+[2026-03-28 09:56:16] INFO     __main__ —   Datasets     : ['cti_mcq', 'cybermetric', 'seceval']
+[2026-03-28 09:56:16] INFO     __main__ — ======================================================================
+[2026-03-28 09:56:16] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 09:56:16] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 09:56:16] INFO     src.evaluation.evaluator — Evaluating on cti_mcq (2500 samples)...
+[2026-03-28 09:56:23] INFO     src.inference.predictor — Loading tokenizer from microsoft/phi-3-mini-4k-instruct
+[2026-03-28 09:56:23] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 09:56:24] INFO     src.inference.predictor — Loading full model from E:\slmCyber\models\baseline
+[2026-03-28 09:56:25] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 09:56:25] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 09:56:25] INFO     accelerate.utils.modeling — We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+[2026-03-28 09:56:29] INFO     src.inference.predictor — Predictor ready on cuda
+[2026-03-28 09:56:29] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — You are not running the flash-attention implementation, expect numerical differences.
+[2026-03-28 09:56:33] INFO     src.inference.predictor — Prediction progress: 10 / 313 batches
+[2026-03-28 09:56:36] INFO     src.inference.predictor — Prediction progress: 20 / 313 batches
+[2026-03-28 09:56:39] INFO     src.inference.predictor — Prediction progress: 30 / 313 batches
+[2026-03-28 09:56:43] INFO     src.inference.predictor — Prediction progress: 40 / 313 batches
+[2026-03-28 09:56:46] INFO     src.inference.predictor — Prediction progress: 50 / 313 batches
+[2026-03-28 09:56:49] INFO     src.inference.predictor — Prediction progress: 60 / 313 batches
+[2026-03-28 09:56:52] INFO     src.inference.predictor — Prediction progress: 70 / 313 batches
+[2026-03-28 09:56:55] INFO     src.inference.predictor — Prediction progress: 80 / 313 batches
+[2026-03-28 09:56:58] INFO     src.inference.predictor — Prediction progress: 90 / 313 batches
+[2026-03-28 09:57:01] INFO     src.inference.predictor — Prediction progress: 100 / 313 batches
+[2026-03-28 09:57:04] INFO     src.inference.predictor — Prediction progress: 110 / 313 batches
+[2026-03-28 09:57:07] INFO     src.inference.predictor — Prediction progress: 120 / 313 batches
+[2026-03-28 09:57:10] INFO     src.inference.predictor — Prediction progress: 130 / 313 batches
+[2026-03-28 09:57:14] INFO     src.inference.predictor — Prediction progress: 140 / 313 batches
+[2026-03-28 09:57:17] INFO     src.inference.predictor — Prediction progress: 150 / 313 batches
+[2026-03-28 09:57:20] INFO     src.inference.predictor — Prediction progress: 160 / 313 batches
+[2026-03-28 09:57:23] INFO     src.inference.predictor — Prediction progress: 170 / 313 batches
+[2026-03-28 09:57:26] INFO     src.inference.predictor — Prediction progress: 180 / 313 batches
+[2026-03-28 09:57:29] INFO     src.inference.predictor — Prediction progress: 190 / 313 batches
+[2026-03-28 09:57:33] INFO     src.inference.predictor — Prediction progress: 200 / 313 batches
+[2026-03-28 09:57:36] INFO     src.inference.predictor — Prediction progress: 210 / 313 batches
+[2026-03-28 09:57:39] INFO     src.inference.predictor — Prediction progress: 220 / 313 batches
+[2026-03-28 09:57:42] INFO     src.inference.predictor — Prediction progress: 230 / 313 batches
+[2026-03-28 09:57:45] INFO     src.inference.predictor — Prediction progress: 240 / 313 batches
+[2026-03-28 09:57:48] INFO     src.inference.predictor — Prediction progress: 250 / 313 batches
+[2026-03-28 09:57:51] INFO     src.inference.predictor — Prediction progress: 260 / 313 batches
+[2026-03-28 09:57:54] INFO     src.inference.predictor — Prediction progress: 270 / 313 batches
+[2026-03-28 09:57:57] INFO     src.inference.predictor — Prediction progress: 280 / 313 batches
+[2026-03-28 09:58:00] INFO     src.inference.predictor — Prediction progress: 290 / 313 batches
+[2026-03-28 09:58:03] INFO     src.inference.predictor — Prediction progress: 300 / 313 batches
+[2026-03-28 09:58:07] INFO     src.inference.predictor — Prediction progress: 310 / 313 batches
+[2026-03-28 09:58:07] INFO     src.inference.predictor — Batch prediction complete: 2500 samples
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator — RESULTS for cti_mcq
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —   Accuracy: 0.0000 (0 / 2500)
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —   Prediction distribution: {'INVALID': 2500}
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —     A: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —     B: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —     C: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —     D: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator —   Macro avg: P=0.000 R=0.000 F1=0.000
+[2026-03-28 09:58:07] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 09:58:08] ERROR    src.evaluation.evaluator — Failed to evaluate cti_mcq: Object of type int64 is not JSON serializable
+Traceback (most recent call last):
+  File "E:\slmCyber\src\evaluation\evaluator.py", line 221, in evaluate_all_datasets
+    results = evaluate_dataset(
+              ^^^^^^^^^^^^^^^^^
+  File "E:\slmCyber\src\evaluation\evaluator.py", line 165, in evaluate_dataset
+    json.dump(results, f, indent=2)
+  File "C:\Users\DrPayal\Python311\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable
+[2026-03-28 09:58:08] INFO     src.data.dataset_loader — Loading CyberMetric from E:\slmCyber\CyberMetricData\raw\validation-00000-of-00001-3fc6fb4f8b0b716b.parquet
+[2026-03-28 09:58:08] INFO     src.data.dataset_loader — CyberMetric: loaded 1022 samples
+[2026-03-28 09:58:08] INFO     src.evaluation.evaluator — Evaluating on cybermetric (1022 samples)...
+[2026-03-28 09:58:12] INFO     src.inference.predictor — Prediction progress: 10 / 128 batches
+[2026-03-28 09:58:16] INFO     src.inference.predictor — Prediction progress: 20 / 128 batches
+[2026-03-28 09:58:20] INFO     src.inference.predictor — Prediction progress: 30 / 128 batches
+[2026-03-28 09:58:24] INFO     src.inference.predictor — Prediction progress: 40 / 128 batches
+[2026-03-28 09:58:28] INFO     src.inference.predictor — Prediction progress: 50 / 128 batches
+[2026-03-28 09:58:32] INFO     src.inference.predictor — Prediction progress: 60 / 128 batches
+[2026-03-28 09:58:37] INFO     src.inference.predictor — Prediction progress: 70 / 128 batches
+[2026-03-28 09:58:41] INFO     src.inference.predictor — Prediction progress: 80 / 128 batches
+[2026-03-28 09:58:45] INFO     src.inference.predictor — Prediction progress: 90 / 128 batches
+[2026-03-28 09:58:49] INFO     src.inference.predictor — Prediction progress: 100 / 128 batches
+[2026-03-28 09:58:53] INFO     src.inference.predictor — Prediction progress: 110 / 128 batches
+[2026-03-28 09:58:56] INFO     src.inference.predictor — Prediction progress: 120 / 128 batches
+[2026-03-28 09:58:59] INFO     src.inference.predictor — Batch prediction complete: 1022 samples
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator — RESULTS for cybermetric
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —   Accuracy: 0.0000 (0 / 1022)
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —   Prediction distribution: {'INVALID': 1022}
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —     A: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —     B: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —     C: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —     D: P=0.000 R=0.000 F1=0.000 (n=0)
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator —   Macro avg: P=0.000 R=0.000 F1=0.000
+[2026-03-28 09:58:59] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 09:59:00] ERROR    src.evaluation.evaluator — Failed to evaluate cybermetric: Object of type int64 is not JSON serializable
+Traceback (most recent call last):
+  File "E:\slmCyber\src\evaluation\evaluator.py", line 221, in evaluate_all_datasets
+    results = evaluate_dataset(
+              ^^^^^^^^^^^^^^^^^
+  File "E:\slmCyber\src\evaluation\evaluator.py", line 165, in evaluate_dataset
+    json.dump(results, f, indent=2)
+  File "C:\Users\DrPayal\Python311\Lib\json\__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "C:\Users\DrPayal\Python311\Lib\json\encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable
+[2026-03-28 09:59:00] INFO     src.data.dataset_loader — Loading SecEval from E:\slmCyber\SecEvalData\raw\questions.json
+[2026-03-28 09:59:00] INFO     src.data.dataset_loader — SecEval: loaded 1255 samples
+[2026-03-28 09:59:00] INFO     src.evaluation.evaluator — Evaluating on seceval (1255 samples)...
+[2026-03-28 09:59:04] INFO     src.inference.predictor — Prediction progress: 10 / 157 batches
+[2026-03-28 09:59:08] INFO     src.inference.predictor — Prediction progress: 20 / 157 batches
+[2026-03-28 09:59:13] INFO     src.inference.predictor — Prediction progress: 30 / 157 batches
+[2026-03-28 09:59:17] INFO     src.inference.predictor — Prediction progress: 40 / 157 batches
+[2026-03-28 09:59:21] INFO     src.inference.predictor — Prediction progress: 50 / 157 batches
+[2026-03-28 09:59:25] INFO     src.inference.predictor — Prediction progress: 60 / 157 batches

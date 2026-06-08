@@ -33,17 +33,17 @@ Thumbs.db
 .ipynb_checkpoints/
 
 # Logs
-logs/
-*.log
+# logs/
+# *.log
 
 # Model checkpoints and outputs
-/models/
-finetuned_models/
-checkpoints/
-checkpoint*/
-*.ckpt
-*.pth
-*.pt
+# /models/
+# finetuned_models/
+# checkpoints/
+# checkpoint*/
+# *.ckpt
+# *.pth
+# *.pt
 
 # Large datasets / generated data (tweak as needed)
 /raw_data/
@@ -74,3 +74,5 @@ secrets.toml
 Thumbs.db
 
 # End of file
+
+/Nano_gcg

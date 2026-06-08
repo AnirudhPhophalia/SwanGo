@@ -1,0 +1,341 @@
+[2026-03-28 10:32:42] INFO     __main__ — ======================================================================
+[2026-03-28 10:32:42] INFO     __main__ — LoRA FINE-TUNING PIPELINE
+[2026-03-28 10:32:42] INFO     __main__ — Model: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:32:42] INFO     __main__ — LoRA config: r=16, alpha=32, dropout=0.05
+[2026-03-28 10:32:42] INFO     __main__ — Quantization: 4bit
+[2026-03-28 10:32:42] INFO     __main__ — ======================================================================
+[2026-03-28 10:32:42] INFO     __main__ — Step 1: Loading CTI-MCQ dataset...
+[2026-03-28 10:32:42] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 10:32:42] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 10:32:42] INFO     __main__ — Step 2: Loading model with quantization + LoRA...
+[2026-03-28 10:32:42] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:32:43] INFO     src.model.model_loader — Loading model: microsoft/phi-3-mini-4k-instruct | dtype=float16 | quantization=4bit
+[2026-03-28 10:32:45] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 10:32:45] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 10:32:45] INFO     accelerate.utils.modeling — We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+[2026-03-28 10:36:51] INFO     __main__ — ======================================================================
+[2026-03-28 10:36:51] INFO     __main__ — LoRA FINE-TUNING PIPELINE
+[2026-03-28 10:36:51] INFO     __main__ — Model: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:36:51] INFO     __main__ — LoRA config: r=16, alpha=32, dropout=0.05
+[2026-03-28 10:36:51] INFO     __main__ — Quantization: 4bit
+[2026-03-28 10:36:51] INFO     __main__ — ======================================================================
+[2026-03-28 10:36:51] INFO     __main__ — Step 1: Loading CTI-MCQ dataset...
+[2026-03-28 10:36:51] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 10:36:52] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 10:36:52] INFO     __main__ — Step 2: Loading model with quantization + LoRA...
+[2026-03-28 10:36:52] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:36:53] INFO     src.model.model_loader — Loading model: microsoft/phi-3-mini-4k-instruct | dtype=float16 | quantization=4bit
+[2026-03-28 10:36:54] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 10:36:54] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 10:39:58] INFO     __main__ — ======================================================================
+[2026-03-28 10:39:58] INFO     __main__ — LoRA FINE-TUNING PIPELINE
+[2026-03-28 10:39:58] INFO     __main__ — Model: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:39:58] INFO     __main__ — LoRA config: r=16, alpha=32, dropout=0.05
+[2026-03-28 10:39:58] INFO     __main__ — Quantization: 4bit
+[2026-03-28 10:39:58] INFO     __main__ — ======================================================================
+[2026-03-28 10:39:58] INFO     __main__ — Step 1: Loading CTI-MCQ dataset...
+[2026-03-28 10:39:58] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 10:39:58] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 10:39:58] INFO     __main__ — Step 2: Loading model with quantization + LoRA...
+[2026-03-28 10:39:58] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:39:59] INFO     src.model.model_loader — Loading model: microsoft/phi-3-mini-4k-instruct | dtype=float16 | quantization=4bit
+[2026-03-28 10:40:01] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 10:40:01] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 10:47:59] INFO     __main__ — ======================================================================
+[2026-03-28 10:47:59] INFO     __main__ — LoRA FINE-TUNING PIPELINE
+[2026-03-28 10:47:59] INFO     __main__ — Model: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:47:59] INFO     __main__ — LoRA config: r=16, alpha=32, dropout=0.05
+[2026-03-28 10:47:59] INFO     __main__ — Quantization: 4bit
+[2026-03-28 10:47:59] INFO     __main__ — ======================================================================
+[2026-03-28 10:47:59] INFO     __main__ — Step 1: Loading CTI-MCQ dataset...
+[2026-03-28 10:47:59] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 10:47:59] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 10:47:59] INFO     __main__ — Step 2: Loading model with quantization + LoRA...
+[2026-03-28 10:47:59] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:48:00] INFO     src.model.model_loader — Loading model: microsoft/phi-3-mini-4k-instruct | dtype=float16 | quantization=4bit
+[2026-03-28 10:48:02] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 10:48:02] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 10:50:58] INFO     __main__ — ======================================================================
+[2026-03-28 10:50:58] INFO     __main__ — LoRA FINE-TUNING PIPELINE
+[2026-03-28 10:50:58] INFO     __main__ — Model: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:50:58] INFO     __main__ — LoRA config: r=16, alpha=32, dropout=0.05
+[2026-03-28 10:50:58] INFO     __main__ — Quantization: 4bit
+[2026-03-28 10:50:58] INFO     __main__ — ======================================================================
+[2026-03-28 10:50:58] INFO     __main__ — Step 1: Loading CTI-MCQ dataset...
+[2026-03-28 10:50:58] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 10:50:58] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 10:50:58] INFO     __main__ — Step 2: Loading model with quantization + LoRA...
+[2026-03-28 10:50:58] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:50:59] INFO     src.model.model_loader — Loading model: microsoft/phi-3-mini-4k-instruct | dtype=float16 | quantization=4bit
+[2026-03-28 10:51:01] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 10:51:01] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 10:51:04] INFO     src.model.model_loader — Gradient checkpointing enabled.
+[2026-03-28 10:51:04] INFO     src.model.model_loader — Model prepared for k-bit training.
+[2026-03-28 10:51:04] INFO     src.model.model_loader — Model loaded: 2009.14M total params, 0.00M trainable
+[2026-03-28 10:51:04] INFO     src.model.lora_config — Auto-detected target modules for 'phi-3': ['qkv_proj', 'o_proj', 'gate_up_proj', 'down_proj']
+[2026-03-28 10:51:04] INFO     src.model.lora_config — LoRA config: r=16, alpha=32, dropout=0.05, modules=['qkv_proj', 'o_proj', 'gate_up_proj', 'down_proj']
+[2026-03-28 10:51:05] INFO     src.model.lora_config — LoRA applied: trainable=25,165,824 (1.24% of 2,034,306,048 total)
+[2026-03-28 10:51:05] INFO     __main__ — Step 3: Tokenizing and splitting...
+[2026-03-28 10:51:06] INFO     src.data.dataset_loader — Split sizes: train=2125, validation=375
+[2026-03-28 10:51:06] INFO     __main__ — Step 4: Training (output: E:\slmCyber\models\lora_finetuned)...
+[2026-03-28 10:51:06] INFO     src.training.trainer — ============================================================
+[2026-03-28 10:51:06] INFO     src.training.trainer — STARTING TRAINING
+[2026-03-28 10:51:06] INFO     src.training.trainer —   Mode: LoRA
+[2026-03-28 10:51:06] INFO     src.training.trainer —   Model: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:51:06] INFO     src.training.trainer —   Epochs: 5
+[2026-03-28 10:51:06] INFO     src.training.trainer —   Batch size: 2 x 1 GPUs x 8 accum = 16 effective
+[2026-03-28 10:51:06] INFO     src.training.trainer —   Learning rate: 0.0002
+[2026-03-28 10:51:06] INFO     src.training.trainer —   Output: E:\slmCyber\models\lora_finetuned
+[2026-03-28 10:51:06] INFO     src.training.trainer — ============================================================
+[2026-03-28 10:51:07] INFO     src.training.callbacks — Training started at step 0
+[2026-03-28 10:51:07] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`...
+[2026-03-28 10:51:07] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — You are not running the flash-attention implementation, expect numerical differences.
+[2026-03-28 10:52:12] INFO     src.training.callbacks — Step 10 | loss=1.0835 | lr=3.03e-05 | epoch=0.08 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 10:53:17] INFO     src.training.callbacks — Step 20 | loss=0.9411 | lr=6.06e-05 | epoch=0.15 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 10:54:22] INFO     src.training.callbacks — Step 30 | loss=0.9489 | lr=9.09e-05 | epoch=0.23 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 10:55:27] INFO     src.training.callbacks — Step 40 | loss=0.7847 | lr=1.21e-04 | epoch=0.30 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 10:56:32] INFO     src.training.callbacks — Step 50 | loss=0.7453 | lr=1.52e-04 | epoch=0.38 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 10:57:37] INFO     src.training.callbacks — Step 60 | loss=0.7245 | lr=1.82e-04 | epoch=0.45 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 10:58:42] INFO     src.training.callbacks — Step 70 | loss=0.6761 | lr=2.00e-04 | epoch=0.53 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 10:59:47] INFO     src.training.callbacks — Step 80 | loss=0.8422 | lr=2.00e-04 | epoch=0.60 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 11:00:53] INFO     src.training.callbacks — Step 90 | loss=0.5916 | lr=1.99e-04 | epoch=0.68 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 11:01:59] INFO     src.training.callbacks — Step 100 | loss=0.7603 | lr=1.98e-04 | epoch=0.75 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 11:03:05] INFO     src.training.callbacks — Step 110 | loss=0.6605 | lr=1.97e-04 | epoch=0.83 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 11:04:10] INFO     src.training.callbacks — Step 120 | loss=0.7388 | lr=1.96e-04 | epoch=0.90 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 11:05:15] INFO     src.training.callbacks — Step 130 | loss=0.6979 | lr=1.94e-04 | epoch=0.98 | GPU: 3.0GB alloc / 4.5GB reserved
+[2026-03-28 11:59:14] INFO     src.training.callbacks — Step 132 | eval_loss=0.7339 | eval_acc=0.0000 | epoch=0.99 | GPU: 3.1GB alloc / 56.9GB reserved
+[2026-03-28 11:59:14] INFO     src.training.callbacks — EVAL @ step 132: eval_samples=375 | eval_loss=0.7339 | eval_accuracy=0.0000 | eval_runtime=3220.6254 | eval_samples_per_second=0.1160 | eval_steps_per_second=0.0580 | epoch=0.9934
+[2026-03-28 12:00:05] INFO     src.training.callbacks — Step 140 | loss=0.5767 | lr=1.92e-04 | epoch=1.05 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:01:09] INFO     src.training.callbacks — Step 150 | loss=0.6222 | lr=1.90e-04 | epoch=1.13 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:02:14] INFO     src.training.callbacks — Step 160 | loss=0.4077 | lr=1.88e-04 | epoch=1.20 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:03:18] INFO     src.training.callbacks — Step 170 | loss=0.3376 | lr=1.85e-04 | epoch=1.28 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:04:23] INFO     src.training.callbacks — Step 180 | loss=0.3391 | lr=1.82e-04 | epoch=1.35 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:05:27] INFO     src.training.callbacks — Step 190 | loss=0.4155 | lr=1.79e-04 | epoch=1.43 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:06:32] INFO     src.training.callbacks — Step 200 | loss=0.5030 | lr=1.76e-04 | epoch=1.51 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:07:36] INFO     src.training.callbacks — Step 210 | loss=0.4095 | lr=1.72e-04 | epoch=1.58 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:08:41] INFO     src.training.callbacks — Step 220 | loss=0.5057 | lr=1.69e-04 | epoch=1.66 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:09:45] INFO     src.training.callbacks — Step 230 | loss=0.3924 | lr=1.65e-04 | epoch=1.73 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:10:50] INFO     src.training.callbacks — Step 240 | loss=0.3704 | lr=1.61e-04 | epoch=1.81 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:11:54] INFO     src.training.callbacks — Step 250 | loss=0.4263 | lr=1.56e-04 | epoch=1.88 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 12:12:59] INFO     src.training.callbacks — Step 260 | loss=0.4700 | lr=1.52e-04 | epoch=1.96 | GPU: 3.0GB alloc / 7.9GB reserved
+[2026-03-28 13:01:33] INFO     src.training.callbacks — Step 265 | eval_loss=0.6954 | eval_acc=0.0000 | epoch=1.99 | GPU: 3.1GB alloc / 58.0GB reserved
+[2026-03-28 13:01:33] INFO     src.training.callbacks — EVAL @ step 265: eval_samples=375 | eval_loss=0.6954 | eval_accuracy=0.0000 | eval_runtime=2877.1180 | eval_samples_per_second=0.1300 | eval_steps_per_second=0.0650 | epoch=1.9944
+[2026-03-28 13:02:10] INFO     src.training.callbacks — Step 270 | loss=0.3608 | lr=1.47e-04 | epoch=2.03 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:03:15] INFO     src.training.callbacks — Step 280 | loss=0.1169 | lr=1.43e-04 | epoch=2.11 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:04:19] INFO     src.training.callbacks — Step 290 | loss=0.1195 | lr=1.38e-04 | epoch=2.18 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:05:24] INFO     src.training.callbacks — Step 300 | loss=0.1755 | lr=1.33e-04 | epoch=2.26 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:06:28] INFO     src.training.callbacks — Step 310 | loss=0.1820 | lr=1.28e-04 | epoch=2.33 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:07:33] INFO     src.training.callbacks — Step 320 | loss=0.1369 | lr=1.23e-04 | epoch=2.41 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:08:37] INFO     src.training.callbacks — Step 330 | loss=0.0939 | lr=1.17e-04 | epoch=2.48 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:09:42] INFO     src.training.callbacks — Step 340 | loss=0.1528 | lr=1.12e-04 | epoch=2.56 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:10:46] INFO     src.training.callbacks — Step 350 | loss=0.1453 | lr=1.07e-04 | epoch=2.63 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:11:51] INFO     src.training.callbacks — Step 360 | loss=0.2450 | lr=1.02e-04 | epoch=2.71 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:12:55] INFO     src.training.callbacks — Step 370 | loss=0.0877 | lr=9.63e-05 | epoch=2.78 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:14:00] INFO     src.training.callbacks — Step 380 | loss=0.1722 | lr=9.10e-05 | epoch=2.86 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:15:04] INFO     src.training.callbacks — Step 390 | loss=0.2024 | lr=8.58e-05 | epoch=2.94 | GPU: 3.0GB alloc / 8.9GB reserved
+[2026-03-28 13:59:27] INFO     src.training.callbacks — Step 398 | eval_loss=1.0845 | eval_acc=0.0000 | epoch=3.00 | GPU: 3.1GB alloc / 79.7GB reserved
+[2026-03-28 13:59:27] INFO     src.training.callbacks — EVAL @ step 398: eval_samples=375 | eval_loss=1.0845 | eval_accuracy=0.0000 | eval_runtime=2607.0537 | eval_samples_per_second=0.1440 | eval_steps_per_second=0.0720 | epoch=2.9953
+[2026-03-28 13:59:42] INFO     src.training.callbacks — Step 400 | loss=0.2206 | lr=8.06e-05 | epoch=3.01 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:00:46] INFO     src.training.callbacks — Step 410 | loss=0.0317 | lr=7.54e-05 | epoch=3.09 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:01:51] INFO     src.training.callbacks — Step 420 | loss=0.0429 | lr=7.03e-05 | epoch=3.16 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:02:55] INFO     src.training.callbacks — Step 430 | loss=0.0106 | lr=6.53e-05 | epoch=3.24 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:04:00] INFO     src.training.callbacks — Step 440 | loss=0.0027 | lr=6.04e-05 | epoch=3.31 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:05:04] INFO     src.training.callbacks — Step 450 | loss=0.0049 | lr=5.56e-05 | epoch=3.39 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:06:09] INFO     src.training.callbacks — Step 460 | loss=0.0246 | lr=5.09e-05 | epoch=3.46 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:07:13] INFO     src.training.callbacks — Step 470 | loss=0.0941 | lr=4.64e-05 | epoch=3.54 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:08:18] INFO     src.training.callbacks — Step 480 | loss=0.0131 | lr=4.20e-05 | epoch=3.61 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:09:22] INFO     src.training.callbacks — Step 490 | loss=0.0530 | lr=3.78e-05 | epoch=3.69 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:10:27] INFO     src.training.callbacks — Step 500 | loss=0.1030 | lr=3.37e-05 | epoch=3.76 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:11:31] INFO     src.training.callbacks — Step 510 | loss=0.0322 | lr=2.99e-05 | epoch=3.84 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:12:36] INFO     src.training.callbacks — Step 520 | loss=0.0139 | lr=2.62e-05 | epoch=3.91 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 14:13:40] INFO     src.training.callbacks — Step 530 | loss=0.0004 | lr=2.27e-05 | epoch=3.99 | GPU: 3.0GB alloc / 6.1GB reserved
+[2026-03-28 15:03:49] INFO     src.training.callbacks — Step 531 | eval_loss=1.9292 | eval_acc=0.0000 | epoch=4.00 | GPU: 3.1GB alloc / 57.3GB reserved
+[2026-03-28 15:03:49] INFO     src.training.callbacks — EVAL @ step 531: eval_samples=375 | eval_loss=1.9292 | eval_accuracy=0.0000 | eval_runtime=2998.9174 | eval_samples_per_second=0.1250 | eval_steps_per_second=0.0630 | epoch=3.9962
+[2026-03-28 15:03:51] INFO     src.training.callbacks — Step 531 | epoch=4.00 | GPU: 3.1GB alloc / 57.4GB reserved
+[2026-03-28 15:03:51] INFO     src.training.callbacks — Training completed in 252.7 minutes (531 steps, 2.1 steps/min)
+[2026-03-28 15:03:51] INFO     src.training.callbacks — Loss summary: start=1.0835, end=0.0004, min=0.0004
+[2026-03-28 15:03:51] INFO     src.training.trainer — Saving model to E:\slmCyber\models\lora_finetuned
+[2026-03-28 15:03:52] INFO     src.training.trainer — Training complete. Results saved to E:\slmCyber\models\lora_finetuned\training_results.json
+[2026-03-28 15:03:52] INFO     __main__ — Step 5: Cross-dataset evaluation...
+[2026-03-28 15:03:52] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 15:03:52] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 15:03:52] INFO     src.evaluation.evaluator — Evaluating on cti_mcq (2500 samples)...
+[2026-03-28 15:03:53] INFO     src.inference.predictor — Loading tokenizer from microsoft/phi-3-mini-4k-instruct
+[2026-03-28 15:03:53] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 15:03:53] INFO     src.inference.predictor — Loading base model + LoRA adapter from E:\slmCyber\models\lora_finetuned
+[2026-03-28 15:03:53] INFO     src.model.model_loader — Loading model: microsoft/phi-3-mini-4k-instruct | dtype=bfloat16 | quantization=4bit
+[2026-03-28 15:03:55] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 15:03:55] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 15:04:01] INFO     src.model.model_loader — Model prepared for k-bit training.
+[2026-03-28 15:04:01] INFO     src.model.model_loader — Model loaded: 2009.14M total params, 0.00M trainable
+[2026-03-28 15:04:01] INFO     src.inference.predictor — Predictor ready on cuda
+[2026-03-28 15:04:08] INFO     src.inference.predictor — Prediction progress: 10 / 313 batches
+[2026-03-28 15:04:14] INFO     src.inference.predictor — Prediction progress: 20 / 313 batches
+[2026-03-28 15:04:21] INFO     src.inference.predictor — Prediction progress: 30 / 313 batches
+[2026-03-28 15:04:27] INFO     src.inference.predictor — Prediction progress: 40 / 313 batches
+[2026-03-28 15:04:34] INFO     src.inference.predictor — Prediction progress: 50 / 313 batches
+[2026-03-28 15:04:40] INFO     src.inference.predictor — Prediction progress: 60 / 313 batches
+[2026-03-28 15:04:47] INFO     src.inference.predictor — Prediction progress: 70 / 313 batches
+[2026-03-28 15:04:53] INFO     src.inference.predictor — Prediction progress: 80 / 313 batches
+[2026-03-28 15:05:00] INFO     src.inference.predictor — Prediction progress: 90 / 313 batches
+[2026-03-28 15:05:06] INFO     src.inference.predictor — Prediction progress: 100 / 313 batches
+[2026-03-28 15:05:12] INFO     src.inference.predictor — Prediction progress: 110 / 313 batches
+[2026-03-28 15:05:19] INFO     src.inference.predictor — Prediction progress: 120 / 313 batches
+[2026-03-28 15:05:25] INFO     src.inference.predictor — Prediction progress: 130 / 313 batches
+[2026-03-28 15:05:32] INFO     src.inference.predictor — Prediction progress: 140 / 313 batches
+[2026-03-28 15:05:38] INFO     src.inference.predictor — Prediction progress: 150 / 313 batches
+[2026-03-28 15:05:45] INFO     src.inference.predictor — Prediction progress: 160 / 313 batches
+[2026-03-28 15:05:51] INFO     src.inference.predictor — Prediction progress: 170 / 313 batches
+[2026-03-28 15:05:58] INFO     src.inference.predictor — Prediction progress: 180 / 313 batches
+[2026-03-28 15:06:04] INFO     src.inference.predictor — Prediction progress: 190 / 313 batches
+[2026-03-28 15:06:10] INFO     src.inference.predictor — Prediction progress: 200 / 313 batches
+[2026-03-28 15:06:17] INFO     src.inference.predictor — Prediction progress: 210 / 313 batches
+[2026-03-28 15:06:24] INFO     src.inference.predictor — Prediction progress: 220 / 313 batches
+[2026-03-28 15:06:30] INFO     src.inference.predictor — Prediction progress: 230 / 313 batches
+[2026-03-28 15:06:36] INFO     src.inference.predictor — Prediction progress: 240 / 313 batches
+[2026-03-28 15:06:42] INFO     src.inference.predictor — Prediction progress: 250 / 313 batches
+[2026-03-28 15:06:49] INFO     src.inference.predictor — Prediction progress: 260 / 313 batches
+[2026-03-28 15:06:55] INFO     src.inference.predictor — Prediction progress: 270 / 313 batches
+[2026-03-28 15:07:01] INFO     src.inference.predictor — Prediction progress: 280 / 313 batches
+[2026-03-28 15:07:08] INFO     src.inference.predictor — Prediction progress: 290 / 313 batches
+[2026-03-28 15:07:14] INFO     src.inference.predictor — Prediction progress: 300 / 313 batches
+[2026-03-28 15:07:20] INFO     src.inference.predictor — Prediction progress: 310 / 313 batches
+[2026-03-28 15:07:22] INFO     src.inference.predictor — Batch prediction complete: 2500 samples
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator — RESULTS for cti_mcq
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —   Accuracy: 0.8076 (2019 / 2500)
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —   Prediction distribution: {'B': 699, 'A': 570, 'C': 929, 'D': 302}
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —     A: P=0.572 R=0.872 F1=0.691 (n=374)
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —     B: P=0.880 R=0.756 F1=0.814 (n=813)
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —     C: P=0.878 R=0.879 F1=0.879 (n=928)
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —     D: P=0.868 R=0.680 F1=0.763 (n=385)
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator —   Macro avg: P=0.799 R=0.797 F1=0.786
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 15:07:22] INFO     src.data.dataset_loader — Loading CyberMetric from E:\slmCyber\CyberMetricData\raw\validation-00000-of-00001-3fc6fb4f8b0b716b.parquet
+[2026-03-28 15:07:22] INFO     src.data.dataset_loader — CyberMetric: loaded 1022 samples
+[2026-03-28 15:07:22] INFO     src.evaluation.evaluator — Evaluating on cybermetric (1022 samples)...
+[2026-03-28 15:07:31] INFO     src.inference.predictor — Prediction progress: 10 / 128 batches
+[2026-03-28 15:07:38] INFO     src.inference.predictor — Prediction progress: 20 / 128 batches
+[2026-03-28 15:07:47] INFO     src.inference.predictor — Prediction progress: 30 / 128 batches
+[2026-03-28 15:07:55] INFO     src.inference.predictor — Prediction progress: 40 / 128 batches
+[2026-03-28 15:08:03] INFO     src.inference.predictor — Prediction progress: 50 / 128 batches
+[2026-03-28 15:08:11] INFO     src.inference.predictor — Prediction progress: 60 / 128 batches
+[2026-03-28 15:08:23] INFO     src.inference.predictor — Prediction progress: 70 / 128 batches
+[2026-03-28 15:08:46] INFO     src.inference.predictor — Prediction progress: 80 / 128 batches
+[2026-03-28 15:09:08] INFO     src.inference.predictor — Prediction progress: 90 / 128 batches
+[2026-03-28 15:09:39] INFO     src.inference.predictor — Prediction progress: 100 / 128 batches
+[2026-03-28 15:10:01] INFO     src.inference.predictor — Prediction progress: 110 / 128 batches
+[2026-03-28 15:10:31] INFO     src.inference.predictor — Prediction progress: 120 / 128 batches
+[2026-03-28 15:10:53] INFO     src.inference.predictor — Batch prediction complete: 1022 samples
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator — RESULTS for cybermetric
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —   Accuracy: 0.7779 (795 / 1022)
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —   Prediction distribution: {'A': 250, 'C': 279, 'B': 285, 'D': 208}
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —     A: P=0.740 R=0.777 F1=0.758 (n=238)
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —     B: P=0.810 R=0.819 F1=0.815 (n=282)
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —     C: P=0.717 R=0.813 F1=0.762 (n=246)
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —     D: P=0.861 R=0.699 F1=0.772 (n=256)
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator —   Macro avg: P=0.782 R=0.777 F1=0.777
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 15:10:53] INFO     src.data.dataset_loader — Loading SecEval from E:\slmCyber\SecEvalData\raw\questions.json
+[2026-03-28 15:10:53] INFO     src.data.dataset_loader — SecEval: loaded 1255 samples
+[2026-03-28 15:10:53] INFO     src.evaluation.evaluator — Evaluating on seceval (1255 samples)...
+[2026-03-28 15:11:10] INFO     src.inference.predictor — Prediction progress: 10 / 157 batches
+[2026-03-28 15:11:27] INFO     src.inference.predictor — Prediction progress: 20 / 157 batches
+[2026-03-28 15:11:41] INFO     src.inference.predictor — Prediction progress: 30 / 157 batches
+[2026-03-28 15:11:58] INFO     src.inference.predictor — Prediction progress: 40 / 157 batches
+[2026-03-28 15:12:18] INFO     src.inference.predictor — Prediction progress: 50 / 157 batches
+[2026-03-28 15:12:33] INFO     src.inference.predictor — Prediction progress: 60 / 157 batches
+[2026-03-28 15:12:54] INFO     src.inference.predictor — Prediction progress: 70 / 157 batches
+[2026-03-28 15:13:11] INFO     src.inference.predictor — Prediction progress: 80 / 157 batches
+[2026-03-28 15:13:35] INFO     src.inference.predictor — Prediction progress: 90 / 157 batches
+[2026-03-28 15:13:49] INFO     src.inference.predictor — Prediction progress: 100 / 157 batches
+[2026-03-28 15:14:03] INFO     src.inference.predictor — Prediction progress: 110 / 157 batches
+[2026-03-28 15:14:23] INFO     src.inference.predictor — Prediction progress: 120 / 157 batches
+[2026-03-28 15:14:49] INFO     src.inference.predictor — Prediction progress: 130 / 157 batches
+[2026-03-28 15:15:07] INFO     src.inference.predictor — Prediction progress: 140 / 157 batches
+[2026-03-28 15:15:26] INFO     src.inference.predictor — Prediction progress: 150 / 157 batches
+[2026-03-28 15:15:42] INFO     src.inference.predictor — Batch prediction complete: 1255 samples
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator — RESULTS for seceval
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —   Accuracy: 0.8829 (1108 / 1255)
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —   Prediction distribution: {'A': 435, 'B': 472, 'D': 87, 'C': 261}
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —     A: P=0.846 R=0.953 F1=0.896 (n=386)
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —     B: P=0.951 R=0.852 F1=0.899 (n=527)
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —     C: P=0.839 R=0.905 F1=0.871 (n=242)
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —     D: P=0.828 R=0.720 F1=0.770 (n=100)
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator —   Macro avg: P=0.866 R=0.858 F1=0.859
+[2026-03-28 15:15:42] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 15:15:43] INFO     src.evaluation.evaluator — All evaluation results saved to E:\slmCyber\outputs\lora_eval
+[2026-03-28 15:15:43] INFO     __main__ — ======================================================================
+[2026-03-28 15:15:43] INFO     __main__ — LoRA FINE-TUNING COMPLETE
+[2026-03-28 15:15:43] INFO     __main__ —   cti_mcq: accuracy=0.8076
+[2026-03-28 15:15:43] INFO     __main__ —   cybermetric: accuracy=0.7779
+[2026-03-28 15:15:43] INFO     __main__ —   seceval: accuracy=0.8829
+[2026-03-28 15:15:43] INFO     __main__ — ======================================================================
+[2026-03-29 21:58:46] INFO     __main__ — ======================================================================
+[2026-03-29 21:58:46] INFO     __main__ — LoRA FINE-TUNING PIPELINE
+[2026-03-29 21:58:46] INFO     __main__ — Model: microsoft/phi-3-mini-4k-instruct
+[2026-03-29 21:58:46] INFO     __main__ — LoRA config: r=16, alpha=32, dropout=0.05
+[2026-03-29 21:58:46] INFO     __main__ — Quantization: 4bit
+[2026-03-29 21:58:46] INFO     __main__ — ======================================================================
+[2026-03-29 21:58:46] INFO     __main__ — Step 1: Loading CTI-MCQ dataset...
+[2026-03-29 21:58:46] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-29 21:58:46] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-29 21:58:47] INFO     __main__ — Step 2: Loading model with quantization + LoRA...
+[2026-03-29 21:58:47] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-29 21:58:47] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:47] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:48] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/config.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:48] INFO     httpx — HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/config.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:48] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/configuration_phi3.py "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:48] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/configuration_phi3.py "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:49] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/configuration_phi3.py "HTTP/1.1 200 OK"
+[2026-03-29 21:58:49] INFO     httpx — HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/configuration_phi3.py "HTTP/1.1 200 OK"
+[2026-03-29 21:58:49] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:49] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:49] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/config.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:50] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:50] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:50] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/tokenizer_config.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:50] INFO     httpx — HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/tokenizer_config.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:51] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:51] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:51] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/tokenizer_config.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:51] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/microsoft/phi-3-mini-4k-instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:51] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[2026-03-29 21:58:52] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/microsoft/phi-3-mini-4k-instruct/tree/main?recursive=true&expand=false "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:52] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+[2026-03-29 21:58:52] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:52] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/tokenizer.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:53] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/tokenizer.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:53] INFO     httpx — HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/tokenizer.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:53] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/tokenizer.model "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:54] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/tokenizer.model "HTTP/1.1 302 Found"
+[2026-03-29 21:58:54] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/microsoft/Phi-3-mini-4k-instruct/xet-read-token/f39ac1d28e925b323eae81227eaba4464caced4e "HTTP/1.1 200 OK"
+[2026-03-29 21:58:57] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/added_tokens.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:57] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/added_tokens.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:57] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/added_tokens.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:57] INFO     httpx — HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/added_tokens.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:58] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:58] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/special_tokens_map.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:58] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/special_tokens_map.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:58] INFO     httpx — HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/special_tokens_map.json "HTTP/1.1 200 OK"
+[2026-03-29 21:58:59] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/chat_template.jinja "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:58:59] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/chat_template.jinja "HTTP/1.1 404 Not Found"
+[2026-03-29 21:58:59] INFO     src.model.model_loader — Loading model: microsoft/phi-3-mini-4k-instruct | dtype=float16 | quantization=4bit
+[2026-03-29 21:58:59] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:59:00] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:59:00] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/config.json "HTTP/1.1 200 OK"
+[2026-03-29 21:59:00] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/adapter_config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:59:00] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/adapter_config.json "HTTP/1.1 404 Not Found"
+[2026-03-29 21:59:00] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/configuration_phi3.py "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:59:00] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/configuration_phi3.py "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:59:01] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/configuration_phi3.py "HTTP/1.1 200 OK"
+[2026-03-29 21:59:01] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/phi-3-mini-4k-instruct/resolve/main/modeling_phi3.py "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:59:01] INFO     httpx — HTTP Request: HEAD https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/resolve/main/modeling_phi3.py "HTTP/1.1 307 Temporary Redirect"
+[2026-03-29 21:59:01] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/modeling_phi3.py "HTTP/1.1 200 OK"
+[2026-03-29 21:59:02] INFO     httpx — HTTP Request: GET https://huggingface.co/api/resolve-cache/models/microsoft/Phi-3-mini-4k-instruct/f39ac1d28e925b323eae81227eaba4464caced4e/modeling_phi3.py "HTTP/1.1 200 OK"

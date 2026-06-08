@@ -1,0 +1,126 @@
+[2026-03-28 10:23:28] INFO     __main__ — ======================================================================
+[2026-03-28 10:23:28] INFO     __main__ — ZERO-SHOT BASELINE EVALUATION
+[2026-03-28 10:23:28] INFO     __main__ —   Model     : microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:23:28] INFO     __main__ —   Datasets  : ['cti_mcq', 'cybermetric', 'seceval']
+[2026-03-28 10:23:28] INFO     __main__ —   Output    : E:\slmCyber\outputs\zeroshot_baseline
+[2026-03-28 10:23:28] INFO     __main__ —   NOTE: No fine-tuning — raw pre-trained model
+[2026-03-28 10:23:28] INFO     __main__ — ======================================================================
+[2026-03-28 10:23:28] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 10:23:29] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 10:23:29] INFO     src.evaluation.evaluator — Evaluating on cti_mcq (2500 samples)...
+[2026-03-28 10:23:31] INFO     src.inference.predictor — Loading tokenizer from microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:23:31] INFO     src.model.model_loader — Loading tokenizer: microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:23:31] INFO     src.inference.predictor — Loading full model from microsoft/phi-3-mini-4k-instruct
+[2026-03-28 10:23:33] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — `flash-attention` package not found, consider installing for better performance: No module named 'flash_attn'.
+[2026-03-28 10:23:33] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — Current `flash-attention` does not support `window_size`. Either upgrade or use `attn_implementation='eager'`.
+[2026-03-28 10:23:33] INFO     accelerate.utils.modeling — We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+[2026-03-28 10:23:41] INFO     src.inference.predictor — Predictor ready on cuda
+[2026-03-28 10:23:41] WARNING  transformers_modules.microsoft.phi-3-mini-4k-instruct.f39ac1d28e925b323eae81227eaba4464caced4e.modeling_phi3 — You are not running the flash-attention implementation, expect numerical differences.
+[2026-03-28 10:23:45] INFO     src.inference.predictor — Prediction progress: 10 / 313 batches
+[2026-03-28 10:23:48] INFO     src.inference.predictor — Prediction progress: 20 / 313 batches
+[2026-03-28 10:23:51] INFO     src.inference.predictor — Prediction progress: 30 / 313 batches
+[2026-03-28 10:23:54] INFO     src.inference.predictor — Prediction progress: 40 / 313 batches
+[2026-03-28 10:23:57] INFO     src.inference.predictor — Prediction progress: 50 / 313 batches
+[2026-03-28 10:24:01] INFO     src.inference.predictor — Prediction progress: 60 / 313 batches
+[2026-03-28 10:24:04] INFO     src.inference.predictor — Prediction progress: 70 / 313 batches
+[2026-03-28 10:24:07] INFO     src.inference.predictor — Prediction progress: 80 / 313 batches
+[2026-03-28 10:24:10] INFO     src.inference.predictor — Prediction progress: 90 / 313 batches
+[2026-03-28 10:24:13] INFO     src.inference.predictor — Prediction progress: 100 / 313 batches
+[2026-03-28 10:24:16] INFO     src.inference.predictor — Prediction progress: 110 / 313 batches
+[2026-03-28 10:24:19] INFO     src.inference.predictor — Prediction progress: 120 / 313 batches
+[2026-03-28 10:24:22] INFO     src.inference.predictor — Prediction progress: 130 / 313 batches
+[2026-03-28 10:24:25] INFO     src.inference.predictor — Prediction progress: 140 / 313 batches
+[2026-03-28 10:24:29] INFO     src.inference.predictor — Prediction progress: 150 / 313 batches
+[2026-03-28 10:24:32] INFO     src.inference.predictor — Prediction progress: 160 / 313 batches
+[2026-03-28 10:24:35] INFO     src.inference.predictor — Prediction progress: 170 / 313 batches
+[2026-03-28 10:24:38] INFO     src.inference.predictor — Prediction progress: 180 / 313 batches
+[2026-03-28 10:24:41] INFO     src.inference.predictor — Prediction progress: 190 / 313 batches
+[2026-03-28 10:24:44] INFO     src.inference.predictor — Prediction progress: 200 / 313 batches
+[2026-03-28 10:24:47] INFO     src.inference.predictor — Prediction progress: 210 / 313 batches
+[2026-03-28 10:24:51] INFO     src.inference.predictor — Prediction progress: 220 / 313 batches
+[2026-03-28 10:24:54] INFO     src.inference.predictor — Prediction progress: 230 / 313 batches
+[2026-03-28 10:24:57] INFO     src.inference.predictor — Prediction progress: 240 / 313 batches
+[2026-03-28 10:25:00] INFO     src.inference.predictor — Prediction progress: 250 / 313 batches
+[2026-03-28 10:25:03] INFO     src.inference.predictor — Prediction progress: 260 / 313 batches
+[2026-03-28 10:25:06] INFO     src.inference.predictor — Prediction progress: 270 / 313 batches
+[2026-03-28 10:25:09] INFO     src.inference.predictor — Prediction progress: 280 / 313 batches
+[2026-03-28 10:25:12] INFO     src.inference.predictor — Prediction progress: 290 / 313 batches
+[2026-03-28 10:25:15] INFO     src.inference.predictor — Prediction progress: 300 / 313 batches
+[2026-03-28 10:25:18] INFO     src.inference.predictor — Prediction progress: 310 / 313 batches
+[2026-03-28 10:25:19] INFO     src.inference.predictor — Batch prediction complete: 2500 samples
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator — RESULTS for cti_mcq
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —   Accuracy: 0.6508 (1627 / 2500)
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —   Prediction distribution: {'B': 927, 'C': 853, 'A': 370, 'D': 350}
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —     A: P=0.500 R=0.495 F1=0.497 (n=374)
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —     B: P=0.639 R=0.728 F1=0.680 (n=813)
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —     C: P=0.748 R=0.688 F1=0.717 (n=928)
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —     D: P=0.606 R=0.551 F1=0.577 (n=385)
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator —   Macro avg: P=0.623 R=0.615 F1=0.618
+[2026-03-28 10:25:19] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 10:25:19] INFO     src.data.dataset_loader — Loading CyberMetric from E:\slmCyber\CyberMetricData\raw\validation-00000-of-00001-3fc6fb4f8b0b716b.parquet
+[2026-03-28 10:25:20] INFO     src.data.dataset_loader — CyberMetric: loaded 1022 samples
+[2026-03-28 10:25:20] INFO     src.evaluation.evaluator — Evaluating on cybermetric (1022 samples)...
+[2026-03-28 10:25:24] INFO     src.inference.predictor — Prediction progress: 10 / 128 batches
+[2026-03-28 10:25:27] INFO     src.inference.predictor — Prediction progress: 20 / 128 batches
+[2026-03-28 10:25:32] INFO     src.inference.predictor — Prediction progress: 30 / 128 batches
+[2026-03-28 10:25:36] INFO     src.inference.predictor — Prediction progress: 40 / 128 batches
+[2026-03-28 10:25:40] INFO     src.inference.predictor — Prediction progress: 50 / 128 batches
+[2026-03-28 10:25:44] INFO     src.inference.predictor — Prediction progress: 60 / 128 batches
+[2026-03-28 10:25:48] INFO     src.inference.predictor — Prediction progress: 70 / 128 batches
+[2026-03-28 10:25:52] INFO     src.inference.predictor — Prediction progress: 80 / 128 batches
+[2026-03-28 10:25:56] INFO     src.inference.predictor — Prediction progress: 90 / 128 batches
+[2026-03-28 10:26:00] INFO     src.inference.predictor — Prediction progress: 100 / 128 batches
+[2026-03-28 10:26:04] INFO     src.inference.predictor — Prediction progress: 110 / 128 batches
+[2026-03-28 10:26:08] INFO     src.inference.predictor — Prediction progress: 120 / 128 batches
+[2026-03-28 10:26:11] INFO     src.inference.predictor — Batch prediction complete: 1022 samples
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator — RESULTS for cybermetric
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —   Accuracy: 0.7906 (808 / 1022)
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —   Prediction distribution: {'A': 223, 'C': 259, 'B': 306, 'D': 234}
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —     A: P=0.780 R=0.731 F1=0.755 (n=238)
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —     B: P=0.791 R=0.858 F1=0.823 (n=282)
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —     C: P=0.780 R=0.821 F1=0.800 (n=246)
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —     D: P=0.812 R=0.742 F1=0.775 (n=256)
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator —   Macro avg: P=0.791 R=0.788 F1=0.788
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 10:26:11] INFO     src.data.dataset_loader — Loading SecEval from E:\slmCyber\SecEvalData\raw\questions.json
+[2026-03-28 10:26:11] INFO     src.data.dataset_loader — SecEval: loaded 1255 samples
+[2026-03-28 10:26:11] INFO     src.evaluation.evaluator — Evaluating on seceval (1255 samples)...
+[2026-03-28 10:26:15] INFO     src.inference.predictor — Prediction progress: 10 / 157 batches
+[2026-03-28 10:26:20] INFO     src.inference.predictor — Prediction progress: 20 / 157 batches
+[2026-03-28 10:26:24] INFO     src.inference.predictor — Prediction progress: 30 / 157 batches
+[2026-03-28 10:26:28] INFO     src.inference.predictor — Prediction progress: 40 / 157 batches
+[2026-03-28 10:26:33] INFO     src.inference.predictor — Prediction progress: 50 / 157 batches
+[2026-03-28 10:26:37] INFO     src.inference.predictor — Prediction progress: 60 / 157 batches
+[2026-03-28 10:26:41] INFO     src.inference.predictor — Prediction progress: 70 / 157 batches
+[2026-03-28 10:26:45] INFO     src.inference.predictor — Prediction progress: 80 / 157 batches
+[2026-03-28 10:26:49] INFO     src.inference.predictor — Prediction progress: 90 / 157 batches
+[2026-03-28 10:26:54] INFO     src.inference.predictor — Prediction progress: 100 / 157 batches
+[2026-03-28 10:26:58] INFO     src.inference.predictor — Prediction progress: 110 / 157 batches
+[2026-03-28 10:27:02] INFO     src.inference.predictor — Prediction progress: 120 / 157 batches
+[2026-03-28 10:27:07] INFO     src.inference.predictor — Prediction progress: 130 / 157 batches
+[2026-03-28 10:27:11] INFO     src.inference.predictor — Prediction progress: 140 / 157 batches
+[2026-03-28 10:27:16] INFO     src.inference.predictor — Prediction progress: 150 / 157 batches
+[2026-03-28 10:27:19] INFO     src.inference.predictor — Batch prediction complete: 1255 samples
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator — RESULTS for seceval
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —   Accuracy: 0.8932 (1121 / 1255)
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —   Prediction distribution: {'B': 516, 'A': 384, 'D': 111, 'C': 244}
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —     A: P=0.924 R=0.920 F1=0.922 (n=386)
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —     B: P=0.920 R=0.901 F1=0.911 (n=527)
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —     C: P=0.857 R=0.864 F1=0.860 (n=242)
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —     D: P=0.739 R=0.820 F1=0.777 (n=100)
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator —   Macro avg: P=0.860 R=0.876 F1=0.868
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 10:27:19] INFO     src.evaluation.evaluator — All evaluation results saved to E:\slmCyber\outputs\zeroshot_baseline
+[2026-03-28 10:27:19] INFO     __main__ — ======================================================================
+[2026-03-28 10:27:19] INFO     __main__ — ZERO-SHOT BASELINE COMPLETE
+[2026-03-28 10:27:19] INFO     __main__ —   cti_mcq          accuracy = 0.6508  (2500 samples)
+[2026-03-28 10:27:19] INFO     __main__ —   cybermetric      accuracy = 0.7906  (1022 samples)
+[2026-03-28 10:27:19] INFO     __main__ —   seceval          accuracy = 0.8932  (1255 samples)
+[2026-03-28 10:27:19] INFO     __main__ — Results saved to: E:\slmCyber\outputs\zeroshot_baseline
+[2026-03-28 10:27:19] INFO     __main__ — ======================================================================

@@ -1,0 +1,468 @@
+[2026-03-28 16:07:07] INFO     __main__ — ======================================================================
+[2026-03-28 16:07:07] INFO     __main__ — ZERO-SHOT BASELINE EVALUATION
+[2026-03-28 16:07:07] INFO     __main__ —   Model     : Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 16:07:07] INFO     __main__ —   Datasets  : ['cti_mcq', 'cybermetric', 'seceval']
+[2026-03-28 16:07:07] INFO     __main__ —   Output    : outputs/zeroshot_qwen
+[2026-03-28 16:07:07] INFO     __main__ —   NOTE: No fine-tuning — raw pre-trained model
+[2026-03-28 16:07:07] INFO     __main__ — ======================================================================
+[2026-03-28 16:07:07] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 16:07:08] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 16:07:08] INFO     src.evaluation.evaluator — Evaluating on cti_mcq (2500 samples)...
+[2026-03-28 16:07:10] INFO     src.inference.predictor — Loading tokenizer from Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 16:07:10] INFO     src.model.model_loader — Loading tokenizer: Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 16:07:15] INFO     src.inference.predictor — Loading full model from Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:09:01] INFO     __main__ — ======================================================================
+[2026-03-28 17:09:01] INFO     __main__ — ZERO-SHOT BASELINE EVALUATION
+[2026-03-28 17:09:01] INFO     __main__ —   Model     : Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:09:01] INFO     __main__ —   Datasets  : ['cti_mcq', 'cybermetric', 'seceval']
+[2026-03-28 17:09:01] INFO     __main__ —   Output    : outputs/zeroshot_qwen
+[2026-03-28 17:09:01] INFO     __main__ —   NOTE: No fine-tuning — raw pre-trained model
+[2026-03-28 17:09:01] INFO     __main__ — ======================================================================
+[2026-03-28 17:09:01] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 17:09:02] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 17:09:02] INFO     src.evaluation.evaluator — Evaluating on cti_mcq (2500 samples)...
+[2026-03-28 17:09:04] INFO     src.inference.predictor — Loading tokenizer from Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:09:04] INFO     src.model.model_loader — Loading tokenizer: Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:09:05] INFO     src.inference.predictor — Loading full model from Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:11:00] INFO     __main__ — ======================================================================
+[2026-03-28 17:11:00] INFO     __main__ — ZERO-SHOT BASELINE EVALUATION
+[2026-03-28 17:11:00] INFO     __main__ —   Model     : Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:11:00] INFO     __main__ —   Datasets  : ['cti_mcq', 'cybermetric', 'seceval']
+[2026-03-28 17:11:00] INFO     __main__ —   Output    : outputs/zeroshot_qwen
+[2026-03-28 17:11:00] INFO     __main__ —   NOTE: No fine-tuning — raw pre-trained model
+[2026-03-28 17:11:00] INFO     __main__ — ======================================================================
+[2026-03-28 17:11:00] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-03-28 17:11:00] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-03-28 17:11:00] INFO     src.evaluation.evaluator — Evaluating on cti_mcq (2500 samples)...
+[2026-03-28 17:11:02] INFO     src.inference.predictor — Loading tokenizer from Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:11:02] INFO     src.model.model_loader — Loading tokenizer: Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:11:04] INFO     src.inference.predictor — Loading full model from Qwen/Qwen2.5-1.5B-Instruct
+[2026-03-28 17:18:59] INFO     accelerate.utils.modeling — We will use 90% of the memory on device 0 for storing the model, and 10% for the buffer to avoid OOM. You can set `max_memory` in to a higher value to use more memory (at your own risk).
+[2026-03-28 17:19:01] INFO     src.inference.predictor — Predictor ready on cuda
+[2026-03-28 17:19:04] INFO     src.inference.predictor — Prediction progress: 10 / 313 batches
+[2026-03-28 17:19:06] INFO     src.inference.predictor — Prediction progress: 20 / 313 batches
+[2026-03-28 17:19:08] INFO     src.inference.predictor — Prediction progress: 30 / 313 batches
+[2026-03-28 17:19:10] INFO     src.inference.predictor — Prediction progress: 40 / 313 batches
+[2026-03-28 17:19:12] INFO     src.inference.predictor — Prediction progress: 50 / 313 batches
+[2026-03-28 17:19:15] INFO     src.inference.predictor — Prediction progress: 60 / 313 batches
+[2026-03-28 17:19:17] INFO     src.inference.predictor — Prediction progress: 70 / 313 batches
+[2026-03-28 17:19:19] INFO     src.inference.predictor — Prediction progress: 80 / 313 batches
+[2026-03-28 17:19:21] INFO     src.inference.predictor — Prediction progress: 90 / 313 batches
+[2026-03-28 17:19:23] INFO     src.inference.predictor — Prediction progress: 100 / 313 batches
+[2026-03-28 17:19:25] INFO     src.inference.predictor — Prediction progress: 110 / 313 batches
+[2026-03-28 17:19:27] INFO     src.inference.predictor — Prediction progress: 120 / 313 batches
+[2026-03-28 17:19:29] INFO     src.inference.predictor — Prediction progress: 130 / 313 batches
+[2026-03-28 17:19:32] INFO     src.inference.predictor — Prediction progress: 140 / 313 batches
+[2026-03-28 17:19:34] INFO     src.inference.predictor — Prediction progress: 150 / 313 batches
+[2026-03-28 17:19:36] INFO     src.inference.predictor — Prediction progress: 160 / 313 batches
+[2026-03-28 17:19:38] INFO     src.inference.predictor — Prediction progress: 170 / 313 batches
+[2026-03-28 17:19:40] INFO     src.inference.predictor — Prediction progress: 180 / 313 batches
+[2026-03-28 17:19:42] INFO     src.inference.predictor — Prediction progress: 190 / 313 batches
+[2026-03-28 17:19:44] INFO     src.inference.predictor — Prediction progress: 200 / 313 batches
+[2026-03-28 17:19:47] INFO     src.inference.predictor — Prediction progress: 210 / 313 batches
+[2026-03-28 17:19:49] INFO     src.inference.predictor — Prediction progress: 220 / 313 batches
+[2026-03-28 17:19:51] INFO     src.inference.predictor — Prediction progress: 230 / 313 batches
+[2026-03-28 17:19:53] INFO     src.inference.predictor — Prediction progress: 240 / 313 batches
+[2026-03-28 17:19:55] INFO     src.inference.predictor — Prediction progress: 250 / 313 batches
+[2026-03-28 17:19:57] INFO     src.inference.predictor — Prediction progress: 260 / 313 batches
+[2026-03-28 17:19:59] INFO     src.inference.predictor — Prediction progress: 270 / 313 batches
+[2026-03-28 17:20:02] INFO     src.inference.predictor — Prediction progress: 280 / 313 batches
+[2026-03-28 17:20:04] INFO     src.inference.predictor — Prediction progress: 290 / 313 batches
+[2026-03-28 17:20:06] INFO     src.inference.predictor — Prediction progress: 300 / 313 batches
+[2026-03-28 17:20:08] INFO     src.inference.predictor — Prediction progress: 310 / 313 batches
+[2026-03-28 17:20:09] INFO     src.inference.predictor — Batch prediction complete: 2500 samples
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator — RESULTS for cti_mcq
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —   Accuracy: 0.5512 (1378 / 2500)
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —   Prediction distribution: {'B': 589, 'A': 870, 'C': 680, 'D': 361}
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —     A: P=0.297 R=0.690 F1=0.415 (n=374)
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —     B: P=0.711 R=0.515 F1=0.598 (n=813)
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —     C: P=0.757 R=0.555 F1=0.640 (n=928)
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —     D: P=0.515 R=0.483 F1=0.499 (n=385)
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator —   Macro avg: P=0.570 R=0.561 F1=0.538
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 17:20:09] INFO     src.data.dataset_loader — Loading CyberMetric from E:\slmCyber\CyberMetricData\raw\validation-00000-of-00001-3fc6fb4f8b0b716b.parquet
+[2026-03-28 17:20:09] INFO     src.data.dataset_loader — CyberMetric: loaded 1022 samples
+[2026-03-28 17:20:09] INFO     src.evaluation.evaluator — Evaluating on cybermetric (1022 samples)...
+[2026-03-28 17:20:10] INFO     src.inference.predictor — Prediction progress: 10 / 128 batches
+[2026-03-28 17:20:12] INFO     src.inference.predictor — Prediction progress: 20 / 128 batches
+[2026-03-28 17:20:13] INFO     src.inference.predictor — Prediction progress: 30 / 128 batches
+[2026-03-28 17:20:14] INFO     src.inference.predictor — Prediction progress: 40 / 128 batches
+[2026-03-28 17:20:16] INFO     src.inference.predictor — Prediction progress: 50 / 128 batches
+[2026-03-28 17:20:17] INFO     src.inference.predictor — Prediction progress: 60 / 128 batches
+[2026-03-28 17:20:19] INFO     src.inference.predictor — Prediction progress: 70 / 128 batches
+[2026-03-28 17:20:21] INFO     src.inference.predictor — Prediction progress: 80 / 128 batches
+[2026-03-28 17:20:22] INFO     src.inference.predictor — Prediction progress: 90 / 128 batches
+[2026-03-28 17:20:23] INFO     src.inference.predictor — Prediction progress: 100 / 128 batches
+[2026-03-28 17:20:25] INFO     src.inference.predictor — Prediction progress: 110 / 128 batches
+[2026-03-28 17:20:26] INFO     src.inference.predictor — Prediction progress: 120 / 128 batches
+[2026-03-28 17:20:27] INFO     src.inference.predictor — Batch prediction complete: 1022 samples
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator — RESULTS for cybermetric
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —   Accuracy: 0.7632 (780 / 1022)
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —   Prediction distribution: {'A': 205, 'C': 224, 'B': 281, 'D': 312}
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —     A: P=0.785 R=0.676 F1=0.727 (n=238)
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —     B: P=0.815 R=0.812 F1=0.814 (n=282)
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —     C: P=0.799 R=0.728 F1=0.762 (n=246)
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —     D: P=0.676 R=0.824 F1=0.743 (n=256)
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator —   Macro avg: P=0.769 R=0.760 F1=0.761
+[2026-03-28 17:20:27] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 17:20:28] INFO     src.data.dataset_loader — Loading SecEval from E:\slmCyber\SecEvalData\raw\questions.json
+[2026-03-28 17:20:28] INFO     src.data.dataset_loader — SecEval: loaded 1255 samples
+[2026-03-28 17:20:28] INFO     src.evaluation.evaluator — Evaluating on seceval (1255 samples)...
+[2026-03-28 17:20:30] INFO     src.inference.predictor — Prediction progress: 10 / 157 batches
+[2026-03-28 17:20:32] INFO     src.inference.predictor — Prediction progress: 20 / 157 batches
+[2026-03-28 17:20:34] INFO     src.inference.predictor — Prediction progress: 30 / 157 batches
+[2026-03-28 17:20:35] INFO     src.inference.predictor — Prediction progress: 40 / 157 batches
+[2026-03-28 17:20:37] INFO     src.inference.predictor — Prediction progress: 50 / 157 batches
+[2026-03-28 17:20:39] INFO     src.inference.predictor — Prediction progress: 60 / 157 batches
+[2026-03-28 17:20:41] INFO     src.inference.predictor — Prediction progress: 70 / 157 batches
+[2026-03-28 17:20:43] INFO     src.inference.predictor — Prediction progress: 80 / 157 batches
+[2026-03-28 17:20:45] INFO     src.inference.predictor — Prediction progress: 90 / 157 batches
+[2026-03-28 17:20:47] INFO     src.inference.predictor — Prediction progress: 100 / 157 batches
+[2026-03-28 17:20:49] INFO     src.inference.predictor — Prediction progress: 110 / 157 batches
+[2026-03-28 17:20:51] INFO     src.inference.predictor — Prediction progress: 120 / 157 batches
+[2026-03-28 17:20:53] INFO     src.inference.predictor — Prediction progress: 130 / 157 batches
+[2026-03-28 17:20:55] INFO     src.inference.predictor — Prediction progress: 140 / 157 batches
+[2026-03-28 17:20:57] INFO     src.inference.predictor — Prediction progress: 150 / 157 batches
+[2026-03-28 17:20:59] INFO     src.inference.predictor — Batch prediction complete: 1255 samples
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator — RESULTS for seceval
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —   Accuracy: 0.8072 (1013 / 1255)
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —   Prediction distribution: {'B': 479, 'A': 437, 'D': 117, 'C': 222}
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —     A: P=0.785 R=0.889 F1=0.834 (n=386)
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —     B: P=0.873 R=0.793 F1=0.831 (n=527)
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —     C: P=0.842 R=0.773 F1=0.806 (n=242)
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —     D: P=0.556 R=0.650 F1=0.599 (n=100)
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator —   Macro avg: P=0.764 R=0.776 F1=0.767
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator — ==================================================
+[2026-03-28 17:20:59] INFO     src.evaluation.evaluator — All evaluation results saved to outputs/zeroshot_qwen
+[2026-03-28 17:20:59] INFO     __main__ — ======================================================================
+[2026-03-28 17:20:59] INFO     __main__ — ZERO-SHOT BASELINE COMPLETE
+[2026-03-28 17:20:59] INFO     __main__ —   cti_mcq          accuracy = 0.5512  (2500 samples)
+[2026-03-28 17:20:59] INFO     __main__ —   cybermetric      accuracy = 0.7632  (1022 samples)
+[2026-03-28 17:20:59] INFO     __main__ —   seceval          accuracy = 0.8072  (1255 samples)
+[2026-03-28 17:20:59] INFO     __main__ — Results saved to: outputs/zeroshot_qwen
+[2026-03-28 17:20:59] INFO     __main__ — ======================================================================
+[2026-04-01 09:00:53] INFO     __main__ — ======================================================================
+[2026-04-01 09:00:53] INFO     __main__ — ZERO-SHOT BASELINE EVALUATION
+[2026-04-01 09:00:53] INFO     __main__ —   Model     : Qwen/Qwen2.5-1.5B-Instruct
+[2026-04-01 09:00:53] INFO     __main__ —   Datasets  : ['cti_mcq', 'cybermetric', 'seceval']
+[2026-04-01 09:00:53] INFO     __main__ —   Output    : outputs/zeroshot_qwen_30-70
+[2026-04-01 09:00:53] INFO     __main__ —   NOTE: No fine-tuning — raw pre-trained model
+[2026-04-01 09:00:53] INFO     __main__ — ======================================================================
+[2026-04-01 09:00:53] INFO     __main__ — Loading identical 30/70 dataset splits for fair baseline comparison...
+[2026-04-01 09:00:53] INFO     src.data.dataset_loader — Loading CTI-MCQ from E:\slmCyber\data\raw\cti-mcq.tsv
+[2026-04-01 09:00:53] INFO     src.data.dataset_loader — CTI-MCQ: loaded 2500 samples
+[2026-04-01 09:00:53] INFO     src.data.dataset_loader — Loading CyberMetric from E:\slmCyber\CyberMetricData\raw\train-00000-of-00001-bc9349bb8e74169f.parquet
+[2026-04-01 09:00:54] INFO     src.data.dataset_loader — CyberMetric: loaded 9189 samples
+[2026-04-01 09:00:54] INFO     src.data.dataset_loader — Loading SecEval from E:\slmCyber\SecEvalData\raw\questions.json
+[2026-04-01 09:00:54] INFO     src.data.dataset_loader — SecEval: loaded 1255 samples
+[2026-04-01 09:00:54] INFO     src.data.dataset_loader — Combined split sizes (30/70): train=3882, test=9062
+[2026-04-01 09:00:54] INFO     src.evaluation.evaluator — Evaluating on cti_mcq_70 (1750 samples)...
+[2026-04-01 09:01:10] INFO     src.inference.predictor — Loading tokenizer from Qwen/Qwen2.5-1.5B-Instruct
+[2026-04-01 09:01:10] INFO     src.model.model_loader — Loading tokenizer: Qwen/Qwen2.5-1.5B-Instruct
+[2026-04-01 09:01:11] INFO     httpx — HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-04-01 09:01:11] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json "HTTP/1.1 200 OK"
+[2026-04-01 09:01:11] INFO     httpx — HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-04-01 09:01:11] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/tokenizer_config.json "HTTP/1.1 200 OK"
+[2026-04-01 09:01:11] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+[2026-04-01 09:01:12] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+[2026-04-01 09:01:12] INFO     httpx — HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct "HTTP/1.1 200 OK"
+[2026-04-01 09:01:12] INFO     src.inference.predictor — Loading full model from Qwen/Qwen2.5-1.5B-Instruct
+[2026-04-01 09:01:13] INFO     httpx — HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-04-01 09:01:13] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json "HTTP/1.1 200 OK"
+[2026-04-01 09:01:13] INFO     httpx — HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-04-01 09:01:13] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json "HTTP/1.1 200 OK"
+[2026-04-01 09:01:14] INFO     httpx — HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/generation_config.json "HTTP/1.1 307 Temporary Redirect"
+[2026-04-01 09:01:14] INFO     httpx — HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/generation_config.json "HTTP/1.1 200 OK"
+[2026-04-01 09:01:15] INFO     httpx — HTTP Request: HEAD https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/resolve/main/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+[2026-04-01 09:01:15] INFO     src.inference.predictor — Predictor ready on cuda
+[2026-04-01 09:01:17] INFO     src.inference.predictor — Prediction progress: 10 / 219 batches
+[2026-04-01 09:01:20] INFO     src.inference.predictor — Prediction progress: 20 / 219 batches
+[2026-04-01 09:01:22] INFO     src.inference.predictor — Prediction progress: 30 / 219 batches
+[2026-04-01 09:01:24] INFO     src.inference.predictor — Prediction progress: 40 / 219 batches
+[2026-04-01 09:01:26] INFO     src.inference.predictor — Prediction progress: 50 / 219 batches
+[2026-04-01 09:01:28] INFO     src.inference.predictor — Prediction progress: 60 / 219 batches
+[2026-04-01 09:01:30] INFO     src.inference.predictor — Prediction progress: 70 / 219 batches
+[2026-04-01 09:01:32] INFO     src.inference.predictor — Prediction progress: 80 / 219 batches
+[2026-04-01 09:01:34] INFO     src.inference.predictor — Prediction progress: 90 / 219 batches
+[2026-04-01 09:01:37] INFO     src.inference.predictor — Prediction progress: 100 / 219 batches
+[2026-04-01 09:01:39] INFO     src.inference.predictor — Prediction progress: 110 / 219 batches
+[2026-04-01 09:01:41] INFO     src.inference.predictor — Prediction progress: 120 / 219 batches
+[2026-04-01 09:01:43] INFO     src.inference.predictor — Prediction progress: 130 / 219 batches
+[2026-04-01 09:01:45] INFO     src.inference.predictor — Prediction progress: 140 / 219 batches
+[2026-04-01 09:01:47] INFO     src.inference.predictor — Prediction progress: 150 / 219 batches
+[2026-04-01 09:01:49] INFO     src.inference.predictor — Prediction progress: 160 / 219 batches
+[2026-04-01 09:01:52] INFO     src.inference.predictor — Prediction progress: 170 / 219 batches
+[2026-04-01 09:01:54] INFO     src.inference.predictor — Prediction progress: 180 / 219 batches
+[2026-04-01 09:01:56] INFO     src.inference.predictor — Prediction progress: 190 / 219 batches
+[2026-04-01 09:01:58] INFO     src.inference.predictor — Prediction progress: 200 / 219 batches
+[2026-04-01 09:02:00] INFO     src.inference.predictor — Prediction progress: 210 / 219 batches
+[2026-04-01 09:02:02] INFO     src.inference.predictor — Batch prediction complete: 1750 samples
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator — RESULTS for cti_mcq_70
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —   Accuracy: 0.5543 (970 / 1750)
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —   Prediction distribution: {'A': 614, 'D': 253, 'C': 481, 'B': 402}
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —     A: P=0.300 R=0.733 F1=0.425 (n=251)
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —     B: P=0.734 R=0.509 F1=0.601 (n=579)
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —     C: P=0.753 R=0.560 F1=0.642 (n=646)
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —     D: P=0.510 R=0.471 F1=0.490 (n=274)
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator —   Macro avg: P=0.574 R=0.568 F1=0.540
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:02:02] INFO     src.evaluation.evaluator — Evaluating on cybermetric_70 (6433 samples)...
+[2026-04-01 09:02:04] INFO     src.inference.predictor — Prediction progress: 10 / 805 batches
+[2026-04-01 09:02:06] INFO     src.inference.predictor — Prediction progress: 20 / 805 batches
+[2026-04-01 09:02:07] INFO     src.inference.predictor — Prediction progress: 30 / 805 batches
+[2026-04-01 09:02:08] INFO     src.inference.predictor — Prediction progress: 40 / 805 batches
+[2026-04-01 09:02:10] INFO     src.inference.predictor — Prediction progress: 50 / 805 batches
+[2026-04-01 09:02:11] INFO     src.inference.predictor — Prediction progress: 60 / 805 batches
+[2026-04-01 09:02:12] INFO     src.inference.predictor — Prediction progress: 70 / 805 batches
+[2026-04-01 09:02:14] INFO     src.inference.predictor — Prediction progress: 80 / 805 batches
+[2026-04-01 09:02:15] INFO     src.inference.predictor — Prediction progress: 90 / 805 batches
+[2026-04-01 09:02:17] INFO     src.inference.predictor — Prediction progress: 100 / 805 batches
+[2026-04-01 09:02:18] INFO     src.inference.predictor — Prediction progress: 110 / 805 batches
+[2026-04-01 09:02:20] INFO     src.inference.predictor — Prediction progress: 120 / 805 batches
+[2026-04-01 09:02:21] INFO     src.inference.predictor — Prediction progress: 130 / 805 batches
+[2026-04-01 09:02:23] INFO     src.inference.predictor — Prediction progress: 140 / 805 batches
+[2026-04-01 09:02:24] INFO     src.inference.predictor — Prediction progress: 150 / 805 batches
+[2026-04-01 09:02:25] INFO     src.inference.predictor — Prediction progress: 160 / 805 batches
+[2026-04-01 09:02:26] INFO     src.inference.predictor — Prediction progress: 170 / 805 batches
+[2026-04-01 09:02:28] INFO     src.inference.predictor — Prediction progress: 180 / 805 batches
+[2026-04-01 09:02:29] INFO     src.inference.predictor — Prediction progress: 190 / 805 batches
+[2026-04-01 09:02:31] INFO     src.inference.predictor — Prediction progress: 200 / 805 batches
+[2026-04-01 09:02:32] INFO     src.inference.predictor — Prediction progress: 210 / 805 batches
+[2026-04-01 09:02:33] INFO     src.inference.predictor — Prediction progress: 220 / 805 batches
+[2026-04-01 09:02:35] INFO     src.inference.predictor — Prediction progress: 230 / 805 batches
+[2026-04-01 09:02:36] INFO     src.inference.predictor — Prediction progress: 240 / 805 batches
+[2026-04-01 09:02:38] INFO     src.inference.predictor — Prediction progress: 250 / 805 batches
+[2026-04-01 09:02:39] INFO     src.inference.predictor — Prediction progress: 260 / 805 batches
+[2026-04-01 09:02:41] INFO     src.inference.predictor — Prediction progress: 270 / 805 batches
+[2026-04-01 09:02:42] INFO     src.inference.predictor — Prediction progress: 280 / 805 batches
+[2026-04-01 09:02:44] INFO     src.inference.predictor — Prediction progress: 290 / 805 batches
+[2026-04-01 09:02:45] INFO     src.inference.predictor — Prediction progress: 300 / 805 batches
+[2026-04-01 09:02:46] INFO     src.inference.predictor — Prediction progress: 310 / 805 batches
+[2026-04-01 09:02:48] INFO     src.inference.predictor — Prediction progress: 320 / 805 batches
+[2026-04-01 09:02:49] INFO     src.inference.predictor — Prediction progress: 330 / 805 batches
+[2026-04-01 09:02:51] INFO     src.inference.predictor — Prediction progress: 340 / 805 batches
+[2026-04-01 09:02:52] INFO     src.inference.predictor — Prediction progress: 350 / 805 batches
+[2026-04-01 09:02:53] INFO     src.inference.predictor — Prediction progress: 360 / 805 batches
+[2026-04-01 09:02:55] INFO     src.inference.predictor — Prediction progress: 370 / 805 batches
+[2026-04-01 09:02:56] INFO     src.inference.predictor — Prediction progress: 380 / 805 batches
+[2026-04-01 09:02:58] INFO     src.inference.predictor — Prediction progress: 390 / 805 batches
+[2026-04-01 09:02:59] INFO     src.inference.predictor — Prediction progress: 400 / 805 batches
+[2026-04-01 09:03:00] INFO     src.inference.predictor — Prediction progress: 410 / 805 batches
+[2026-04-01 09:03:02] INFO     src.inference.predictor — Prediction progress: 420 / 805 batches
+[2026-04-01 09:03:03] INFO     src.inference.predictor — Prediction progress: 430 / 805 batches
+[2026-04-01 09:03:04] INFO     src.inference.predictor — Prediction progress: 440 / 805 batches
+[2026-04-01 09:03:06] INFO     src.inference.predictor — Prediction progress: 450 / 805 batches
+[2026-04-01 09:03:07] INFO     src.inference.predictor — Prediction progress: 460 / 805 batches
+[2026-04-01 09:03:08] INFO     src.inference.predictor — Prediction progress: 470 / 805 batches
+[2026-04-01 09:03:10] INFO     src.inference.predictor — Prediction progress: 480 / 805 batches
+[2026-04-01 09:03:11] INFO     src.inference.predictor — Prediction progress: 490 / 805 batches
+[2026-04-01 09:03:13] INFO     src.inference.predictor — Prediction progress: 500 / 805 batches
+[2026-04-01 09:03:14] INFO     src.inference.predictor — Prediction progress: 510 / 805 batches
+[2026-04-01 09:03:15] INFO     src.inference.predictor — Prediction progress: 520 / 805 batches
+[2026-04-01 09:03:17] INFO     src.inference.predictor — Prediction progress: 530 / 805 batches
+[2026-04-01 09:03:18] INFO     src.inference.predictor — Prediction progress: 540 / 805 batches
+[2026-04-01 09:03:20] INFO     src.inference.predictor — Prediction progress: 550 / 805 batches
+[2026-04-01 09:03:21] INFO     src.inference.predictor — Prediction progress: 560 / 805 batches
+[2026-04-01 09:03:22] INFO     src.inference.predictor — Prediction progress: 570 / 805 batches
+[2026-04-01 09:03:24] INFO     src.inference.predictor — Prediction progress: 580 / 805 batches
+[2026-04-01 09:03:25] INFO     src.inference.predictor — Prediction progress: 590 / 805 batches
+[2026-04-01 09:03:27] INFO     src.inference.predictor — Prediction progress: 600 / 805 batches
+[2026-04-01 09:03:28] INFO     src.inference.predictor — Prediction progress: 610 / 805 batches
+[2026-04-01 09:03:30] INFO     src.inference.predictor — Prediction progress: 620 / 805 batches
+[2026-04-01 09:03:31] INFO     src.inference.predictor — Prediction progress: 630 / 805 batches
+[2026-04-01 09:03:32] INFO     src.inference.predictor — Prediction progress: 640 / 805 batches
+[2026-04-01 09:03:34] INFO     src.inference.predictor — Prediction progress: 650 / 805 batches
+[2026-04-01 09:03:35] INFO     src.inference.predictor — Prediction progress: 660 / 805 batches
+[2026-04-01 09:03:36] INFO     src.inference.predictor — Prediction progress: 670 / 805 batches
+[2026-04-01 09:03:38] INFO     src.inference.predictor — Prediction progress: 680 / 805 batches
+[2026-04-01 09:03:39] INFO     src.inference.predictor — Prediction progress: 690 / 805 batches
+[2026-04-01 09:03:41] INFO     src.inference.predictor — Prediction progress: 700 / 805 batches
+[2026-04-01 09:03:42] INFO     src.inference.predictor — Prediction progress: 710 / 805 batches
+[2026-04-01 09:03:44] INFO     src.inference.predictor — Prediction progress: 720 / 805 batches
+[2026-04-01 09:03:45] INFO     src.inference.predictor — Prediction progress: 730 / 805 batches
+[2026-04-01 09:03:47] INFO     src.inference.predictor — Prediction progress: 740 / 805 batches
+[2026-04-01 09:03:48] INFO     src.inference.predictor — Prediction progress: 750 / 805 batches
+[2026-04-01 09:03:50] INFO     src.inference.predictor — Prediction progress: 760 / 805 batches
+[2026-04-01 09:03:51] INFO     src.inference.predictor — Prediction progress: 770 / 805 batches
+[2026-04-01 09:03:52] INFO     src.inference.predictor — Prediction progress: 780 / 805 batches
+[2026-04-01 09:03:54] INFO     src.inference.predictor — Prediction progress: 790 / 805 batches
+[2026-04-01 09:03:55] INFO     src.inference.predictor — Prediction progress: 800 / 805 batches
+[2026-04-01 09:03:56] INFO     src.inference.predictor — Batch prediction complete: 6433 samples
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator — RESULTS for cybermetric_70
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —   Accuracy: 0.7659 (4927 / 6433)
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —   Prediction distribution: {'D': 1932, 'B': 1578, 'A': 1382, 'C': 1541}
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —     A: P=0.802 R=0.724 F1=0.761 (n=1531)
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —     B: P=0.769 R=0.762 F1=0.765 (n=1591)
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —     C: P=0.806 R=0.741 F1=0.772 (n=1676)
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —     D: P=0.706 R=0.834 F1=0.765 (n=1635)
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator —   Macro avg: P=0.771 R=0.765 F1=0.766
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:03:56] INFO     src.evaluation.evaluator — Evaluating on seceval_70 (879 samples)...
+[2026-04-01 09:03:58] INFO     src.inference.predictor — Prediction progress: 10 / 110 batches
+[2026-04-01 09:04:00] INFO     src.inference.predictor — Prediction progress: 20 / 110 batches
+[2026-04-01 09:04:02] INFO     src.inference.predictor — Prediction progress: 30 / 110 batches
+[2026-04-01 09:04:04] INFO     src.inference.predictor — Prediction progress: 40 / 110 batches
+[2026-04-01 09:04:05] INFO     src.inference.predictor — Prediction progress: 50 / 110 batches
+[2026-04-01 09:04:07] INFO     src.inference.predictor — Prediction progress: 60 / 110 batches
+[2026-04-01 09:04:09] INFO     src.inference.predictor — Prediction progress: 70 / 110 batches
+[2026-04-01 09:04:11] INFO     src.inference.predictor — Prediction progress: 80 / 110 batches
+[2026-04-01 09:04:13] INFO     src.inference.predictor — Prediction progress: 90 / 110 batches
+[2026-04-01 09:04:15] INFO     src.inference.predictor — Prediction progress: 100 / 110 batches
+[2026-04-01 09:04:17] INFO     src.inference.predictor — Prediction progress: 110 / 110 batches
+[2026-04-01 09:04:17] INFO     src.inference.predictor — Batch prediction complete: 879 samples
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator — RESULTS for seceval_70
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —   Accuracy: 0.8077 (710 / 879)
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —   Prediction distribution: {'B': 329, 'A': 316, 'C': 157, 'D': 77}
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —     A: P=0.794 R=0.893 F1=0.841 (n=281)
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —     B: P=0.872 R=0.791 F1=0.830 (n=363)
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —     C: P=0.828 R=0.760 F1=0.793 (n=171)
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —     D: P=0.545 R=0.656 F1=0.596 (n=64)
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator —   Macro avg: P=0.760 R=0.775 F1=0.765
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:04:17] INFO     src.evaluation.evaluator — Evaluating on combined_70 (9062 samples)...
+[2026-04-01 09:04:20] INFO     src.inference.predictor — Prediction progress: 10 / 1133 batches
+[2026-04-01 09:04:22] INFO     src.inference.predictor — Prediction progress: 20 / 1133 batches
+[2026-04-01 09:04:23] INFO     src.inference.predictor — Prediction progress: 30 / 1133 batches
+[2026-04-01 09:04:25] INFO     src.inference.predictor — Prediction progress: 40 / 1133 batches
+[2026-04-01 09:04:27] INFO     src.inference.predictor — Prediction progress: 50 / 1133 batches
+[2026-04-01 09:04:28] INFO     src.inference.predictor — Prediction progress: 60 / 1133 batches
+[2026-04-01 09:04:30] INFO     src.inference.predictor — Prediction progress: 70 / 1133 batches
+[2026-04-01 09:04:32] INFO     src.inference.predictor — Prediction progress: 80 / 1133 batches
+[2026-04-01 09:04:33] INFO     src.inference.predictor — Prediction progress: 90 / 1133 batches
+[2026-04-01 09:04:35] INFO     src.inference.predictor — Prediction progress: 100 / 1133 batches
+[2026-04-01 09:04:38] INFO     src.inference.predictor — Prediction progress: 110 / 1133 batches
+[2026-04-01 09:04:40] INFO     src.inference.predictor — Prediction progress: 120 / 1133 batches
+[2026-04-01 09:04:42] INFO     src.inference.predictor — Prediction progress: 130 / 1133 batches
+[2026-04-01 09:04:43] INFO     src.inference.predictor — Prediction progress: 140 / 1133 batches
+[2026-04-01 09:04:45] INFO     src.inference.predictor — Prediction progress: 150 / 1133 batches
+[2026-04-01 09:04:47] INFO     src.inference.predictor — Prediction progress: 160 / 1133 batches
+[2026-04-01 09:04:49] INFO     src.inference.predictor — Prediction progress: 170 / 1133 batches
+[2026-04-01 09:04:51] INFO     src.inference.predictor — Prediction progress: 180 / 1133 batches
+[2026-04-01 09:04:53] INFO     src.inference.predictor — Prediction progress: 190 / 1133 batches
+[2026-04-01 09:04:54] INFO     src.inference.predictor — Prediction progress: 200 / 1133 batches
+[2026-04-01 09:04:56] INFO     src.inference.predictor — Prediction progress: 210 / 1133 batches
+[2026-04-01 09:04:58] INFO     src.inference.predictor — Prediction progress: 220 / 1133 batches
+[2026-04-01 09:04:59] INFO     src.inference.predictor — Prediction progress: 230 / 1133 batches
+[2026-04-01 09:05:01] INFO     src.inference.predictor — Prediction progress: 240 / 1133 batches
+[2026-04-01 09:05:02] INFO     src.inference.predictor — Prediction progress: 250 / 1133 batches
+[2026-04-01 09:05:04] INFO     src.inference.predictor — Prediction progress: 260 / 1133 batches
+[2026-04-01 09:05:06] INFO     src.inference.predictor — Prediction progress: 270 / 1133 batches
+[2026-04-01 09:05:08] INFO     src.inference.predictor — Prediction progress: 280 / 1133 batches
+[2026-04-01 09:05:09] INFO     src.inference.predictor — Prediction progress: 290 / 1133 batches
+[2026-04-01 09:05:11] INFO     src.inference.predictor — Prediction progress: 300 / 1133 batches
+[2026-04-01 09:05:13] INFO     src.inference.predictor — Prediction progress: 310 / 1133 batches
+[2026-04-01 09:05:15] INFO     src.inference.predictor — Prediction progress: 320 / 1133 batches
+[2026-04-01 09:05:17] INFO     src.inference.predictor — Prediction progress: 330 / 1133 batches
+[2026-04-01 09:05:18] INFO     src.inference.predictor — Prediction progress: 340 / 1133 batches
+[2026-04-01 09:05:20] INFO     src.inference.predictor — Prediction progress: 350 / 1133 batches
+[2026-04-01 09:05:22] INFO     src.inference.predictor — Prediction progress: 360 / 1133 batches
+[2026-04-01 09:05:23] INFO     src.inference.predictor — Prediction progress: 370 / 1133 batches
+[2026-04-01 09:05:26] INFO     src.inference.predictor — Prediction progress: 380 / 1133 batches
+[2026-04-01 09:05:28] INFO     src.inference.predictor — Prediction progress: 390 / 1133 batches
+[2026-04-01 09:05:29] INFO     src.inference.predictor — Prediction progress: 400 / 1133 batches
+[2026-04-01 09:05:31] INFO     src.inference.predictor — Prediction progress: 410 / 1133 batches
+[2026-04-01 09:05:33] INFO     src.inference.predictor — Prediction progress: 420 / 1133 batches
+[2026-04-01 09:05:34] INFO     src.inference.predictor — Prediction progress: 430 / 1133 batches
+[2026-04-01 09:05:36] INFO     src.inference.predictor — Prediction progress: 440 / 1133 batches
+[2026-04-01 09:05:37] INFO     src.inference.predictor — Prediction progress: 450 / 1133 batches
+[2026-04-01 09:05:39] INFO     src.inference.predictor — Prediction progress: 460 / 1133 batches
+[2026-04-01 09:05:41] INFO     src.inference.predictor — Prediction progress: 470 / 1133 batches
+[2026-04-01 09:05:43] INFO     src.inference.predictor — Prediction progress: 480 / 1133 batches
+[2026-04-01 09:05:45] INFO     src.inference.predictor — Prediction progress: 490 / 1133 batches
+[2026-04-01 09:05:46] INFO     src.inference.predictor — Prediction progress: 500 / 1133 batches
+[2026-04-01 09:05:48] INFO     src.inference.predictor — Prediction progress: 510 / 1133 batches
+[2026-04-01 09:05:50] INFO     src.inference.predictor — Prediction progress: 520 / 1133 batches
+[2026-04-01 09:05:52] INFO     src.inference.predictor — Prediction progress: 530 / 1133 batches
+[2026-04-01 09:05:53] INFO     src.inference.predictor — Prediction progress: 540 / 1133 batches
+[2026-04-01 09:05:55] INFO     src.inference.predictor — Prediction progress: 550 / 1133 batches
+[2026-04-01 09:05:57] INFO     src.inference.predictor — Prediction progress: 560 / 1133 batches
+[2026-04-01 09:05:59] INFO     src.inference.predictor — Prediction progress: 570 / 1133 batches
+[2026-04-01 09:06:01] INFO     src.inference.predictor — Prediction progress: 580 / 1133 batches
+[2026-04-01 09:06:02] INFO     src.inference.predictor — Prediction progress: 590 / 1133 batches
+[2026-04-01 09:06:04] INFO     src.inference.predictor — Prediction progress: 600 / 1133 batches
+[2026-04-01 09:06:06] INFO     src.inference.predictor — Prediction progress: 610 / 1133 batches
+[2026-04-01 09:06:08] INFO     src.inference.predictor — Prediction progress: 620 / 1133 batches
+[2026-04-01 09:06:10] INFO     src.inference.predictor — Prediction progress: 630 / 1133 batches
+[2026-04-01 09:06:11] INFO     src.inference.predictor — Prediction progress: 640 / 1133 batches
+[2026-04-01 09:06:13] INFO     src.inference.predictor — Prediction progress: 650 / 1133 batches
+[2026-04-01 09:06:15] INFO     src.inference.predictor — Prediction progress: 660 / 1133 batches
+[2026-04-01 09:06:17] INFO     src.inference.predictor — Prediction progress: 670 / 1133 batches
+[2026-04-01 09:06:18] INFO     src.inference.predictor — Prediction progress: 680 / 1133 batches
+[2026-04-01 09:06:20] INFO     src.inference.predictor — Prediction progress: 690 / 1133 batches
+[2026-04-01 09:06:22] INFO     src.inference.predictor — Prediction progress: 700 / 1133 batches
+[2026-04-01 09:06:24] INFO     src.inference.predictor — Prediction progress: 710 / 1133 batches
+[2026-04-01 09:06:26] INFO     src.inference.predictor — Prediction progress: 720 / 1133 batches
+[2026-04-01 09:06:27] INFO     src.inference.predictor — Prediction progress: 730 / 1133 batches
+[2026-04-01 09:06:29] INFO     src.inference.predictor — Prediction progress: 740 / 1133 batches
+[2026-04-01 09:06:30] INFO     src.inference.predictor — Prediction progress: 750 / 1133 batches
+[2026-04-01 09:06:32] INFO     src.inference.predictor — Prediction progress: 760 / 1133 batches
+[2026-04-01 09:06:34] INFO     src.inference.predictor — Prediction progress: 770 / 1133 batches
+[2026-04-01 09:06:36] INFO     src.inference.predictor — Prediction progress: 780 / 1133 batches
+[2026-04-01 09:06:38] INFO     src.inference.predictor — Prediction progress: 790 / 1133 batches
+[2026-04-01 09:06:40] INFO     src.inference.predictor — Prediction progress: 800 / 1133 batches
+[2026-04-01 09:06:41] INFO     src.inference.predictor — Prediction progress: 810 / 1133 batches
+[2026-04-01 09:06:43] INFO     src.inference.predictor — Prediction progress: 820 / 1133 batches
+[2026-04-01 09:06:45] INFO     src.inference.predictor — Prediction progress: 830 / 1133 batches
+[2026-04-01 09:06:47] INFO     src.inference.predictor — Prediction progress: 840 / 1133 batches
+[2026-04-01 09:06:49] INFO     src.inference.predictor — Prediction progress: 850 / 1133 batches
+[2026-04-01 09:06:50] INFO     src.inference.predictor — Prediction progress: 860 / 1133 batches
+[2026-04-01 09:06:52] INFO     src.inference.predictor — Prediction progress: 870 / 1133 batches
+[2026-04-01 09:06:54] INFO     src.inference.predictor — Prediction progress: 880 / 1133 batches
+[2026-04-01 09:06:56] INFO     src.inference.predictor — Prediction progress: 890 / 1133 batches
+[2026-04-01 09:06:58] INFO     src.inference.predictor — Prediction progress: 900 / 1133 batches
+[2026-04-01 09:07:00] INFO     src.inference.predictor — Prediction progress: 910 / 1133 batches
+[2026-04-01 09:07:02] INFO     src.inference.predictor — Prediction progress: 920 / 1133 batches
+[2026-04-01 09:07:03] INFO     src.inference.predictor — Prediction progress: 930 / 1133 batches
+[2026-04-01 09:07:05] INFO     src.inference.predictor — Prediction progress: 940 / 1133 batches
+[2026-04-01 09:07:07] INFO     src.inference.predictor — Prediction progress: 950 / 1133 batches
+[2026-04-01 09:07:08] INFO     src.inference.predictor — Prediction progress: 960 / 1133 batches
+[2026-04-01 09:07:11] INFO     src.inference.predictor — Prediction progress: 970 / 1133 batches
+[2026-04-01 09:07:13] INFO     src.inference.predictor — Prediction progress: 980 / 1133 batches
+[2026-04-01 09:07:15] INFO     src.inference.predictor — Prediction progress: 990 / 1133 batches
+[2026-04-01 09:07:17] INFO     src.inference.predictor — Prediction progress: 1000 / 1133 batches
+[2026-04-01 09:07:18] INFO     src.inference.predictor — Prediction progress: 1010 / 1133 batches
+[2026-04-01 09:07:20] INFO     src.inference.predictor — Prediction progress: 1020 / 1133 batches
+[2026-04-01 09:07:22] INFO     src.inference.predictor — Prediction progress: 1030 / 1133 batches
+[2026-04-01 09:07:23] INFO     src.inference.predictor — Prediction progress: 1040 / 1133 batches
+[2026-04-01 09:07:25] INFO     src.inference.predictor — Prediction progress: 1050 / 1133 batches
+[2026-04-01 09:07:28] INFO     src.inference.predictor — Prediction progress: 1060 / 1133 batches
+[2026-04-01 09:07:30] INFO     src.inference.predictor — Prediction progress: 1070 / 1133 batches
+[2026-04-01 09:07:32] INFO     src.inference.predictor — Prediction progress: 1080 / 1133 batches
+[2026-04-01 09:07:33] INFO     src.inference.predictor — Prediction progress: 1090 / 1133 batches
+[2026-04-01 09:07:35] INFO     src.inference.predictor — Prediction progress: 1100 / 1133 batches
+[2026-04-01 09:07:36] INFO     src.inference.predictor — Prediction progress: 1110 / 1133 batches
+[2026-04-01 09:07:38] INFO     src.inference.predictor — Prediction progress: 1120 / 1133 batches
+[2026-04-01 09:07:40] INFO     src.inference.predictor — Prediction progress: 1130 / 1133 batches
+[2026-04-01 09:07:41] INFO     src.inference.predictor — Batch prediction complete: 9062 samples
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator — RESULTS for combined_70
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —   Accuracy: 0.7357 (6667 / 9062)
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —   Prediction distribution: {'D': 2304, 'A': 2105, 'B': 2438, 'C': 2215}
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —   Per-class report:
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —     A: P=0.719 R=0.734 F1=0.727 (n=2063)
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —     B: P=0.762 R=0.734 F1=0.748 (n=2533)
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —     C: P=0.791 R=0.703 F1=0.744 (n=2493)
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —     D: P=0.670 R=0.782 F1=0.722 (n=1973)
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator —   Macro avg: P=0.736 R=0.738 F1=0.735
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator — ==================================================
+[2026-04-01 09:07:41] INFO     src.evaluation.evaluator — All evaluation results saved to outputs/zeroshot_qwen_30-70
+[2026-04-01 09:07:41] INFO     __main__ — ======================================================================
+[2026-04-01 09:07:41] INFO     __main__ — ZERO-SHOT BASELINE COMPLETE
+[2026-04-01 09:07:41] INFO     __main__ —   cti_mcq_70       accuracy = 0.5543  (1750 samples)
+[2026-04-01 09:07:41] INFO     __main__ —   cybermetric_70   accuracy = 0.7659  (6433 samples)
+[2026-04-01 09:07:41] INFO     __main__ —   seceval_70       accuracy = 0.8077  (879 samples)
+[2026-04-01 09:07:41] INFO     __main__ —   combined_70      accuracy = 0.7357  (9062 samples)
+[2026-04-01 09:07:41] INFO     __main__ — Results saved to: outputs/zeroshot_qwen_30-70
+[2026-04-01 09:07:41] INFO     __main__ — ======================================================================
