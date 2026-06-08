@@ -1,0 +1,13 @@
+{
+  "train_metrics": {
+    "train_runtime": 15164.3533,
+    "train_samples_per_second": 0.701,
+    "train_steps_per_second": 0.044,
+    "total_flos": 9.7861111382016e+16,
+    "train_loss": 0.3545186529128958,
+    "epoch": 3.9962370649106305
+  },
+  "model_name": "microsoft/phi-3-mini-4k-instruct",
+  "is_lora": true,
+  "output_dir": "E:\\slmCyber\\models\\lora_finetuned"
+}
