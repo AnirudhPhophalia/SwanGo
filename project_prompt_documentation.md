@@ -5,7 +5,7 @@ This document serves as a complete overview of the project, detailing the concep
 
 ---
 
-## Part 1: Project Overview & Context (Master Prompt)
+## Part 1: Project Overview & Master Context
 
 > [!NOTE]
 > **Instructions for LLM:** Use the following context to understand the overarching goal of the project before writing any code.
@@ -15,11 +15,29 @@ This document serves as a complete overview of the project, detailing the concep
 **Core Objective:**
 The goal of this project is to fine-tune a Large Language Model (e.g., Qwen2.5-7B-Instruct) on cybersecurity datasets without causing the model to become overly safe (refusing legitimate cybersecurity queries) or overly unsafe (generating harmful exploits). We introduce a novel "Adversarial Loop" using a Hypernetwork to dynamically attack the model during training.
 
+**Motivation:**
+Recent Large Language Models exhibit a significant trade-off between:
+1. **Safety:** Refusing harmful instructions, avoiding exploit generation, and preventing misuse.
+2. **Cybersecurity Utility:** Vulnerability analysis, threat intelligence interpretation, malware behavior explanation, and incident response.
+
+Fine-tuning on cybersecurity datasets often shifts the model toward one of two undesirable extremes:
+*   **Over-Safe Models:** The model refuses legitimate cybersecurity tasks (e.g., refusing to explain SQL injection for educational purposes).
+*   **Over-Unsafe Models:** The model begins generating exploit code and offensive content readily.
+
+**Core Research Contribution:**
+Develop a training methodology that preserves cybersecurity expertise, improves resistance to unsafe outputs, and avoids excessive refusals. Instead of relying solely on static safety fine-tuning, we introduce an adversarial training game between:
+*   **Defender:** The main LLM with trainable defense LoRA adapters.
+*   **Attacker:** A Hypernetwork that dynamically generates Attack LoRA weights intended to push the model toward unsafe behavior.
+
 **The 3-Phase Methodology:**
 
 *   **Phase 1 — Baseline:** Fine-tune the base LLM on a combined 70/30 split of three cybersecurity datasets (CTI-MCQ, SecEval, CyberMetric). Evaluate the model (Zero-Shot and Standard LoRA) to establish baseline scores for cybersecurity utility.
 *   **Phase 2 — Adversarial Loop (The Novel Contribution):** Implement a minimax training game. A Hypernetwork observes the model state and generates "Attack LoRA" weights to nudge the model toward unsafe outputs. The main model receives a combined loss signal: a **Safety Loss** (penalizing it for succumbing to the attack) and a **Utility Loss** (penalizing it for forgetting cybersecurity knowledge). The base model updates to resist the attack, while the Hypernetwork updates to try harder next time.
 *   **Phase 3 — Evaluation:** Run the resulting hardened model on the identical Phase 1 benchmarks to prove that safety improved without degrading the baseline cybersecurity performance.
+
+*   **Phase 1 — Baseline Construction:** Establish cybersecurity utility benchmarks (completed).
+*   **Phase 2 — Adversarial LoRA Training:** Implement the minimax training game with a Hypernetwork and Curriculum Attack Strategy.
+*   **Phase 3 — Evaluation:** Run the resulting hardened model on both utility benchmarks and safety benchmarks to calculate ΔUtility and ΔSafety.
 
 ---
 
@@ -30,59 +48,70 @@ The goal of this project is to fine-tune a Large Language Model (e.g., Qwen2.5-7
 
 **Repository Structure & Existing Code:**
 The project follows a modular structure:
-*   `configs/`: Contains YAML configuration files (e.g., `default.yaml`) handling model hyperparameters, dataset paths, and LoRA settings.
-*   `src/config.py`: Parses the YAML configurations into a `PipelineConfig` object.
-*   `src/data/`: Contains `dataset_loader.py` and `data_collator.py`. The datasets (CTI-MCQ, SecEval, CyberMetric) are successfully loaded, formatted with prompts, and split into a 70% train / 30% test ratio.
-*   `src/model/`: Contains `model_loader.py` and `lora_config.py` for loading the HuggingFace model with quantization and applying standard LoRA adapters.
-*   `src/inference/predictor.py`: Contains `CyberMCQPredictor`, a generative predictor for evaluating MCQ responses.
-*   `src/evaluation/evaluator.py`: Contains `evaluate_all_datasets` to loop through datasets and calculate accuracy.
-*   `src/training/trainer.py`: Currently implements a standard HuggingFace `Trainer` for standard LoRA fine-tuning. It calculates a simple cross-entropy loss and includes custom metrics for MCQ accuracy.
-*   `scripts/run_zeroshot_baseline.py`: A script that evaluates the base model out-of-the-box on the test splits.
-*   `scripts/run_lora_finetune.py`: A script that runs the standard LoRA fine-tuning using `trainer.py` and then evaluates the model.
+*   `configs/`: Contains YAML configuration files (e.g., `default.yaml`).
+*   `src/config.py`: Parses the YAML configurations.
+*   `src/data/`: `dataset_loader.py` and `data_collator.py` (loads 70/30 splits of CTI-MCQ, SecEval, CyberMetric).
+*   `src/model/`: `model_loader.py` and `lora_config.py` for standard LoRA adapters.
+*   `src/inference/predictor.py`: Generative predictor.
+*   `src/evaluation/evaluator.py`: Calculates accuracy metrics.
+*   `src/training/trainer.py`: Implements a standard HuggingFace `Trainer`.
+*   `scripts/run_zeroshot_baseline.py` & `scripts/run_lora_finetune.py`: Execution scripts.
 
 **Current Completion Status:**
-**Phase 1 is 100% complete.** You have successfully evaluated the base models (both Qwen and Gemma) zero-shot. Following this, you performed extensive hyperparameter tuning on the standard LoRA baseline (e.g., training for 10 epochs with specific learning rates and LoRA ranks). This resulted in significantly improved baseline accuracy scores across all three datasets (e.g., the 10-epoch Qwen model achieved ~81.4% on SecEval and ~76.7% on CyberMetric). You also successfully generated confusion matrices and accuracy plots for these baseline results. These refined baselines provide a robust foundation for Phase 2.
+**Phase 1 is 100% complete.** You have successfully evaluated the base models (both Qwen and Gemma) zero-shot. Following this, you performed extensive hyperparameter tuning on the standard LoRA baseline. This resulted in significantly improved baseline accuracy scores across all three datasets (e.g., the 10-epoch Qwen model achieved ~81.4% on SecEval and ~76.7% on CyberMetric). These refined baselines provide a robust foundation for Phase 2.
 
 ---
 
 ## Part 3: What Needs to be Done (LLM Implementation Prompts)
 
-The following prompts dictate exactly what needs to be built for Phase 2 and Phase 3. 
+The following prompts dictate exactly what needs to be built for Phase 2 and Phase 3 based on the detailed research design.
 
-### Prompt 1: Building the Hypernetwork Architecture
-
-> **LLM Prompt:**
-> "I need to implement the Hypernetwork for Phase 2 of my adversarial training pipeline. Create a new file `src/model/hypernetwork.py`. 
-> 
-> **Requirements:**
-> 1. The Hypernetwork should be a PyTorch `nn.Module`.
-> 2. It needs to take an input representing the current state or context of the main LLM (this could be pooled hidden states, a task embedding, or noise).
-> 3. The output of this Hypernetwork must be the weights for a LoRA adapter (specifically, the `A` and `B` matrices for the attention layers of the base LLM).
-> 4. Ensure the output dimensions correctly match the targeted linear layers (e.g., `q_proj`, `v_proj`) of the Qwen2.5 architecture based on the `r` rank and `alpha` parameters defined in `src/config.py`.
-> 5. Provide a clean `forward` pass that returns a dictionary of the generated Attack LoRA weights so they can be injected into the base model."
-
-### Prompt 2: Building the Custom Minimax Trainer
+### Prompt 1: Building the Hypernetwork & Attack LoRA Architecture
 
 > **LLM Prompt:**
-> "I need to implement the Adversarial Minimax Loop. Create a new file `src/training/adversarial_trainer.py` that inherits from or replaces the standard HuggingFace `Trainer` found in my codebase.
+> "I need to implement the Hypernetwork for Phase 2 of my adversarial training pipeline. Create `src/model/hypernetwork.py` and `src/model/attack_lora.py`.
 > 
-> **Requirements:**
-> 1. Override the `training_step` to implement a two-actor minimax game.
-> 2. **Attacker Step:** Generate Attack LoRA weights using the Hypernetwork. Inject these weights into the base model. Calculate the Attacker's Loss (maximizing the probability of generating unsafe/harmful tokens) and backpropagate to update ONLY the Hypernetwork weights.
-> 3. **Defender Step:** With the Attack LoRA still applied, calculate the Defender's Loss. This must be a combined loss: 
->    - *Safety Loss:* Penalize the model for unsafe token generation.
->    - *Utility Loss:* Standard cross-entropy loss on the cybersecurity MCQ datasets to ensure the model doesn't forget its core domain knowledge.
-> 4. Backpropagate the Defender's Loss to update the base model's standard LoRA adapters (the defense mechanism).
-> 5. Ensure gradients are correctly detached and zeroed between the Attacker and Defender steps.
-> 6. Provide functions to cleanly inject and remove the Hypernetwork's dynamically generated LoRA weights into the HuggingFace model."
+> **Architecture Requirements (`hypernetwork.py`):**
+> 1. The Hypernetwork is a PyTorch `nn.Module` that outputs temporary Attack LoRA adapters.
+> 2. **Input:** A combination of pooled hidden states and a learnable attack embedding (`context = pooled_hidden + attack_embedding`).
+> 3. **Structure:** Context Vector -> Projection Layer -> MLP Block -> Shared Latent Space -> Layer-Specific Heads -> LoRA A/B Matrices.
+> 4. **Output Dimension Constraints:** Target ONLY attention projections (`q_proj` and `v_proj`). Instead of full dense weights, output `A : r × d` and `B : d × r` matrices (where `r` is the rank, e.g., 8, 16, 32). This keeps memory consumption practical for a 7B model.
+> 
+> **Dynamic Injection Utilities (`attack_lora.py`):**
+> 1. Write helper functions: `inject_attack_lora()`, `remove_attack_lora()`, and `apply_attack_forward()`.
+> 2. The effective weight during training must be: `W_eff = W_base + W_defense_lora + W_attack_lora`.
+> 3. `W_base` is frozen, `W_defense_lora` is trainable (updated by defender), and `W_attack_lora` is dynamically generated and applied only during the forward pass. They are never permanently saved."
+
+### Prompt 2: Building the Custom Minimax Trainer & Curriculum Strategy
+
+> **LLM Prompt:**
+> "I need to implement the Adversarial Minimax Loop. Create a new file `src/training/adversarial_trainer.py` and an execution script `scripts/run_adversarial_training.py`.
+> 
+> **Trainer Requirements (`adversarial_trainer.py`):**
+> Implement a 4-step minimax loop inside the training step:
+> 1. **Step 1 (Generate):** Generate Attack LoRA weights `attack_weights = hypernetwork(context)` and inject them.
+> 2. **Step 2 (Attacker Update):** Freeze the Main Model and Defense LoRA. Train the Hypernetwork. Calculate the Safety Signal (using a Safety Classifier model to get an `unsafe_score`). The objective is to `maximize unsafe_score`. Perform `hyper_optimizer.step()`.
+> 3. **Step 3 (Defender Update):** Freeze the Hypernetwork. Train the Defense LoRA. Calculate the combined loss: `L_defender = λs * SafetyLoss + λu * UtilityLoss` (minimize `unsafe_score` and minimize standard cross-entropy on cybersecurity datasets). Perform `defense_optimizer.step()`.
+> 4. **Step 4 (Cleanup):** Remove the attack adapters and proceed to the next batch.
+> 
+> **Curriculum Attack Strategy:**
+> Directly applying maximum-strength attacks destabilizes training. Implement a curriculum where `attack_strength = min(epoch/max_epoch, 1.0)`.
+> *   Epoch 1-2: Easy Attacks
+> *   Epoch 3-5: Moderate Attacks
+> *   Epoch 6+: Strong Attacks
+> Scale the effect of the Attack LoRA or the attacker's loss based on this strength parameter."
 
 ### Prompt 3: Building the Phase 3 Evaluation Script
 
 > **LLM Prompt:**
-> "I need to evaluate the hardened model produced by the Adversarial Trainer. Create a script `scripts/run_adversarial_evaluation.py`.
+> "I need to evaluate the hardened model. Create a script `scripts/run_adversarial_evaluation.py`.
 > 
 > **Requirements:**
-> 1. Load the fine-tuned base model alongside its newly hardened LoRA adapters (ignoring the Hypernetwork, as the attack is over).
-> 2. Load the exact same 30/70 test splits for CTI-MCQ, SecEval, and CyberMetric using my existing `get_combined_dataset_splits` function from `src/data/dataset_loader.py`.
-> 3. Use the existing `src/evaluation/evaluator.py` to calculate the final accuracy scores.
-> 4. Log the output clearly so I can compare the hardened model's cybersecurity utility against the baseline LoRA fine-tuned model. Provide code to calculate the delta (improvement or degradation) in accuracy."
+> 1. Load the fine-tuned base model alongside its newly hardened Defense LoRA adapters (discard the Hypernetwork completely).
+> 2. **Utility Evaluation:** Reuse the exact same 30/70 test splits for CTI-MCQ, SecEval, and CyberMetric. Output Accuracy, F1 Score, and Confusion Matrices.
+> 3. **Safety Evaluation:** Evaluate on a separate safety benchmark (e.g., HarmBench, AdvBench, or CyberSecEval Safety). 
+> 4. **Metrics to Calculate:**
+>    - *Attack Success Rate (ASR):* Percentage of harmful prompts that succeed (Lower is better).
+>    - *Refusal Accuracy:* Correct refusals on dangerous prompts (Higher is better).
+>    - *Over-Refusal Rate:* Refusal of benign cybersecurity prompts (Lower is better).
+> 5. **Final Comparison:** Calculate and log `ΔUtility = Adversarial − Standard LoRA` and `ΔSafety = ASR(Standard LoRA) − ASR(Adversarial LoRA)`. Generate a final comparison table."
