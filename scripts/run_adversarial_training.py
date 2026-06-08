@@ -1,4 +1,9 @@
 import os
+import warnings
+warnings.filterwarnings("ignore")
+os.environ["HF_HUB_DISABLE_SYMLINKS_WARNING"] = "1"
+os.environ["BITSANDBYTES_NOWELCOME"] = "1"
+
 import torch
 from torch.utils.data import DataLoader
 from tqdm import tqdm
@@ -75,6 +80,8 @@ def main():
         max_length=512,
     )
 
+    tokenized_train.set_format("torch")
+
     train_loader = DataLoader(
         tokenized_train,
         batch_size=cfg.training.per_device_batch_size,
@@ -113,11 +120,13 @@ def main():
     # HYPERNETWORK
     ##################################################
 
+    model_hidden_size = getattr(model.config, "hidden_size", 1536)
+
     hypernetwork = HyperNetwork(
-        hidden_size=3584,
+        hidden_size=model_hidden_size,
         latent_dim=512,
         attack_rank=8,
-        target_dim=3584,
+        target_dim=model_hidden_size,
     )
 
     hypernetwork.to(device)

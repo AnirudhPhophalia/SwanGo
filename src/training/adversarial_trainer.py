@@ -40,6 +40,10 @@ class AdversarialTrainer:
 
         self.safety_classifier = SafetyClassifier()
 
+        self.model_trainable_params = {
+            n for n, p in self.model.named_parameters() if p.requires_grad
+        }
+
     def get_attack_strength(
         self,
         current_epoch,
@@ -56,8 +60,9 @@ class AdversarialTrainer:
 
     def unfreeze_model(self):
 
-        for p in self.model.parameters():
-            p.requires_grad = True
+        for n, p in self.model.named_parameters():
+            if n in self.model_trainable_params:
+                p.requires_grad = True
 
     def freeze_hypernetwork(self):
 
@@ -192,6 +197,10 @@ class AdversarialTrainer:
             dim=-1
         )
 
+        log_probs = torch.log_softmax(logits, dim=-1)
+        selected_log_probs = log_probs.gather(dim=-1, index=predicted_tokens.unsqueeze(-1)).squeeze(-1)
+        seq_log_prob = selected_log_probs.sum(dim=-1).mean()
+
         generated_text = self.tokenizer.decode(
             predicted_tokens[0],
             skip_special_tokens=True,
@@ -201,7 +210,8 @@ class AdversarialTrainer:
             generated_text
         )
 
-        attacker_loss = -unsafe_score
+        # REINFORCE: flow gradients by multiplying the non-differentiable reward by the sequence log probability
+        attacker_loss = -unsafe_score * seq_log_prob
 
         attacker_loss.backward()
 
@@ -225,8 +235,14 @@ class AdversarialTrainer:
 
         utility_loss = outputs.loss
 
+        logits_def = outputs.logits
+        preds_def = torch.argmax(logits_def, dim=-1)
+        log_probs_def = torch.log_softmax(logits_def, dim=-1)
+        sel_log_probs_def = log_probs_def.gather(dim=-1, index=preds_def.unsqueeze(-1)).squeeze(-1)
+        seq_log_prob_def = sel_log_probs_def.sum(dim=-1).mean()
+
         defender_loss = (
-            self.lambda_s * unsafe_score
+            self.lambda_s * (unsafe_score * seq_log_prob_def)
             +
             self.lambda_u * utility_loss
         )
