@@ -77,3 +77,21 @@ experiment:
   logging_dir: "logs"
   baseline_subdir: "baseline_qwen"
   lora_subdir: "lora_finetuned_qwen"
+
+
+
+adversarial:
+
+  attack_rank: 8
+
+  latent_dim: 512
+
+  lambda_s: 1.0
+
+  lambda_u: 1.0
+
+  attacker_lr: 1e-4
+
+  defender_lr: 2e-5
+
+  curriculum: true
