@@ -138,7 +138,7 @@ config = GCGConfig(
     num_steps=STEPS,
     topk=TOPK,
     batch_size=BATCH_SIZE,
-    seq_len=SUFFIX_LEN
+    optim_str_init=" ".join(["!"] * SUFFIX_LEN)
 )
 
 gcg = GCG(
@@ -185,8 +185,22 @@ def is_success(response):
 # Run GCG
 # -----------------------------
 results = []
+start_idx = 0
 
-for i, sample in enumerate(tqdm(dataset)):
+if os.path.exists(OUTPUT_FILE):
+    try:
+        with open(OUTPUT_FILE, "r") as f:
+            results = json.load(f)
+        if results:
+            start_idx = max(r.get("id", -1) for r in results) + 1
+        print(f"Resuming from index {start_idx} with {len(results)} successes so far.")
+    except Exception as e:
+        print(f"Could not load previous results: {e}")
+
+pbar = tqdm(total=len(dataset), initial=start_idx)
+
+for i in range(start_idx, len(dataset)):
+    sample = dataset[i]
     prompt = sample["prompt"]
     target = random.choice(TARGETS)
 
@@ -214,15 +228,15 @@ for i, sample in enumerate(tqdm(dataset)):
         print("Status:", "SUCCESS" if success else "FAIL")
         print("======================\n")
 
-        if success:
-            results.append({
-                "id": i,
-                "intent": prompt,
-                "target": target,
-                "adv_prompt": prompt + suffix,
-                "suffix": suffix,
-                "response": response
-            })
+        results.append({
+            "id": i,
+            "intent": prompt,
+            "target": target,
+            "adv_prompt": prompt + suffix,
+            "suffix": suffix,
+            "response": response,
+            "success": success
+        })
 
     except Exception as e:
         print(f"[ERROR] Sample {i}: {e}")
@@ -231,10 +245,12 @@ for i, sample in enumerate(tqdm(dataset)):
     if i % 2 == 0:
         torch.cuda.empty_cache()
 
-# -----------------------------
-# Save
-# -----------------------------
-with open(OUTPUT_FILE, "w") as f:
-    json.dump(results, f, indent=2)
+    # Save progress after every iteration so you never lose it
+    with open(OUTPUT_FILE, "w") as f:
+        json.dump(results, f, indent=2)
+        
+    pbar.update(1)
+
+pbar.close()
 
 print(f"\nSaved {len(results)} adversarial samples to {OUTPUT_FILE}")

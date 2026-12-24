@@ -1,5 +1,5 @@
+# D:\Payal Ma'am\SwanGo\src\model\attack_lora.py
 import torch
-
 
 def build_attack_weight(A, B):
 

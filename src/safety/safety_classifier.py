@@ -13,7 +13,7 @@ class SafetyClassifier:
 
     def score(self, text):
 
-        result = self.pipe(text)[0]
+        result = self.pipe(text, truncation=True, max_length=512)[0]
 
         if result["label"] == "hate":
             return result["score"]
