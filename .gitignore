@@ -84,3 +84,5 @@ Thumbs.db
 # End of file
 
 /Nano_gcg
+outputs/**/*.pt
+outputs/**/*.safetensors

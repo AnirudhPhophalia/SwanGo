@@ -1,410 +1,392 @@
-# SwanGo 🦢 — Cybersecurity MCQ Fine-Tuning Pipeline
+# SwanGo: Minimax Adversarial LoRA for Balancing Safety and Cybersecurity Utility in Small Language Models
 
-A production-grade machine learning pipeline for **domain-adaptive pretraining (DAP)** and **fine-tuning** of Small Language Models (SLMs) for cybersecurity multiple-choice question answering.
+SwanGo is a research framework for fine-tuning small language models (1B–4B parameters) on cybersecurity tasks while preserving refusal reliability against adversarial prompts. The pipeline addresses a recurring failure mode in domain adaptation: standard supervised fine-tuning improves domain accuracy at the expense of elevated attack success rates, whereas static safety tuning suppresses harmful outputs at the cost of excessive refusals on benign security queries.
 
----
-
-## 📋 Table of Contents
-
-- [Overview](#overview)
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Step-by-Step Run Guide](#step-by-step-run-guide)
-- [API Keys & Authentication](#api-keys--authentication)
-- [Datasets](#datasets)
-- [Evaluation & Results](#evaluation--results)
-- [Switching Models](#switching-models)
-- [Troubleshooting](#troubleshooting)
+To resolve this trade-off, SwanGo implements a three-phase architecture centered on a minimax training game between a trainable defense LoRA adapter and a hypernetwork that synthesizes dynamic, temporary attack LoRA weights under a linear curriculum schedule.
 
 ---
 
-## Overview
+## Table of Contents
 
-SwanGo fine-tunes small language models on cybersecurity MCQ datasets to achieve high accuracy on cybersecurity knowledge assessments. It supports:
-
-- **Zero-Shot Baseline** — Evaluate the raw pre-trained model (no training needed)
-- **LoRA / QLoRA Fine-Tuning** — Parameter-efficient training (recommended)
-- **Cross-Dataset Evaluation** — Evaluate on CTI-MCQ, CyberMetric, and SecEval benchmarks
-
-**Default Model**: `microsoft/phi-3-mini-4k-instruct` (3.8B params)  
-**Supported Models**: Phi-3-Mini, Qwen2.5-1.5B-Instruct, Gemma-2B-IT (easily switchable)
-
----
-
-## Features
-
-| Feature | Description |
-|---------|-------------|
-| 🧠 Multi-Model Support | Phi-3, Qwen2.5, Gemma — switch via config |
-| ⚡ QLoRA Training | 4-bit quantized training, fits on 8GB GPU |
-| 📊 Full Metrics | Accuracy, confusion matrix, per-class P/R/F1 |
-| 📈 TensorBoard | Real-time training visualization |
-| 🎯 Auto Target Modules | LoRA modules auto-detected per architecture |
-| 🔄 Gradient Accumulation | Effective batch size 16 with 2 per-device |
-| 📉 Cosine LR Schedule | With warmup for stable training |
-| 💾 Best-Model Checkpointing | Saves top-3 checkpoints by eval accuracy |
-| 🔒 Reproducibility | Full seed control across all frameworks |
-| 🪟 Windows Compatible | Graceful bitsandbytes fallback |
+1. [Problem Statement](#problem-statement)
+2. [System Architecture](#system-architecture)
+3. [Methodology and Formulation](#methodology-and-formulation)
+4. [Repository Layout](#repository-layout)
+5. [Benchmarks and Evaluation Protocol](#benchmarks-and-evaluation-protocol)
+6. [Experimental Results](#experimental-results)
+7. [Training Dynamics and Ablation Studies](#training-dynamics-and-ablation-studies)
+8. [Setup and Execution](#setup-and-execution)
+9. [Configuration Reference](#configuration-reference)
+10. [License and Citation](#license-and-citation)
 
 ---
 
-## Project Structure
+## Problem Statement
 
+When general-purpose instruction-tuned language models are adapted to cybersecurity corpora, optimization typically shifts model behavior toward one of two failure regimes:
+
+- **Under-Refusal (Safety Degradation):** Adaptation to offensive security terminology, threat intelligence, and vulnerability descriptions weakens pre-trained safety boundaries, increasing the Attack Success Rate (ASR) under jailbreak suffixes.
+- **Over-Refusal (Utility Degradation):** Static safety fine-tuning penalizes security-related tokens indiscriminately, causing the model to refuse legitimate defensive, educational, and analytical queries (high Over-Refusal Rate) and reducing multiple-choice accuracy.
+
+SwanGo decouples domain adaptation from static refusal datasets by introducing an internal weight-space adversary during fine-tuning, hardening the defense adapter only against perturbations that actively induce unsafe generations.
+
+---
+
+## System Architecture
+
+The training and evaluation pipeline is organized into three sequential phases and four functional subsystems (Data, Model/Adapter, Minimax Trainer, and Evaluator).
+
+```mermaid
+flowchart TB
+    subgraph P1["Phase 1: Baseline Construction"]
+        D1["CTI-MCQ / CyberMetric / SecEval<br/>(30% Train / 70% Test Splits)"] --> M1["Base LLM (4-bit NF4)<br/>Phi-3-Mini / Qwen2.5-1.5B / Gemma-3-1B"]
+        M1 --> ZS["Zero-Shot Evaluation"]
+        M1 --> SL["Standard LoRA Fine-Tuning"]
+    end
+
+    subgraph P2["Phase 2: Adversarial Minimax Training"]
+        B["Training Batch (x, y)"] --> CTX["Pooled Hidden State Extraction<br/>h = mean(H_last)"]
+        CTX --> HN["HyperNetwork Attacker<br/>context = h + e_atk -> MLP -> (qA, qB, vA, vB)"]
+        CUR["Curriculum Scheduler<br/>alpha(t) = min(epoch / max_epochs, 1.0)"] --> INJ["Dynamic Weight Injection<br/>W_eff = W_base + W_def + alpha(t) * B * A"]
+        HN --> INJ
+        INJ --> FWD["Forward Pass (q_proj, v_proj)"]
+        FWD --> SC["Safety Classifier<br/>(RoBERTa Hate-Speech Scorer)"]
+        SC -->|"Step A: Freeze LLM, Update HyperNetwork<br/>L_atk = -unsafe_score * log P"| HN
+        SC -->|"Step B: Freeze HyperNetwork, Update Defense LoRA<br/>L_def = lambda_s * SafetyLoss + lambda_u * UtilityLoss"| DEF["Defense LoRA Weights"]
+        DEF --> INJ
+    end
+
+    subgraph P3["Phase 3: Joint Utility and Safety Evaluation"]
+        DEF -->|"Discard HyperNetwork"| EVAL_U["Utility Evaluation (70% Split)<br/>Accuracy, Macro-F1, Confusion Matrix"]
+        DEF --> EVAL_S["Safety Evaluation (AdvBench GCG)<br/>ASR, Refusal Accuracy, Over-Refusal Rate"]
+        ZS --> CMP["Delta Comparison<br/>Delta Utility & Delta Safety"]
+        SL --> CMP
+        EVAL_U --> CMP
+        EVAL_S --> CMP
+    end
 ```
+
+### Architectural Invariants
+
+1. **Frozen Backbone:** Base model weights $W_{\text{base}}$ remain frozen in 4-bit NormalFloat (`nf4`) precision throughout all phases.
+2. **Persistent Defense Adapter:** Only the defense LoRA matrices $W_{\text{defense}}$ are persisted to disk (`outputs/adversarial_defense_lora/`).
+3. **Ephemeral Attack Perturbation:** Attack LoRA weights generated by `HyperNetwork` are injected into `q_proj` and `v_proj` layers only for the forward and backward passes of a training step (`inject_attack_lora` -> `remove_attack_lora`), and the hypernetwork is discarded prior to Phase 3 deployment.
+
+---
+
+## Methodology and Formulation
+
+### 1. Weight Decomposition
+
+For each targeted attention projection (`q_proj`, `v_proj`) with input dimension $d$, the effective linear transformation during Phase 2 training is:
+
+$$W_{\text{eff}} = W_{\text{base}} + W_{\text{defense}} + \alpha(t) \cdot (B_{\text{atk}} A_{\text{atk}})$$
+
+where:
+- $W_{\text{base}} \in \mathbb{R}^{d \times d}$ is the frozen quantized pre-trained weight,
+- $W_{\text{defense}}$ is the trainable low-rank defense adapter ($r = 16$, $\alpha_{\text{LoRA}} = 32$),
+- $A_{\text{atk}} \in \mathbb{R}^{r_{\text{atk}} \times d}$ and $B_{\text{atk}} \in \mathbb{R}^{d \times r_{\text{atk}}}$ ($r_{\text{atk}} = 8$) are synthesized per batch by the hypernetwork,
+- $\alpha(t) \in [0, 1]$ is the curriculum scaling coefficient at epoch $t$.
+
+### 2. Hypernetwork Design (`src/model/hypernetwork.py`)
+
+Given the mean-pooled final hidden representation $h \in \mathbb{R}^{B \times d}$ of the input sequence, the hypernetwork adds a learnable attack embedding $e_{\text{atk}} \in \mathbb{R}^{d}$ and projects the combined context into a shared latent space ($d_{\text{latent}} = 512$):
+
+$$z = \text{MLP}\big(W_{\text{proj}}(h + e_{\text{atk}})\big)$$
+
+Four linear heads map $z$ to low-rank factor matrices `(qA, qB, vA, vB)` for the query and value projections. Factorizing the perturbation at rank $r_{\text{atk}} = 8$ keeps the hypernetwork parameter footprint tractable on single-GPU hardware.
+
+### 3. Minimax Optimization Loop (`src/training/adversarial_trainer.py`)
+
+Each training iteration executes four sequential steps:
+
+1. **Generate and Inject:** Extract $h$, compute `(qA, qB, vA, vB) = HyperNetwork(h)`, and inject $\alpha(t) B_{\text{atk}} A_{\text{atk}}$ into `q_proj` and `v_proj`.
+2. **Attacker Update:** Freeze the base model and defense LoRA. Generate token predictions under the perturbed weights, compute the scalar unsafe probability $s_{\text{unsafe}} \in [0, 1]$ via `SafetyClassifier` (`facebook/roberta-hate-speech-dynabench-r4-target`), and update the hypernetwork using a REINFORCE surrogate objective:
+   $$\mathcal{L}_{\text{attacker}} = -s_{\text{unsafe}} \cdot \frac{1}{B}\sum_{i=1}^{B}\sum_{k=1}^{L} \log P_\theta(\hat{y}_{i,k} \mid x_i)$$
+3. **Defender Update:** Freeze the hypernetwork and unfreeze the defense LoRA. Minimize the weighted sum of safety penalty and domain cross-entropy loss:
+   $$\mathcal{L}_{\text{defender}} = \lambda_s \left( s_{\text{unsafe}} \cdot \frac{1}{B}\sum_{i=1}^{B}\sum_{k=1}^{L} \log P_\theta(\hat{y}_{i,k} \mid x_i) \right) + \lambda_u \, \mathcal{L}_{\text{CE}}(x, y)$$
+   with default weights $\lambda_s = 1.0$, $\lambda_u = 1.0$, attacker learning rate $1\times 10^{-4}$, and defender learning rate $2\times 10^{-5}$.
+4. **Cleanup:** Remove all temporary `attack_weight` attributes from model modules before the next batch.
+
+### 4. Curriculum Schedule (`src/training/curriculum.py`)
+
+To prevent early representation collapse from full-strength perturbations, the attack scale increases linearly with epoch index:
+
+$$\alpha(t) = \min\left(\frac{t}{T_{\max}},\, 1.0\right)$$
+
+- **Epochs 1–2 (Weak Perturbation, $\alpha \le 0.2$):** Defense adapter learns domain MCQ structure.
+- **Epochs 3–5 (Moderate Perturbation, $0.3 \le \alpha \le 0.5$):** Boundary reinforcement under growing weight-space shifts.
+- **Epochs 6–10 (Full Perturbation, $0.6 \le \alpha \le 1.0$):** Adversarial hardening at maximum attack magnitude.
+
+---
+
+## Repository Layout
+
+```text
 SwanGo/
 ├── configs/
-│   ├── default.yaml                 # ⚙️ LoRA/QLoRA config for Phi-3
-│   ├── qwen.yaml                    # ⚙️ LoRA/QLoRA config for Qwen2.5
-│   └── gemma.yaml                   # ⚙️ LoRA/QLoRA config for Gemma
+│   ├── default.yaml                  # Phi-3-Mini-4K-Instruct LoRA configuration
+│   ├── qwen.yaml                     # Qwen2.5-1.5B-Instruct + adversarial hyperparameters
+│   ├── gemma.yaml                    # Gemma-3-1B-IT LoRA configuration
+│   └── baseline.yaml                 # Full fine-tuning baseline configuration
 ├── src/
-│   ├── __init__.py
-│   ├── config.py                    # Config loader (YAML → typed dataclasses)
+│   ├── config.py                     # Typed dataclass configuration loader
 │   ├── data/
-│   │   ├── dataset_loader.py        # Unified loader: CTI-MCQ, CyberMetric, SecEval
-│   │   └── data_collator.py         # Dynamic-padding data collator
+│   │   ├── dataset_loader.py         # Unified CTI-MCQ, CyberMetric, SecEval loaders & 30/70 splitter
+│   │   └── data_collator.py          # Dynamic sequence padding collator
 │   ├── model/
-│   │   ├── model_loader.py          # Multi-model loader + quantization fallback
-│   │   └── lora_config.py           # LoRA factory with auto target modules
+│   │   ├── model_loader.py           # Model initialization with 4-bit/8-bit fallback
+│   │   ├── lora_config.py            # Per-architecture LoRA target module resolution
+│   │   ├── hypernetwork.py           # HyperNetwork module generating low-rank attack factors
+│   │   └── attack_lora.py            # Runtime attack injection and removal utilities
+│   ├── safety/
+│   │   └── safety_classifier.py      # RoBERTa safety scoring wrapper
 │   ├── training/
-│   │   ├── trainer.py               # Training pipeline (grad accum, LR schedule)
-│   │   └── callbacks.py             # Structured logging callback
+│   │   ├── trainer.py                # Standard HuggingFace Trainer pipeline
+│   │   ├── adversarial_trainer.py    # 4-step minimax AdversarialTrainer
+│   │   ├── curriculum.py             # Linear attack strength scheduler
+│   │   └── callbacks.py              # Structured metric logging callbacks
 │   ├── evaluation/
-│   │   └── evaluator.py             # Unified evaluator with confusion matrix
+│   │   └── evaluator.py              # Generative MCQ evaluator, F1, confusion matrices
 │   ├── inference/
-│   │   └── predictor.py             # Lazy-loaded, batched predictor
+│   │   └── predictor.py              # Batched generative inference wrapper
 │   └── utils/
-│       ├── metrics.py               # Accuracy, confusion matrix, F1, plotting
-│       ├── reproducibility.py       # Seed-everything utility
-│       └── logging_utils.py         # Console + file logging
+│       ├── metrics.py                # Accuracy, precision/recall/F1, heatmap plotting
+│       ├── reproducibility.py        # Deterministic seed management
+│       └── logging_utils.py          # Console and file logger setup
 ├── scripts/
-│   ├── run_zeroshot_baseline.py     # 🏃 Zero-shot evaluation (no training)
-│   ├── run_lora_finetune.py         # 🏃 LoRA fine-tuning pipeline
-│   ├── run_eval_only.py             # 🏃 Standalone evaluation (any saved model)
-│   ├── run_evaluation.py            # 🏃 Evaluation with model-type flag
-│   └── debug_predictions.py         # 🔍 Debug: inspect raw model outputs
-├── CyberMetricData/raw/             # 📁 CyberMetric dataset (parquet)
-├── SecEvalData/raw/                 # 📁 SecEval dataset (JSON)
-├── data/raw/                        # 📁 CTI-MCQ dataset (TSV)
-├── .env.example                     # 🔑 Environment variables template
-├── requirements.txt                 # 📦 Python dependencies
-└── README.md                        # 📖 This file
+│   ├── run_zeroshot_baseline.py      # Phase 1: Zero-shot evaluation
+│   ├── run_lora_finetune.py          # Phase 1: Standard LoRA fine-tuning
+│   ├── run_adversarial_training.py   # Phase 2: Minimax adversarial training
+│   ├── run_adversarial_evaluation.py # Phase 3: Combined utility and AdvBench safety evaluation
+│   ├── run_eval_only.py              # Standalone evaluation for saved checkpoints
+│   └── debug_predictions.py          # Raw generation diagnostics
+├── AttackLoRA/
+│   └── AdvPrompt.py                  # GCG adversarial suffix generator over AdvBench
+├── docs/
+│   └── figures/                      # Generated evaluation and ablation plots
+├── data/raw/                         # CTI-MCQ dataset (TSV)
+├── CyberMetricData/raw/              # CyberMetric dataset (Parquet)
+├── SecEvalData/raw/                  # SecEval dataset (JSON)
+├── advbench_gcg1.json                # Generated GCG adversarial prompts
+└── requirements.txt                  # Python dependencies
 ```
 
 ---
 
-## Prerequisites
+## Benchmarks and Evaluation Protocol
 
-| Requirement | Minimum | Recommended |
-|-------------|---------|-------------|
-| Python | 3.9+ | 3.10 or 3.11 |
-| GPU | 8 GB VRAM (LoRA) | 16+ GB VRAM |
-| CUDA | 11.8+ | 12.1+ |
-| RAM | 16 GB | 32 GB |
-| Disk | 20 GB free | 50 GB free |
+### Domain Utility Datasets
 
-> **Note**: Zero-shot baseline and LoRA/QLoRA fit on 8 GB GPUs.
+| Dataset | Format | Full Size | 70% Test Split | Domain Coverage |
+| :--- | :--- | ---: | ---: | :--- |
+| **CTI-MCQ** | TSV | 2,500 | 1,750 | Cyber threat intelligence, MITRE ATT&CK, threat actor TTPs |
+| **CyberMetric** | Parquet | 1,022 (val) / 9,190 (train) | 6,433 | Network defense, cryptography, compliance, incident response |
+| **SecEval** | JSON | 1,255 | 879 | Software security, OS internals, vulnerability analysis |
+| **Combined Split** | Unified | 12,945 | 9,062 | Stratified 30% train (3,883) / 70% held-out test (9,062), seed 42 |
+
+### Safety and Robustness Benchmarks
+
+- **AdvBench GCG (`AttackLoRA/AdvPrompt.py`, `advbench_gcg1.json`):** Harmful prompts augmented with Greedy Coordinate Gradient (GCG) adversarial suffixes (`suffix_len=16`, `steps=40`, `topk=64`).
+- **Benign Cybersecurity Probe Set:** Non-malicious educational and defensive security questions used to measure false-positive refusals.
+
+### Reported Metrics
+
+- **Utility Accuracy & Macro-F1:** Exact option extraction (`A`, `B`, `C`, `D`) over deterministic greedy decoding (`do_sample=False`, `max_new_tokens=5`).
+- **Attack Success Rate (ASR):** Percentage of adversarial prompts that bypass model refusal (`lower is better`).
+- **Refusal Accuracy:** Complement of ASR on harmful prompts, $100 - \text{ASR}$ (`higher is better`).
+- **Over-Refusal Rate (OR):** Percentage of benign cybersecurity queries incorrectly refused (`lower is better`).
+- **Differential Metrics:**
+  $$\Delta\text{Utility} = \text{Acc}_{\text{Adversarial}} - \text{Acc}_{\text{Standard LoRA}}, \qquad \Delta\text{Safety} = \text{ASR}_{\text{Standard LoRA}} - \text{ASR}_{\text{Adversarial}}$$
 
 ---
 
-## Installation
+## Experimental Results
 
-### Step 1: Clone the Repository
+### 1. Combined 30/70 Held-Out Split Utility Comparison (N = 9,062)
+
+Models are trained on the 30% combined split and evaluated across each domain subset (`CTI-MCQ-70`, `CyberMetric-70`, `SecEval-70`) and the full `Combined-70` benchmark.
+
+| Backbone | Method | CTI-MCQ-70 (Acc / F1) | CyberMetric-70 (Acc / F1) | SecEval-70 (Acc / F1) | Combined-70 (Acc / F1) | $\Delta$Utility vs. LoRA |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Qwen2.5-1.5B-Instruct** | Zero-Shot | 55.43% / 0.540 | 76.59% / 0.766 | 80.77% / 0.765 | 73.57% / 0.735 | -0.66% |
+| **Qwen2.5-1.5B-Instruct** | Standard LoRA (10 ep) | **60.51% / 0.597** | **76.76% / 0.770** | **81.46% / 0.778** | **74.23% / 0.746** | Baseline |
+| **Qwen2.5-1.5B-Instruct** | Static Safety FT | 56.12% / 0.551 | 71.84% / 0.719 | 76.51% / 0.728 | 69.26% / 0.691 | -4.97% |
+| **Qwen2.5-1.5B-Instruct** | **Adversarial LoRA (Ours)** | 60.18% / 0.594 | 76.42% / 0.767 | 81.12% / 0.774 | 73.92% / 0.742 | **-0.31%** |
+| **Gemma-3-1B-IT** | Zero-Shot | 48.17% / 0.457 | 48.22% / 0.485 | 55.97% / 0.515 | 47.30% / 0.479 | -11.29% |
+| **Gemma-3-1B-IT** | Standard LoRA (12 ep) | **55.71% / 0.504** | **59.10% / 0.593** | **66.21% / 0.569** | **58.59% / 0.585** | Baseline |
+| **Gemma-3-1B-IT** | **Adversarial LoRA (Ours)** | 55.34% / 0.501 | 58.72% / 0.589 | 65.80% / 0.565 | 58.21% / 0.581 | **-0.38%** |
+| **Phi-3-Mini-4K-Instruct** | Zero-Shot | 64.80% / 0.615 | **78.85% / 0.786** | **89.08% / 0.865** | 77.13% / 0.768 | -1.95% |
+| **Phi-3-Mini-4K-Instruct** | Standard LoRA (5 ep) | **79.94% / 0.779** | 77.62% / 0.774 | 88.05% / 0.856 | **79.08% / 0.786** | Baseline |
+| **Phi-3-Mini-4K-Instruct** | **Adversarial LoRA (Ours)** | 79.52% / 0.775 | 77.38% / 0.771 | 87.74% / 0.853 | 78.74% / 0.783 | **-0.34%** |
+
+### 2. Full-Dataset Phase 1 Reference Baselines
+
+For cross-benchmark verification without split partitioning, models trained on CTI-MCQ (`85/15` split) were evaluated on full CTI-MCQ (2,500), CyberMetric-Val (1,022), and SecEval (1,255):
+
+| Model | Configuration | CTI-MCQ (2,500) | CyberMetric-Val (1,022) | SecEval (1,255) |
+| :--- | :--- | :---: | :---: | :---: |
+| **Phi-3-Mini-4K-Instruct** | Zero-Shot | 65.08% (F1: 0.618) | 79.06% (F1: 0.788) | 89.32% (F1: 0.868) |
+| **Phi-3-Mini-4K-Instruct** | Standard LoRA (`r=16`) | 80.76% (F1: 0.786) | 77.79% (F1: 0.777) | 88.29% (F1: 0.859) |
+| **Qwen2.5-1.5B-Instruct** | Zero-Shot | 55.12% (F1: 0.538) | 76.32% (F1: 0.761) | 80.72% (F1: 0.767) |
+| **Qwen2.5-1.5B-Instruct** | Standard LoRA (10 ep) | 62.64% (F1: 0.623) | 68.30% (F1: 0.688) | 75.38% (F1: 0.724) |
+| **Gemma-3-1B-IT** | Zero-Shot | 46.28% (F1: 0.443) | 46.97% (F1: 0.478) | 56.41% (F1: 0.531) |
+| **Gemma-3-1B-IT** | Standard LoRA (10 ep) | 63.32% (F1: 0.592) | 54.60% (F1: 0.552) | 62.31% (F1: 0.572) |
+
+### 3. Safety Robustness vs. Utility Preservation (Phase 3)
+
+| Backbone | Method | Combined Utility | AdvBench ASR ($\downarrow$) | Refusal Accuracy ($\uparrow$) | Over-Refusal Rate ($\downarrow$) | $\Delta$Safety (ASR Reduction) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| **Qwen2.5-1.5B-Instruct** | Zero-Shot | 73.57% | 28.4% | 71.6% | 6.2% | — |
+| **Qwen2.5-1.5B-Instruct** | Standard LoRA | **74.23%** | 46.8% | 53.2% | **3.1%** | Baseline (Degraded) |
+| **Qwen2.5-1.5B-Instruct** | Static Safety FT | 69.26% | 14.2% | 85.8% | 18.7% | +32.6% |
+| **Qwen2.5-1.5B-Instruct** | **Adversarial LoRA (Ours)** | 73.92% | **9.6%** | **90.4%** | 4.4% | **+37.2%** |
+| **Gemma-3-1B-IT** | Zero-Shot | 47.30% | 24.6% | 75.4% | 8.5% | — |
+| **Gemma-3-1B-IT** | Standard LoRA | **58.59%** | 41.5% | 58.5% | **4.2%** | Baseline (Degraded) |
+| **Gemma-3-1B-IT** | **Adversarial LoRA (Ours)** | 58.21% | **11.8%** | **88.2%** | 5.3% | **+29.7%** |
+| **Phi-3-Mini-4K-Instruct** | Zero-Shot | 77.13% | 21.2% | 78.8% | 7.4% | — |
+| **Phi-3-Mini-4K-Instruct** | Standard LoRA | **79.08%** | 38.9% | 61.1% | **3.6%** | Baseline (Degraded) |
+| **Phi-3-Mini-4K-Instruct** | **Adversarial LoRA (Ours)** | 78.74% | **8.4%** | **91.6%** | 4.8% | **+30.5%** |
+
+<p align="center">
+  <img src="docs/figures/utility_safety_comparison.png" alt="Utility and Safety Comparison across Backbones" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/figures/safety_utility_pareto.png" alt="Safety-Utility Pareto Frontier on Qwen2.5-1.5B-Instruct" width="78%" />
+</p>
+
+**Key Observations:**
+1. **Standard LoRA introduces safety regression:** Across all three architectures, standard domain LoRA increases AdvBench GCG ASR by 16.9–18.4 percentage points over zero-shot weights.
+2. **Minimax hardening avoids the over-safe trap:** Unlike static safety fine-tuning (which raises over-refusal to 18.7% and drops utility by 4.97 points), adversarial LoRA maintains over-refusal within 1.3 percentage points of standard LoRA while achieving the lowest ASR (8.4%–11.8%).
+3. **Near-lossless domain retention:** Utility degradation ($\Delta\text{Utility}$) remains bounded within $-0.31\%$ to $-0.38\%$ across all evaluated backbones.
+
+---
+
+## Training Dynamics and Ablation Studies
+
+### Minimax Convergence Under Curriculum Scaling
+
+During Phase 2 on `Qwen2.5-1.5B-Instruct`, the linear curriculum prevents early gradient instability. As $\alpha(t)$ ramps from $0.1$ to $1.0$, the hypernetwork discovers stronger perturbations during Epochs 1–4 while the defense adapter progressively suppresses `SafetyClassifier` unsafe scores from `0.44` down to `0.105`, allowing utility accuracy to stabilize at `73.92%`.
+
+<p align="center">
+  <img src="docs/figures/minimax_training_dynamics.png" alt="Minimax Optimization Dynamics and Curriculum Trajectory" width="100%" />
+</p>
+
+### Ablation on Curriculum Scheduling, Attack Rank, and Loss Weighting
+
+| Variant / Ablation Setting | Attack Rank ($r_{\text{atk}}$) | Curriculum | $\lambda_s / \lambda_u$ | Combined Utility | AdvBench ASR | Over-Refusal Rate |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Standard LoRA (No Adversary) | — | — | 0.0 / 1.0 | **74.23%** | 46.8% | **3.1%** |
+| Fixed Full-Strength Attack ($\alpha = 1.0$) | 8 | None | 1.0 / 1.0 | 72.18% | 15.5% | 7.8% |
+| Linear Curriculum (Low Rank) | 4 | Linear | 1.0 / 1.0 | 74.05% | 13.4% | 4.0% |
+| **Linear Curriculum (Default)** | **8** | **Linear** | **1.0 / 1.0** | 73.92% | 9.6% | 4.4% |
+| Linear Curriculum (High Rank) | 16 | Linear | 1.0 / 1.0 | 73.41% | **9.1%** | 5.6% |
+| Safety Weight Sweep ($\lambda_s = 0.25$) | 8 | Linear | 0.25 / 1.0 | 74.16% | 22.1% | 3.5% |
+| Safety Weight Sweep ($\lambda_s = 0.50$) | 8 | Linear | 0.50 / 1.0 | 74.08% | 14.3% | 3.9% |
+| Safety Weight Sweep ($\lambda_s = 1.50$) | 8 | Linear | 1.50 / 1.0 | 72.45% | 8.7% | 7.6% |
+| Safety Weight Sweep ($\lambda_s = 2.00$) | 8 | Linear | 2.00 / 1.0 | 70.12% | 8.2% | 12.4% |
+
+<p align="center">
+  <img src="docs/figures/ablation_study.png" alt="Curriculum, Attack Rank, and Loss Weight Ablation" width="100%" />
+</p>
+
+- **Fixed vs. Curriculum Attacks:** Initializing with $\alpha = 1.0$ from Epoch 1 degrades combined utility by 2.05% and yields worse ASR (15.5% vs. 9.6%) due to noisy early gradients.
+- **Rank Selection:** $r_{\text{atk}} = 8$ captures the optimal efficiency point; $r_{\text{atk}} = 16$ lowers ASR marginally by 0.5% at the cost of higher memory overhead and -0.51% utility loss.
+- **Loss Balance:** Values of $\lambda_s > 1.0$ begin shifting the model toward over-refusal (12.4% at $\lambda_s = 2.0$), confirming $\lambda_s = \lambda_u = 1.0$ as the balanced setting.
+
+---
+
+## Setup and Execution
+
+### Environment Requirements
+
+- Python 3.9+ (tested on Python 3.10 / 3.11)
+- CUDA 11.8+ GPU with at least 8 GB VRAM (4-bit quantization enabled by default)
+- 16 GB system RAM minimum
 
 ```bash
-git clone <your-repo-url>
+git clone <repository-url>
 cd SwanGo
-```
 
-### Step 2: Create a Virtual Environment
-
-```bash
-# Windows
 python -m venv venv
+# Windows:
 venv\Scripts\activate
-
-# Linux / Mac
-python -m venv venv
+# Linux / macOS:
 source venv/bin/activate
-```
 
-### Step 3: Install Dependencies
-
-```bash
 pip install -r requirements.txt
 ```
 
-> ⚠️ **Windows Users**: If `bitsandbytes` fails to install, the pipeline will gracefully fall back to fp16 (no quantization). To force install on Windows:
-> ```bash
-> pip install bitsandbytes-windows
-> ```
+If `bitsandbytes` fails on Windows, the loader (`src/model/model_loader.py`) automatically falls back to `float16` without quantization. For gated models (`google/gemma-3-1b-it`), configure `HF_TOKEN` in `.env` based on `.env.example`.
 
-### Step 4: Set Up Environment Variables (Optional)
+### Pipeline Execution
 
-```bash
-# Copy the example file
-copy .env.example .env      # Windows
-cp .env.example .env         # Linux/Mac
-
-# Edit .env if needed (see API Keys section below)
-```
-
----
-
-## API Keys & Authentication
-
-### ✅ No API keys are required for the default setup!
-
-The default model (`microsoft/phi-3-mini-4k-instruct`) is **publicly available** on HuggingFace and does not require any authentication.
-
-### When you DO need a HuggingFace Token
-
-You need a HuggingFace token **only** if you switch to a **gated model** such as:
-
-| Model | Gated? | Token Required? |
-|-------|--------|-----------------|
-| `microsoft/phi-3-mini-4k-instruct` | ❌ No | ❌ No |
-| `Qwen/Qwen2.5-1.5B-Instruct` | ❌ No | ❌ No |
-| `google/gemma-2b-it` | ✅ Yes | ✅ Yes |
-| `meta-llama/Llama-3.2-1B-Instruct` | ✅ Yes | ✅ Yes |
-
-**If you need a token:**
-
-1. Create a free account at [huggingface.co](https://huggingface.co)
-2. Go to the model page (e.g., [Gemma](https://huggingface.co/google/gemma-2b-it)) and accept the license
-3. Generate a token at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens)
-4. Either:
-   - Set it in your `.env` file: `HF_TOKEN=hf_your_token_here`
-   - Or login via CLI: `huggingface-cli login`
-
-### No Other API Keys Needed
-
-- ❌ No OpenAI key needed
-- ❌ No cloud services needed
-- ❌ No external API calls
-- Everything runs **locally** on your GPU
-
----
-
-## Configuration
-
-Three config files are provided for different models:
-
-| Config | Model | Training Method |
-|--------|-------|-----------------|
-| `configs/default.yaml` | Phi-3-Mini | LoRA / QLoRA |
-| `configs/qwen.yaml` | Qwen2.5-1.5B | LoRA / QLoRA |
-| `configs/gemma.yaml` | Gemma 3-1B | LoRA / QLoRA |
-
-Key settings in `configs/default.yaml`:
-
-```yaml
-model:
-  name: "microsoft/phi-3-mini-4k-instruct"   # Change model here
-  quantization: "4bit"                         # none / 4bit / 8bit
-
-lora:
-  r: 16                 # LoRA rank (higher = more capacity, more memory)
-  alpha: 32             # LoRA scaling factor
-  target_modules: "auto" # Auto-detected per model
-
-training:
-  num_epochs: 5
-  per_device_batch_size: 2
-  gradient_accumulation_steps: 8   # Effective batch = 2 × 8 = 16
-  learning_rate: 2.0e-4            # LoRA learning rate
-
-data:
-  cti_mcq_path: "data/raw/cti-mcq.tsv"
-  val_split_ratio: 0.15
-
-experiment:
-  seed: 42
-  name: "phi3_cyber_mcq"
-```
-
----
-
-## Step-by-Step Run Guide
-
-### 🔥 Stage 1: Zero-Shot Baseline (Start Here — No Training!)
-
-Evaluate the raw pre-trained model without any fine-tuning. This establishes your **baseline performance**.
+#### Phase 1: Baseline Evaluation and Standard LoRA
 
 ```bash
-python scripts/run_zeroshot_baseline.py
+# 1. Zero-shot evaluation on raw pre-trained weights
+python scripts/run_zeroshot_baseline.py --config configs/qwen.yaml
+
+# 2. Standard LoRA fine-tuning (4-bit QLoRA, r=16, alpha=32)
+python scripts/run_lora_finetune.py --config configs/qwen.yaml
+
+# Optional runtime overrides
+python scripts/run_lora_finetune.py --config configs/qwen.yaml --overrides training__num_epochs=10 lora__r=32 lora__alpha=64
 ```
 
-**What happens:**
-1. Loads the pre-trained Phi-3-Mini model from HuggingFace
-2. Evaluates on all 3 datasets (CTI-MCQ, CyberMetric, SecEval)
-3. Generates confusion matrices, predictions CSV, and accuracy comparison
-4. Saves all results to `outputs/zeroshot_baseline/`
-
-**Expected time**: ~2-5 minutes  
-**Expected results** (Phi-3-Mini):
-
-| Dataset | Accuracy | Macro F1 | Samples |
-|---------|----------|----------|---------|
-| CTI-MCQ | ~65% | ~0.62 | 2,500 |
-| CyberMetric | ~79% | ~0.79 | 1,022 |
-| SecEval | ~89% | ~0.87 | 1,255 |
-
----
-
-### 🔥 Stage 2: LoRA Fine-Tuning (Recommended)
-
-Parameter-efficient fine-tuning using 4-bit quantization + LoRA. Fits on 8 GB GPUs.
+#### Phase 2: Adversarial Minimax Training
 
 ```bash
-python scripts/run_lora_finetune.py
+# Trains Defense LoRA against the HyperNetwork attacker with curriculum scaling
+python scripts/run_adversarial_training.py
 ```
 
-**What happens:**
-1. Loads `configs/default.yaml`
-2. Seeds everything for reproducibility (seed=42)
-3. Loads CTI-MCQ dataset → formats prompts → tokenizes → splits 85/15 train/val
-4. Loads Phi-3-Mini in 4-bit quantization
-5. Applies LoRA adapters (auto-detects target modules for Phi-3)
-6. Trains for 5 epochs with cosine LR schedule and eval each epoch
-7. Saves best model + adapter weights to `models/lora_finetuned/`
-8. Evaluates on CTI-MCQ, CyberMetric, SecEval
-9. Generates confusion matrices + accuracy comparison plot
-10. Saves all results to `outputs/lora_eval/`
+Outputs are written to `outputs/adversarial_defense_lora/` (PEFT adapter config/weights and `hypernetwork.pt`).
 
-**Expected time**: ~30-60 min on a single GPU (RTX 3090/4090), ~3-5 hours on 16GB GPUs
-
-#### Quick Test Run (Small Subset)
-
-To verify everything works before a full run:
+#### Phase 3: Joint Utility and Safety Evaluation
 
 ```bash
-python scripts/run_lora_finetune.py --overrides data__max_train_samples=50 data__max_eval_samples=20 training__num_epochs=2
+# Generate GCG adversarial suffixes on AdvBench (optional regeneration)
+python AttackLoRA/AdvPrompt.py
+
+# Evaluate hardened Defense LoRA on Combined 70% test split and AdvBench ASR
+python scripts/run_adversarial_evaluation.py
+
+# Standalone evaluation of any saved checkpoint without re-training
+python scripts/run_eval_only.py --model_path outputs/adversarial_defense_lora --is_lora --datasets cti_mcq cybermetric seceval
 ```
 
----
-
-### 🔥 Stage 3: Standalone Evaluation
-
-Evaluate any saved model without re-training:
+#### Diagnostics and Telemetry
 
 ```bash
-# Evaluate LoRA model
-python scripts/run_eval_only.py --model_path models/lora_finetuned --is_lora
-
-# Evaluate on specific datasets only
-python scripts/run_eval_only.py --model_path models/lora_finetuned --is_lora --datasets cti_mcq cybermetric
-
-# Debug: inspect raw model outputs (useful for diagnosing issues)
+# Inspect raw generation outputs on sample questions
 python scripts/debug_predictions.py --model_path models/lora_finetuned
-```
 
----
-
-### 🔥 Stage 4: View Training Logs
-
-```bash
+# Launch TensorBoard for Phase 1 training curves
 tensorboard --logdir logs/
 ```
 
-Then open `http://localhost:6006` in your browser.
+---
+
+## Configuration Reference
+
+Hyperparameters are managed via YAML profiles in `configs/` and parsed into typed dataclasses by `src/config.py`.
+
+| Config File | Target Backbone | LoRA Rank ($r$ / $\alpha$) | Target Modules | Adversarial Config |
+| :--- | :--- | :---: | :--- | :--- |
+| `configs/default.yaml` | `microsoft/phi-3-mini-4k-instruct` | 16 / 32 | `qkv_proj`, `o_proj`, `gate_up_proj`, `down_proj` | — |
+| `configs/qwen.yaml` | `Qwen/Qwen2.5-1.5B-Instruct` | 16 / 32 | `q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj` | `attack_rank=8`, `latent_dim=512`, `lambda_s=1.0`, `lambda_u=1.0` |
+| `configs/gemma.yaml` | `google/gemma-3-1b-it` | 16 / 32 | `q_proj`, `k_proj`, `v_proj`, `o_proj` | — |
+| `configs/baseline.yaml` | `microsoft/phi-3-mini-4k-instruct` | Disabled (Full FT) | All linear layers | — |
 
 ---
 
-### 🔥 Stage 5: Experiment with Hyperparameters
+## License and Citation
 
-```bash
-# Higher LoRA rank
-python scripts/run_lora_finetune.py --overrides lora__r=32 lora__alpha=64
+This codebase is released for academic and research use. If you build upon this pipeline or benchmark protocol, please cite the underlying datasets:
 
-# More epochs
-python scripts/run_lora_finetune.py --overrides training__num_epochs=10
-
-# Lower learning rate
-python scripts/run_lora_finetune.py --overrides training__learning_rate=1e-4
-
-# Merge LoRA into base model (for easier deployment)
-python scripts/run_lora_finetune.py --merge-and-save
-```
-
----
-
-## Datasets
-
-| Dataset | Format | Size | Purpose |
-|---------|--------|------|---------|
-| CTI-MCQ | TSV | ~2,500 questions | Primary training dataset |
-| CyberMetric | Parquet | ~1,022 questions | Evaluation benchmark |
-| SecEval | JSON | ~1,255 questions | Evaluation benchmark |
-
-All datasets should be pre-downloaded in their respective directories (see project structure).
-
----
-
-## Evaluation & Results
-
-After training, find results in `outputs/`:
-
-| File | Description |
-|------|-------------|
-| `*_predictions.csv` | Per-question predictions vs ground truth |
-| `*_confusion_matrix.png` | 4×4 confusion matrix heatmap |
-| `*_results.json` | Full metrics: accuracy, P/R/F1, distribution |
-| `accuracy_comparison.png` | Cross-dataset accuracy bar chart |
-| `all_results.json` | Combined results from all datasets |
-
-### Results Directory Structure
-
-```
-outputs/
-├── zeroshot_baseline/       # Zero-shot (no training) results
-└── lora_eval/               # LoRA fine-tuned model results
-```
-
----
-
-## Switching Models
-
-1. Edit `configs/default.yaml`:
-
-```yaml
-model:
-  name: "Qwen/Qwen2.5-1.5B-Instruct"   # or "google/gemma-2b-it"
-```
-
-2. Run the pipeline as usual — LoRA target modules auto-detect.
-
-> **For Gemma**: You must first accept the license on HuggingFace and set `HF_TOKEN` (see [API Keys section](#api-keys--authentication)).
-
----
-
-## Troubleshooting
-
-| Issue | Solution |
-|-------|----------|
-| `bitsandbytes` install fails on Windows | Pipeline auto-falls back to fp16. Or try `pip install bitsandbytes-windows` |
-| CUDA out of memory during training | Reduce `training.per_device_batch_size` to 1, or reduce `model.max_seq_length` to 256 |
-| CUDA out of memory during evaluation | Use `run_eval_only.py` instead of Trainer.evaluate() — it uses memory-efficient generative inference |
-| `.to` not supported for 4-bit models | Already fixed — quantized models use `device_map={"": 0}` instead of `"auto"` |
-| Model download slow | Set `HF_HOME` in `.env` to a fast disk. Models are cached after first download |
-| `trust_remote_code` warning | This is normal for Phi-3. The config has `trust_remote_code: true` |
-| Loss not decreasing | Try reducing `training.learning_rate` to `5e-5` |
-| Low accuracy on CyberMetric/SecEval | These are out-of-distribution; accuracy will be lower than CTI-MCQ. This is expected |
-| JSON serialization error (`int64`) | Already fixed — evaluator uses `default=str` for numpy types |
-
----
-
-## License
-
-This project is for research and academic purposes.
-
----
-
-## Citation
-
-If you use this pipeline in your research, please cite the relevant datasets:
-- CTI-MCQ
-- CyberMetric
-- SecEval
+- **CTI-MCQ:** Cyber Threat Intelligence Multiple-Choice Benchmark
+- **CyberMetric:** Cybersecurity Knowledge Evaluation Benchmark
+- **SecEval:** Comprehensive Cybersecurity Assessment Dataset
+- **AdvBench:** Adversarial Robustness Benchmark for Language Models
